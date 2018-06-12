@@ -87,7 +87,7 @@ NB:
 * State can only be manipulated by class-based components.  
 * Functional components can read it but not manipulate it.
 
-## What's a react component?  
+### What's a react component?  
 A function that returns some JSX. 
 
 ### What does `this` refers to in a `class X extends Component`?  
@@ -100,10 +100,7 @@ Use ES6 arrow functions to keep the reference `this`--- this class, to be able t
 Use `this.setState()`.  
 NOT NEEDED: `this.setState(Object.assign(this.state,...)`  
 React already does that under the hood within `setState()`: the argument of `setState` gets merged with the
-original state.  
-
-### GOTCHAS  
-* when a prop is not passed, it fails silently. Just nothing displayed or called.  
+original state.   
 
 ### How to keep a lower-level component stateless?  
 * State remains in the container component  
@@ -184,10 +181,15 @@ To do this, need to eject from create react app.
 |-- `assets`  
 |-- `containers`   
 |-- `components`   
-
+|-- `hoc`
+`App.js` 
 `index.js`  
 `index.css`  
 `registerServiceWorkers.js`  
 
 ### JS Core tips very useful in react: 
+ 
 
+
+### GOTCHAS  
+* when a prop is not passed, it fails silently. Just nothing displayed or called.  
