@@ -3,7 +3,8 @@
 
 **How to properly return within a for loop?** 
 
-  `function getFirstBlockOfColor(blocks, color) {
+  ```javascript 
+function getFirstBlockOfColor(blocks, color) {
     let firstBlockOfColor = null;
     for (var i=0 ; i < blocks.length ; i++) {
       if (blocks[i].color === color) {
