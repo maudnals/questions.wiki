@@ -187,4 +187,7 @@ To do this, need to eject from create react app.
 
 `index.js`  
 `index.css`  
-`registerServiceWorkers.js` 
+`registerServiceWorkers.js`  
+
+### JS Core tips very useful in react: 
+
