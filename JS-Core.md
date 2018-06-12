@@ -9,10 +9,10 @@ function getFirstBlockOfColor(blocks, color) {
     for (var i=0 ; i < blocks.length ; i++) {
       if (blocks[i].color === color) {
         firstBlockOfColor = blocks[i];
-        return; // won't return an error but function will return nothing! The correct way is `return firstBlockOfColor;`
+        return; // won't return an error but function will return nothing! The correct way is `return firstBlockOfColor;
       }
     }
-  }```
+  }`
  
 **Remove an item from an array?**  
 * Mutative:   
