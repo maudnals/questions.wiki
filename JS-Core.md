@@ -25,7 +25,7 @@ Copy the array first with `arrCopy = [...arr]`. (or `arrCopy = arr.slice()`)
 **How to fix a 2.000001?**   
 Use `toFixed(2)`.  
 
-**What not to forget for  switch?**   
+**What's the switch syntax like?**   
   ```javascript 
 switch(...) {
     case ():
@@ -33,4 +33,11 @@ switch(...) {
       break;
   } 
 ```
+
+**Useful array/object methods (esp.for react)?**   
+* `Object.entries(obj)`  
+* `Object.keys(obj)`  
+* `.map((item, index) => {})`  
+* `.reduce((accumulator, currentItem) => {}, startValue)` ! the reducer should return something!
+
 
