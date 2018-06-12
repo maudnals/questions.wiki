@@ -191,7 +191,7 @@ To do this, need to eject from create react app.
  
 
 
-### How to handle an HTTP request error in the UI?  
+### How to handle an HTTP request error locally in the UI?  
 One way is to have a `error` ppty on the local state, to set it to `true` in the catch callback of a promise, and to use its value for conditional rendering in `render` method.
 
 ### GOTCHAS  
