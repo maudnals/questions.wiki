@@ -12,7 +12,8 @@ function getFirstBlockOfColor(blocks, color) {
         return; // won't return an error but function will return nothing! The correct way is `return firstBlockOfColor;
       }
     }
-  }```
+  } 
+```
  
 **Remove an item from an array?**  
 * Mutative:   
