@@ -15,9 +15,22 @@ function getFirstBlockOfColor(blocks, color) {
   } 
 ```
  
-**Remove an item from an array?**  
+**How to remove an item from an array?**  
 * Mutative:   
 Use `arr.splice(itemIndex, 1)`.  
 !!! Splice is mutative and retunms the removed element! So just call it, don't use its return value.   
  * Immutable approach:   
-Copy the array first with `arrCopy = [...arr]`. (or `arrCopy = arr.slice()`)
+Copy the array first with `arrCopy = [...arr]`. (or `arrCopy = arr.slice()`)  
+
+**How to fix a 2.000001?**   
+Use `toFixed(2)`.  
+
+**What not to forget for  switch?**   
+  ```javascript 
+switch(...) {
+    case ():
+      ...
+      break;
+  } 
+```
+
