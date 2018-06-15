@@ -1,0 +1,2 @@
+### What to keep in mind when importing assets such as img? 
+Static path won't work since webpack will bundle our assets and output them in one single folder. Should add a variable that will be dynamically resolved.
