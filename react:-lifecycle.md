@@ -20,4 +20,5 @@ NB: state initialization through data fetch can be done in componentDidMount. Ye
 NB: ~~componentWillReceiveProps~~ => use `componentDidUpdate`. `componentDidUpdate` should be my ngOnChange.  
 
 ### Batch updates?
-Batching • Whenever you call setState on a component, React will mark it as dirty. At the end of the event loop, React looks at all the dirty components and re-renders them. This batching means that during an event loop, there is exactly one time when the DOM is being updated. This property is key to building a performant app and yet is extremely difﬁcult to obtain using commonly written JavaScript. In a React application, you get it by default.
+Batching • Whenever you call setState on a component, React will mark it as dirty. At the end of the event loop, React looks at all the dirty components and re-renders them. This batching means that during an event loop, there is exactly one time when the DOM is being updated. This property is key to building a performant app and yet is extremely difﬁcult to obtain using commonly written JavaScript. In a React application, you get it by default. 
+https://www.slideshare.net/ZhihaoLi1/react-reconciliation-and
