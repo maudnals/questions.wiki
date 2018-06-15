@@ -15,6 +15,6 @@ But sometimes: you do need a re-render, for example if we want to output our new
 NB: state initialization through data fetch can be done in componentDidMount. Yes it will trigger a rerender, but simply from the normal updated cycle (so: no infinite loop risk). 
 
 ### Typical Infinite loop risk?
-~~componentWillReceiveProps~~ => use `componentDidUpdate`. `componentDidUpdate` should be my ngOnChange.
-`componentDidMount()`: called only once, so no risk of infinite loop.
-`componentDidUpdate()`: part of the **update** cycle, so if we use `setState` in there, this will cause an infinite loop!!! (maximum update size exceeded)
+`componentDidMount()`: called only once, so no risk of infinite loop.  
+`componentDidUpdate()`: part of the **update** cycle, so if we use `setState` in there, this will cause an infinite loop!!! (maximum update size exceeded)  
+NB: ~~componentWillReceiveProps~~ => use `componentDidUpdate`. `componentDidUpdate` should be my ngOnChange.
