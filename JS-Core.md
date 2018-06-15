@@ -40,7 +40,17 @@ switch(...) {
 * `.map((item, index) => {})`  
 * `.reduce((accumulator, currentItem) => {}, startValue)` ! the reducer should return something! 
 
-### call vs apply?  
-call and apply call a function while bind creates a function. Though with call() you pass arguments individually and apply() as an argument array.
+### `.call` vs `.apply`?  
+call and apply call a function while bind creates a function. Though with call() you pass arguments individually and apply() as an argument array.  
+
+### Remove an element from an array? 
+Mutative: direct splice()
+Immutable: copy then splice() 
+
+### Take a subarray? 
+Immutable: slice() 
+
+### Object spread? 
+{...post, author: "anna"}
 
 
