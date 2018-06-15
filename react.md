@@ -187,7 +187,8 @@ To do this, need to eject from create react app.
 `index.css`  
 `registerServiceWorkers.js`  
 
-### JS Core tips very useful in react: 
+### JS Core tips very useful in react:  
+* object spread operator
  
 
 
@@ -196,3 +197,11 @@ One way is to have a `error` ppty on the local state, to set it to `true` in the
 
 ### GOTCHAS  
 * when a prop is not passed, it fails silently. Just nothing displayed or called.  
+
+
+### What to look for when using then() in a class method? 
+Use arrow function to keep the this context: .then((response) => {
+ console.log(response.data);
+})
+  
+
