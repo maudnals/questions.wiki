@@ -1,5 +1,8 @@
 # questions
 
+### MPA vs SPA?
+Multi-page application: the backend might send HTML pages, and frontend and backend might be tightly coupled.
+SPA: the frontend tends to make a request to a RESTful API and gets back JSON data. The server is just exposing RESTful endpoints.
 
 ## HTML
 
