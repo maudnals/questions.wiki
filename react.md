@@ -61,7 +61,10 @@ export default Person;
 *Creation syntax* | `class X extends Component` | `const X = (props) => ...` 
 *Direct access to state* | yes (`this.state`) | no  
 *Direct access to props* | yes (`this.props`) | yes (`props`)  
-*Lifecycle hooks* | yes | no 
+*Lifecycle hooks* | yes | no  
+
+
+NB - Sometimes one needs to convert a component to class-based just on order to use proptypes. It can still remain in the `components` folder!
 
 ### What's the convention for a JSX file xtension?  
 `.js`
