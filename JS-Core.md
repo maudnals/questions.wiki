@@ -1,7 +1,7 @@
-**How to compute the min/max of an array of numbers?**  
+### How to compute the min/max of an array of numbers?
 `Math.min(...array1));` 
 
-**How to properly return within a for loop?** 
+### How to properly return within a for loop?
 
   ```javascript 
 function getFirstBlockOfColor(blocks, color) {
@@ -15,17 +15,17 @@ function getFirstBlockOfColor(blocks, color) {
   } 
 ```
  
-**How to remove an item from an array?**  
+### How to remove an item from an array?  
 * Mutative:   
 Use `arr.splice(itemIndex, 1)`.  
 !!! Splice is mutative and retunms the removed element! So just call it, don't use its return value.   
  * Immutable approach:   
 Copy the array first with `arrCopy = [...arr]`. (or `arrCopy = arr.slice()`)  
 
-**How to fix a 2.000001?**   
+### How to fix a 2.000001?   
 Use `toFixed(2)`.  
 
-**What's the switch syntax like?**   
+### What's the switch syntax like?   
   ```javascript 
 switch(...) {
     case ():
@@ -34,7 +34,7 @@ switch(...) {
   } 
 ```
 
-**Useful array/object methods (esp.for react)?**   
+### Useful array/object methods (esp.for react)?   
 * `Object.entries(obj)`  
 * `Object.keys(obj)`  
 * `.map((item, index) => {})`  
