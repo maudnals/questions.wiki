@@ -21,4 +21,8 @@ NB: ~~componentWillReceiveProps~~ => use `componentDidUpdate`. `componentDidUpda
 
 ### Batch updates?
 Batching • Whenever you call setState on a component, React will mark it as dirty. At the end of the event loop, React looks at all the dirty components and re-renders them. This batching means that during an event loop, there is exactly one time when the DOM is being updated. This property is key to building a performant app and yet is extremely difﬁcult to obtain using commonly written JavaScript. In a React application, you get it by default. 
-https://www.slideshare.net/ZhihaoLi1/react-reconciliation-and
+https://www.slideshare.net/ZhihaoLi1/react-reconciliation-and 
+
+
+###  Initialization?
+It should be noted that it is an anti-pattern to copy properties that never change to the state (just access .props directly in that case). If you have a state variable that will change eventually but starts with a value from .props, you don't even need a constructor call - these local variables are initialized after a call to the parent's constructor:
