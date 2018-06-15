@@ -1,3 +1,20 @@
 ### What's a good place to define axios interceptors behaviour?
-~~componentDidMount~~ 
-WillMount! because in child's didMount we'll probably make API calls already. And by the time we do that, our interceptors should already have been set up!
+~~componentDidMount~~  
+`componentWillMount`  
+Because in child's didMount we'll probably make API calls already. And by the time we do that, our interceptors should already have been set up. 
+
+### Where to make AJAX/REST API HTTP requests?  
+In the lifecycle hook `componentDidMount`. 
+A HTTP request is a side effect, so it should be made in `componentDidMount`. 
+And because we probably use this data, the data changing is necessarily a side effect in my app.  
+BUT: do not update state, since setState triggers a re-render.  
+Except if... it's the required behaviour. Like in our post example.
+componentDidMount()  is only executed once. So all it can possibly cause is one extra render cycle.
+In general: avoid calling setState in componentdidMount, since it will trigger a re-render.
+But sometimes: you do need a re-render, for example if we want to output our newly fetched data.  
+NB: state initialization through data fetch can be done in componentDidMount. Yes it will trigger a rerender, but simply from the normal updated cycle (so: no infinite loop risk). 
+
+### Typical Infinite loop risk?
+~~componentWillReceiveProps~~ => use `componentDidUpdate`. `componentDidUpdate` should be my ngOnChange.
+`componentDidMount()`: called only once, so no risk of infinite loop.
+`componentDidUpdate()`: part of the **update** cycle, so if we use `setState` in there, this will cause an infinite loop!!! (maximum update size exceeded)
