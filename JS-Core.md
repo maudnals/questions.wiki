@@ -53,4 +53,7 @@ Immutable: slice()
 ### Object spread? 
 {...post, author: "anna"}
 
+### What is a potential pitfall with using typeof bar === "object" to determine if bar is an object? How can this pitfall be avoided?
+null is an object too.
+
 
