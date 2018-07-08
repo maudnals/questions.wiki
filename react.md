@@ -142,21 +142,6 @@ What's important is using a unique key ppty, to make virtual DOM diff possible a
 ### What's the good practice for conditional JSX?  
 Don't do it in return.  
 
-### What is the react-scripts package?
-It exposes the whole build workflow.
-
-### How can one manage my build config myself? 
-run eject: yarn eject
-
-### Webpack: style-loader vs css-loader? 
-
-CSS loader is just a translater which resolves imports and URLs.
-Workflow example: 
-* with theLess loader: Turn file.less into plain CSS  
-* with the CSS loader: Resolve all the imports and url(...)s in the CSS 
-* with the style loader: Insert those styles into the page  (STYLE LOADER IS THE ONE WHO DOES THE INSERT JOB)
-
-https://stackoverflow.com/questions/34039826/webpack-style-loader-vs-css-loader
 
 ### JS Core tips very useful in react:  
 * object spread operator
