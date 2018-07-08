@@ -10,7 +10,20 @@ JSX (return value of render() method) compiles to `React.createElement(...)`.
 ### How is a react app architectured?  
 A react app is typically component tree:  
 * one root component, the `App` component   
-* a potentially infinite amount of nested child components.
+* a potentially infinite amount of nested child components.  
+Tips:
+* Stateful components, who manage state, should have a lean render method - they shouldn't be involved in UI manipulations too much.  
+* Always favor stateless components over stateful   
+Structure:  
+`src`   
+|-- `assets`  
+|-- `containers`   
+|-- `components`   
+|-- `hoc`
+`App.js` 
+`index.js`  
+`index.css`  
+`registerServiceWorkers.js`  
 
 ### What's JSX?  
 JSX is JS that looks like HTML. Compiled onto JS via Babel.  
@@ -114,17 +127,6 @@ original state.
    `increaseAgeHandler={this.increaseAgeHandler.bind(this, this.state.persons[2])}`   
    Remember: bind creates a new function, it doesn't execute the function's inner code.  
    
-### How to apply styles?   
-In `Person.js`:
-`import './Person.css';` // syntax is... just like a JS import.  
-That's because of webpack: webpack will transform this and inject the right `style` tags in `index.html`.   
-With webpack's preconfig on `create-react-app`, the build also covers autoprefixing.
-
-### How to scope styles?   
-By default styles are not scoped.  
-2 ways:  
-* Apply `className="Person"` onto the wrapping div of the person component, and use this in `Person.css`.
-* Apply inline styles (using Person class variable `style` and then on the wrapping div, `style={style}`) 
 
 ### Conditional display?  
 React only renders to the DOM when the condition is true. 
@@ -134,22 +136,8 @@ React only renders to the DOM when the condition is true.
 NB a list in react = anything using array map.  
 What's important is using a unique key ppty, to make virtual DOM diff possible and so that react can target re-rendering to only elements that changed. Important for performance on larger lists.  
 
-### Limitations of inline styles 
-No pseudo selectors or media queries.
-
-
-### What's the good practice for inline styles declaration? 
-In return(), but : not inside the render function.  Do it cleanly outside, so that the JSX only contains <> and simple {}.
-
 ### What's the good practice for conditional JSX?  
-Don't do it in return. 
-
-### Nice way to have multiple classes? 
-classes as an array, and then classes.push , classes.push, then in JSX classes.join(' ')
-### Why the key ppty is important in lists
-Visible for example in the "highlight updated" of react developer tools.
-### JS Core:
-map(x, index) : index come sout of the box
+Don't do it in return.  
 
 ### What is the react-scripts package?
 It exposes the whole build workflow.
@@ -167,32 +155,8 @@ Workflow example:
 
 https://stackoverflow.com/questions/34039826/webpack-style-loader-vs-css-loader
 
-
-### How to scope styles?
-Use ~~Radium~~ CSS modules
-Class names will bre replaced by unique, scoped identifiers.
-Then one can import classes as a JS object.
-To do this, need to eject from create react app.
-
-
-### Architecture tips
-* Stateful components, who manage state, should have a lean render method - they shouldn't be involved in UI manipulations too much.  
-* Always favor stateless components over stateful   
-* Structure:  
- 
-`src`   
-|-- `assets`  
-|-- `containers`   
-|-- `components`   
-|-- `hoc`
-`App.js` 
-`index.js`  
-`index.css`  
-`registerServiceWorkers.js`  
-
 ### JS Core tips very useful in react:  
 * object spread operator
- 
 
 
 ### How to handle an HTTP request error locally in the UI?  
