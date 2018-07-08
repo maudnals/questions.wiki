@@ -12,7 +12,8 @@ We don't want this since we want to keep app state!
 That's what react-router Link are for. 
 
 ### `<Link to="/new-post">New</Link>`: relative or absolute path?  
-It's always absolute, ie appended to the root domain. Even if we do `<Link to="new-post">New</Link>` (no slash). 
-If need relative: 
-Use the to={{}} syntax 
-With `this.props.match.url`.
+It's always absolute, ie appended to the root domain. Even if we do `<Link to="new-post">New</Link>` (no slash).  
+ 
+If need relative:  
+* Use the to={{}} syntax 
+* to={{path:`this.props.match.url`, ... }}.
