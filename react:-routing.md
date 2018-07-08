@@ -19,4 +19,5 @@ If need relative:
 * `to={{path: this.props.match.url + '/new', ... }}`. 
 
 ### How to highlight currently active link? 
-Use `<NavLink to="..." exact>...</NavLink>`
+Use `<NavLink to="..." exact>...</NavLink>`. 
+!exact is important: without exact, '/' is just considered a prefix (so route will always be considered active and link will always be highlighted).
