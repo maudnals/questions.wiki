@@ -21,11 +21,11 @@ Structure:
 `src`   
 |-- `assets`  
 |-- `containers`   
-|-- `components`   
-|-- `hoc`
-`App.js` 
-`index.js`  
-`index.css`  
+|-- `components` (inkl ui-utils)  
+|-- `hoc`  
+`App.js`  
+`index.js`   
+`index.css`   
 `registerServiceWorkers.js`  
 
 ### What's JSX?  
