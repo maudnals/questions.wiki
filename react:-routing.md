@@ -16,4 +16,4 @@ It's always absolute, ie appended to the root domain. Even if we do `<Link to="n
  
 If need relative:  
 * Use the to={{}} syntax 
-* to={{path:`this.props.match.url`, ... }}.
+* to={{path: this.props.match.url + '/new', ... }}.
