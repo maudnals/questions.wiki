@@ -16,4 +16,7 @@ It's always absolute, ie appended to the root domain. Even if we do `<Link to="n
  
 If need relative:  
 * Use the `to={{}}` syntax 
-* `to={{path: this.props.match.url + '/new', ... }}`.
+* `to={{path: this.props.match.url + '/new', ... }}`. 
+
+### How to highlight currently active link? 
+Use `<NavLink to="..." exact>...</NavLink>`
