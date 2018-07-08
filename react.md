@@ -10,10 +10,13 @@ JSX (return value of render() method) compiles to `React.createElement(...)`.
 ### How is a react app architectured?  
 A react app is typically component tree:  
 * one root component, the `App` component   
-* a potentially infinite amount of nested child components.  
+* a potentially infinite amount of nested child components.   
+
 Tips:
 * Stateful components, who manage state, should have a lean render method - they shouldn't be involved in UI manipulations too much.  
-* Always favor stateless components over stateful   
+* Always favor stateless components over stateful    
+
+
 Structure:  
 `src`   
 |-- `assets`  
