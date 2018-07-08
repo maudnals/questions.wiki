@@ -9,4 +9,10 @@ Technically, only react-router-dom  is required for web development. It wraps re
 ###  When using react-router, why use Link over a normal HTML link?
 Normal anchor tags when clicked would redirect but also reload the page (send a request).  
 We don't want this since we want to keep app state!  
-That's what react-router Link are for.
+That's what react-router Link are for. 
+
+### `<Link to="/new-post">New</Link>`: relative or absolute path?  
+It's always absolute, ie appended to the root domain. Even if we do `<Link to="new-post">New</Link>` (no slash). 
+If need relative: 
+Use the to={{}} syntax 
+With `this.props.match.url`.
