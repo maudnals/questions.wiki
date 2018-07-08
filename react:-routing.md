@@ -15,5 +15,5 @@ That's what react-router Link are for.
 It's always absolute, ie appended to the root domain. Even if we do `<Link to="new-post">New</Link>` (no slash).  
  
 If need relative:  
-* Use the to={{}} syntax 
-* to={{path: this.props.match.url + '/new', ... }}.
+* Use the `to={{}}` syntax 
+* `to={{path: this.props.match.url + '/new', ... }}`.
