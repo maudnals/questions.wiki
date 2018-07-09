@@ -2,7 +2,10 @@
 JSX (return value of render() method) compiles to `React.createElement(...)`.    
 
 ### How to pass down props from a container to an inner component?
-`<Child {...this.props}></Child>`
+`<Child {...this.props}></Child>`  
+
+### Can HOC also be used to wrap a stateless component (functional)? 
+Yes! That's the point.
 
 ### What's the correct notation when importing a component?  
 `Person.js`: // capital P is a just convention  
