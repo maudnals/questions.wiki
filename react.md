@@ -1,6 +1,9 @@
 ### Where exactly is the `React` import used in a React component?   
 JSX (return value of render() method) compiles to `React.createElement(...)`.    
 
+### How to pass down props from a container to an inner component?
+`<Child {...this.props}></Child>`
+
 ### What's the correct notation when importing a component?  
 `Person.js`: // capital P is a just convention  
 `export default person; // here by convention: use uppercase P for smart components and lowercase p for dumb (functional) components.`  
