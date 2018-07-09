@@ -1,3 +1,14 @@
+### Can lidefcycle hooks be used everywhere?
+No, only on class-created components (containers).
+
+### What are all lifecycle hooks?
+componentDidMount
+componentWillMount
+componentWillReceiveProps
+shouldComponentUpdate
+componentDidUpdate
+componentWillUnmount
+
 ### What's a good place to define axios interceptors behaviour?
 ~~componentDidMount~~  
 `componentWillMount`  
@@ -25,4 +36,4 @@ https://www.slideshare.net/ZhihaoLi1/react-reconciliation-and
 
 
 ###  Initialization?
-It should be noted that it is an anti-pattern to copy properties that never change to the state (just access .props directly in that case). If you have a state variable that will change eventually but starts with a value from .props, you don't even need a constructor call - these local variables are initialized after a call to the parent's constructor:
+It should be noted that it is an anti-pattern to copy properties that never change to the state (just access .props directly in that case). If you have a state variable that will change eventually but starts with a value from .props, you don't even need a constructor call - these local variables are initialized after a call to the parent's constructor.
