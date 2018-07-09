@@ -30,9 +30,7 @@ Use `withRouter` HOC:
 Most generic at the end, since Routes are parsed from top to bottom (first match).  
 NOK:   
  `<Route path="/:id" component={Post}/>  
-
 <Route path="/new-post" exact component={NewPost}/>  `
 OK:   
  `<Route path="/new-post" exact component={NewPost}/>   
-
 <Route path="/:id" component={Post}/>`  
