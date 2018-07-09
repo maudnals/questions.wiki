@@ -24,4 +24,13 @@ Use `<NavLink to="..." exact>...</NavLink>`.
 
 ### How to pass down route-related props? 
 Use `withRouter` HOC: 
-`export default withRouter(post);`
+`export default withRouter(post);` 
+
+### How to order routes? 
+Most generic at the end, since Routes are parsed from top to bottom (first match).  
+NOK:   
+ `<Route path="/:id" component={Post}/>
+<Route path="/new-post" exact component={NewPost}/>  `
+OK:   
+ `<Route path="/new-post" exact component={NewPost}/>  
+<Route path="/:id" component={Post}/>`  
