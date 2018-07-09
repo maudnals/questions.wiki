@@ -44,6 +44,7 @@ E.g.:
 
 "Exact" on line X means: only if route X is **exactly** matched (not just startsWith), display component X.  
 
-But the route can be an exact match of multiple paths (yes it's possible! if path itself is parametrized) - e.g. the route `http://localhost:3000/new-post` matches both `path="/:id"` and `path="/:new-post"`. The "first-match" mechanism under the hood doesn't fix this. It's indeed first match, but NOT exclusive (ie doesn't "return" after encountering first match).   
-=> To get such a behaviour, use `Switch`.
+But the route can be an exact match of multiple paths (yes it's possible! if path itself is parametrized) - e.g. the route `http://localhost:3000/new-post` matches both `path="/:id"` and `path="/:new-post"`. The "first-match" mechanism under the hood doesn't fix this: it's NOT exclusive (ie doesn't "return" after encountering first match, so in that case multiple components will be rendered).    
+
+=> To get an exclusive, radio-like behaviour, use `Switch`.
  
