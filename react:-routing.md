@@ -21,3 +21,7 @@ If need relative:
 ### How to highlight currently active link? 
 Use `<NavLink to="..." exact>...</NavLink>`. 
 !exact is important: without exact, '/' is just considered a prefix (so route will always be considered active and link will always be highlighted).
+
+### How to pass down route-related props? 
+Use `withRouter` HOC: 
+`export default withRouter(post);`
