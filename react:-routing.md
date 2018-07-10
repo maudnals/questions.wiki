@@ -46,5 +46,9 @@ E.g.:
 
 But the route can be an exact match of multiple paths (yes it's possible! if path itself is parametrized) - e.g. the route `http://localhost:3000/new-post` matches both `path="/:id"` and `path="/:new-post"`. The "first-match" mechanism under the hood doesn't fix this: it's NOT exclusive (ie doesn't "return" after encountering first match, so in that case multiple components will be rendered).    
 
-=> To get an exclusive, radio-like behaviour, use `Switch`.
+=> To get an exclusive, radio-like behaviour, use `Switch`. 
+
+### How to access route params from a component loaded through Route? 
+* Wrap in into `withRoute` HOC 
+* Access params via `this.props.match.params`
  
