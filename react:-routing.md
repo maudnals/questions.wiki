@@ -48,7 +48,7 @@ But the route can be an exact match of multiple paths (yes it's possible! if pat
 
 => To get an exclusive, radio-like behaviour, use `Switch`. 
 
-### How to access route params from a component loaded through Route? 
-* Wrap in into `withRoute` HOC 
+### How to access route params from a component loaded through `<Route path=... component=.../>`? 
+* Wrap in into `withRouter` HOC 
 * Access params via `this.props.match.params`
  
