@@ -41,3 +41,11 @@ It should be noted that it is an anti-pattern to copy properties that never chan
 
 ### What's a common refactoring when using routes?   
 Change child's `componentDidUpdate` into `componentDidMount`.
+
+### What is shouldComponentUpdate for?
+
+### What's an alternative to shouldComponentUpdate?
+If we only needs shallow checks of props and state, shouldComponentUpdate can be removed and the component can be transformed into a Pure Component (that will do exactly the same).
+
+### What to be careful about regarding shouldComponentUpdate and it's alternative?
+* They can save perf by preventing extraneous rendering calls, but their checks also add performance overhead. 
