@@ -1,4 +1,4 @@
-### Can lidefcycle hooks be used everywhere?
+### Can lifecycle hooks be used everywhere?
 No, only on class-created components (containers).
 
 ### What are all lifecycle hooks?
@@ -7,23 +7,33 @@ componentWillMount
 componentWillReceiveProps
 shouldComponentUpdate
 componentDidUpdate
-componentWillUnmount
+componentWillUnmount 
+...
 
 ### What's a good place to define axios interceptors behaviour?
 ~~componentDidMount~~  
 `componentWillMount`  
-Because in child's didMount we'll probably make API calls already. And by the time we do that, our interceptors should already have been set up. 
+Because in child's didMount() we'll probably make API calls already. And by the time we do that, our interceptors should already have been set up. 
 
 ### Where to make AJAX/REST API HTTP requests?  
-In the lifecycle hook `componentDidMount`. 
-A HTTP request is a side effect, so it should be made in `componentDidMount`. 
-And because we probably use this data, the data changing is necessarily a side effect in my app.  
-BUT: do not update state, since setState triggers a re-render.  
+In the lifecycle hook `componentDidMount`.  
+Because an HTTP request is a side effect, so it should be made in `componentDidMount`. 
+  
+### Where to update/initialize the state in response to receiving an HTTP response (data fetch)?  
+Not in the lifecycle hook `componentDidMount`, since setState() triggers a render() call.  
+But sometimes... 
+Doch in `componentDidMount`! 
+In certain cases it's a required behaviour.  
+
+
 Except if... it's the required behaviour. Like in our post example.
 componentDidMount()  is only executed once. So all it can possibly cause is one extra render cycle.
 In general: avoid calling setState in componentdidMount, since it will trigger a re-render.
 But sometimes: you do need a re-render, for example if we want to output our newly fetched data.  
-NB: state initialization through data fetch can be done in componentDidMount. Yes it will trigger a rerender, but simply from the normal updated cycle (so: no infinite loop risk). 
+NB: state initialization through data fetch can be done in componentDidMount. Yes it will trigger a rerender, 
+
+but simply from the normal updated cycle (so: no infinite loop risk).  
+I think in general, what should be avoided is setting state in componentDidMount() within a container that's umounted and remounted multiple times - but this shouldn't happen, that's the whole point of a container (vs a component). A container is longer-lived.
 
 ### Typical Infinite loop risk?
 `componentDidMount()`: called only once, so no risk of infinite loop.  
