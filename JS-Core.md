@@ -57,7 +57,8 @@ Immutable: slice()
 null is an object too. 
 
 
-### Closure example?
+### Closure example? 
+File 1
   ```javascript 
   public navigateToNextMode = (raceId, vehicleColor, router, currentMode) => {
     return (message: Message) => {
@@ -66,7 +67,31 @@ null is an object too.
     }
   }
 
-```
+``` 
+
+File 2   
+  ```javascript 
+    this.streamHelper.subscribeAndRegisterCallback(
+      this.navigationService.navigateToNextMode(
+        this.raceId,
+        this.vehicleColor,
+        this.router,
+        sectorsModesMap[this.sector].analytics
+      )
+    );
+``` 
+
+File 3 
+  ```javascript 
+    this.streamHelper.subscribeAndRegisterCallback(
+      this.navigationService.navigateToNextMode(
+        this.raceId,
+        this.vehicleColor,
+        this.router,
+        sectorsModesMap[this.sector].drive
+      )
+    );
+``` 
 
 
 
