@@ -54,6 +54,19 @@ Immutable: slice()
 {...post, author: "anna"}
 
 ### What is a potential pitfall with using typeof bar === "object" to determine if bar is an object? How can this pitfall be avoided?
-null is an object too.
+null is an object too. 
+
+
+### Closure example?
+  ```javascript 
+  public navigateToNextMode = (raceId, vehicleColor, router, currentMode) => {
+    return (message: Message) => {
+          const destination = this.getRoute(message.mode, modesSectorsMap[message.mode], raceId, vehicleColor);
+          router.navigateByUrl(destination);
+    }
+  }
+
+```
+
 
 
