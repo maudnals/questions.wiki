@@ -1,3 +1,8 @@
+### What's one key feature of React? 
+
+ThReact builds on the fact that it can rerender all the time to simplify the programming model. T
+his allows you to define once how you want the view to look given a state and then just rerender the view on every change of state.
+
 ### Where exactly is the `React` import used in a React component?   
 JSX (return value of render() method) compiles to `React.createElement(...)`.    
 
