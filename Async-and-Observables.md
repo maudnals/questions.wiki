@@ -36,7 +36,8 @@ https://stackoverflow.com/questions/39439653/events-vs-streams-vs-observables-vs
 Promise: handles a single event when an async operation completes or fails. 
 * return a single value
 * not cancellable
-* more readable code with try/catch and async/await 
+* more readable code with try/catch and async/await   
+
 Observables: an array whose items arrive asynchronously over time
 * work with multiple values over time
 * cancellable
