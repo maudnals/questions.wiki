@@ -29,3 +29,6 @@ req.isLoggedin().then( isLoggedin => {
 });
 
 
+### Observables vs async iterators?  
+https://stackoverflow.com/questions/39439653/events-vs-streams-vs-observables-vs-async-iterators
+
