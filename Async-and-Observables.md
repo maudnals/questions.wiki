@@ -30,5 +30,18 @@ req.isLoggedin().then( isLoggedin => {
 
 
 ### Observables vs async iterators?  
-https://stackoverflow.com/questions/39439653/events-vs-streams-vs-observables-vs-async-iterators
+https://stackoverflow.com/questions/39439653/events-vs-streams-vs-observables-vs-async-iterators   
+
+### Observables vs promises?  
+Promises:
+return a single value
+not cancellable
+more readable code with try/catch and async/await 
+
+Observables:
+work with multiple values over time
+cancellable
+support map, filter, reduce and similar operators
+use Reactive Extensions (RxJS)
+an array whose items arrive asynchronously over time
 
