@@ -36,7 +36,17 @@ Also political because they are tied to fifferent vendors (service workers in Sa
    html {
      font-size: 16px;
    }
-}`  
+}`   
+
+## What is Flutter?  
+
+Flutter is both a SDK (software development kit) and a framework for Dart - a programming language developed by Google. Flutter itself is also developed by a Google team.
+
+The idea behind Flutter is that you write Dart code which can be compiled to native code that runs on the target device. You use Dart + the Flutter framework to build user interfaces composed of so-called widgets. Flutter ships with a bunch of pre-configured widgets (buttons, tabs etc) and you typically use these to then also build your own, more complex widgets.
+
+You can of course learn all about Flutter in our very detailed course on Udemy.
+
+Besides writing Dart/ Flutter code, you'll also use the SDK portion of the technology. That basically is a set of functionalities that help you during development (IDE extensions, development server, live-updating of your app on an emulator or real device) and with deployment (compile your app code to native code).
 
 **How would you implement a theming system with css variables?** 
 
