@@ -35,12 +35,15 @@ https://stackoverflow.com/questions/39439653/events-vs-streams-vs-observables-vs
 ### Observables vs promises?  
 Promise: handles a single event when an async operation completes or fails. 
 * return a single value
-* not cancellable
+* not cancellable (in ES6)
 * more readable code with try/catch and async/await   
 
-Observables: an array whose items arrive asynchronously over time
+Observables: an array whose items arrive asynchronously over time. It's like a Stream, and allows to pass zero or more events where the callback is called for each event.  
 * work with multiple values over time
 * cancellable
 * support map, filter, reduce and similar operators
-* use Reactive Extensions (RxJS)
+* use Reactive Extensions (RxJS)    
+
+++++ also study all answers and examples from https://stackoverflow.com/questions/37364973/promise-vs-observable
+
 
