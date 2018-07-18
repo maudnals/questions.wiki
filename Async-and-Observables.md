@@ -33,15 +33,13 @@ req.isLoggedin().then( isLoggedin => {
 https://stackoverflow.com/questions/39439653/events-vs-streams-vs-observables-vs-async-iterators   
 
 ### Observables vs promises?  
-Promises:
-return a single value
-not cancellable
-more readable code with try/catch and async/await 
-
-Observables:
-work with multiple values over time
-cancellable
-support map, filter, reduce and similar operators
-use Reactive Extensions (RxJS)
-an array whose items arrive asynchronously over time
+Promise: handles a single event when an async operation completes or fails. 
+* return a single value
+* not cancellable
+* more readable code with try/catch and async/await 
+Observables: an array whose items arrive asynchronously over time
+* work with multiple values over time
+* cancellable
+* support map, filter, reduce and similar operators
+* use Reactive Extensions (RxJS)
 
