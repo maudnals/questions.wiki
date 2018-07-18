@@ -13,4 +13,19 @@ Problems with the patched operators for dot-chaining are:
 - Functional composition is awesome. Building your own custom operators becomes much, much easier, and now they work and look just like all other operators from rxjs. You don't need to extend Observable or override lift anymore.    
 
 ### How can I `await` on an Rx Observable?
-`await observable.first().toPromise();`
+`await observable.first().toPromise();` 
+
+
+### How to wait for asynchronous function in if statement?  
+Do NOT try to keep the synchronous pattern (if (req.isLoggeedin())), as it will lead to poorly designed code. Instead, embrace fully the asynchronous coding patterns: anything is possible with it.  
+* promisify your function  
+* use it as:  
+req.isLoggedin().then( isLoggedin => {
+    if (isLoggedin) {
+        console.log('user is logged in');
+    }
+}).catch( err => {
+    console.log('there was an error:', err); 
+});
+
+
