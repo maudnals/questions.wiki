@@ -93,5 +93,29 @@ File 3
     );
 ``` 
 
+### Bind function 
+
+    this.distanceUnit$ = this._stompService.subscribe(topics.TOPIC_ADMIN)
+      .pipe(filter(this.isConfigMsg))
+      .pipe(map((msg) => {
+        const ppty = JSON.parse(`${msg.body}`).values.filter(v => {
+          return (v.name === "distance_unit");
+        })[0].value;
+        return ppty;
+      })); 
+ 
+Better:
+
+    this.distanceUnit$ = this._stompService.subscribe(topics.TOPIC_ADMIN)
+      .pipe(filter(this.isConfigMsg))
+      .pipe(map(this.getPptyValue.bind(this, "distance_unit")));
+
+
+  private getPptyValue(pptyName, msg) {
+    const ppty = JSON.parse(`${msg.body}`).values.filter(v => {
+      return (v.name === pptyName);
+    })[0].value;
+    return ppty;
+  }
 
 
