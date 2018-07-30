@@ -118,4 +118,6 @@ Better:
     return ppty;
   }
 
+### Bind vs call vs apply 
+See google keep notes
 
