@@ -44,6 +44,10 @@ Observables: an array whose items arrive asynchronously over time. It's like a S
 * support map, filter, reduce and similar operators
 * use Reactive Extensions (RxJS)    
 
-++++ also study all answers and examples from https://stackoverflow.com/questions/37364973/promise-vs-observable
+++++ also study all answers and examples from https://stackoverflow.com/questions/37364973/promise-vs-observable 
+
+
+### How to catch a value that's already been emitted?  
+Use a `ReplaySubject` instead of a regular Observable.
 
 
