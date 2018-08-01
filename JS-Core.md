@@ -13,8 +13,14 @@ function getFirstBlockOfColor(blocks, color) {
       }
     }
   } 
-```
- 
+``` 
+
+### Create array from arguments?
+var [a] = Array.from(arguments)
+
+### Get all letter from an array separately?  
+.split('').join()
+
 ### How to remove an item from an array?  
 * Mutative:   
 Use `arr.splice(itemIndex, 1)`.  
