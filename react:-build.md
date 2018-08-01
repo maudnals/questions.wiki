@@ -10,6 +10,10 @@ run eject: `yarn eject` .
 ### What happens after running eject? 
 It's not just a package json file anymore, there's also a config folder with the webpack configs.
 
+### What's the prod config really for? 
+For building the files that will then be deployed onto the prod server? 
+Or to be run on the prod server on the fly? 
+
 ### Webpack: style-loader vs css-loader? 
 CSS loader is just a translater which resolves imports and URLs.
 Workflow example: 
