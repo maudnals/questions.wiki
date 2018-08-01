@@ -10,9 +10,11 @@ run eject: `yarn eject` .
 ### What happens after running eject? 
 It's not just a package json file anymore, there's also a config folder with the webpack configs.
 
-### What's the prod config really for? 
-For building the files that will then be deployed onto the prod server? 
-Or to be run on the prod server on the fly?  
+### What's the prod config really for?  
+* webpack dev config: define how the build for dev will be done. In development, we want strong source mapping and a localhost server with live reloading or hot module replacement.
+* webpack prod config: define how the build for prod will be done. In production, our goals shift to a focus on minified bundles, lighter weight source maps, and optimized assets to improve load time.
+
+Question: is the buod action donw first and then the files uploaded onto the prod server? Or will the build action be run on the prod server on the fly?  
 
 ### index.html vs .js vs where are scripts included? 
 
