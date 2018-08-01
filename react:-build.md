@@ -21,8 +21,9 @@ Or to be run on the prod server on the fly?
 * Install as an npm **dev** dependency  
 * Edit the webpack dev config: Add a new rule as `test: /\.scss$/` before the existing css block, so the project still works with both. Before is important, since order matters in webpack config. 
 
-### Webpack: style-loader vs css-loader? 
-CSS loader is just a translater which resolves imports and URLs.
+### Webpack: style-loader vs css-loader?  
+CSS loader is just a translater which resolves imports and URLs. 
+Style loader turns CSS into JS modules that inject <style> tags.
 Workflow example: 
 * with theLess loader: Turn file.less into plain CSS  
 * with the CSS loader: Resolve all the imports and url(...)s in the CSS 
