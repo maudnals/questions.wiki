@@ -12,7 +12,14 @@ It's not just a package json file anymore, there's also a config folder with the
 
 ### What's the prod config really for? 
 For building the files that will then be deployed onto the prod server? 
-Or to be run on the prod server on the fly? 
+Or to be run on the prod server on the fly?  
+
+### index.html vs .js vs where are scripts included? 
+
+### How to use sass in a create react app project? 
+* Eject 
+* Install as an npm **dev** dependency  
+* Edit the webpack dev config (add a new rule as test: /\.scss$/)
 
 ### Webpack: style-loader vs css-loader? 
 CSS loader is just a translater which resolves imports and URLs.
