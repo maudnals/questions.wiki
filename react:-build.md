@@ -5,7 +5,10 @@ Static path won't work since webpack will bundle our assets and output them in o
 It exposes the whole build workflow.
 
 ### How can one manage my build config myself? 
-run eject: `yarn eject`
+run eject: `yarn eject` . 
+
+### What happens after running eject? 
+It's not just a package json file anymore, there's also a config folder with the webpack configs.
 
 ### Webpack: style-loader vs css-loader? 
 CSS loader is just a translater which resolves imports and URLs.
