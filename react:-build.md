@@ -19,7 +19,7 @@ Or to be run on the prod server on the fly?
 ### How to use sass in a create react app project? 
 * Eject 
 * Install as an npm **dev** dependency  
-* Edit the webpack dev config (add a new rule as test: /\.scss$/)
+* Edit the webpack dev config: Add a new rule as `test: /\.scss$/` before the existing css block, so the project still works with both. Before is important, since order matters in webpack config. 
 
 ### Webpack: style-loader vs css-loader? 
 CSS loader is just a translater which resolves imports and URLs.
