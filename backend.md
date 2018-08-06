@@ -1,2 +1,8 @@
 ### What's an API key? 
-(also sometimes called "token")
+(also sometimes called "token") 
+It's simply an identifier for an API user.
+What's meant with "API key" is usually a public key, i.e. not strictly secret! 
+It can be used by the API provider to:
+- limitate the number requests for a given user (to prevent too high volumes)
+- tracl which users are making which requests.
+ 
