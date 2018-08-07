@@ -7,4 +7,5 @@ In Ruby, the String data type is special because it is actually an object.
 A Symbol is basically the same as a String, but with one important difference: a Symbol is **immutable**.  
 Use cases: 
 * as a key in a hash 
-* ...
+* ...  
+More: https://www.culttt.com/2015/04/22/what-are-symbols-in-ruby/
