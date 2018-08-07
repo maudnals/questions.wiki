@@ -1,2 +1,10 @@
 ### What are those pipe symbols for in Ruby? 
-These are variables yielded (scoped) to the block.
+These are variables yielded (scoped) to the block. 
+
+### What are symbols in ruby? 
+Example: `a = 10  puts :a`
+In Ruby, the String data type is special because it is actually an object.
+A Symbol is basically the same as a String, but with one important difference: a Symbol is **immutable**.
+Use cases: 
+* as a key in a hash 
+* ...
