@@ -135,5 +135,7 @@ x = [1,2,3,10]
 {...x}
 ```  
 **Object.assign**  
-Object.assign({}, ['a', 'b', 'c'])
-
+  ```javascript 
+Object.assign({}, ['a', 'b', 'c']) 
+```  
+Spread is static vs asign dynamic.
