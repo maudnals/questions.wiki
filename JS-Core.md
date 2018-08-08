@@ -138,4 +138,5 @@ x = [1,2,3,10]
   ```javascript 
 Object.assign({}, ['a', 'b', 'c']) 
 ```  
-Spread is static vs asign dynamic.
+Spread is static vs asign is dynamic. 
+Using object spread null values are silently spread to nothing.
