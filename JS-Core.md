@@ -127,3 +127,13 @@ Better:
 ### Bind vs call vs apply 
 See google keep notes
 
+### How to transform an array onto an object?   
+2 ways:  
+**Spread syntax**
+  ```javascript 
+x = [1,2,3,10]
+{...x}
+```  
+**Object.assign**  
+Object.assign({}, ['a', 'b', 'c'])
+
