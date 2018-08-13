@@ -3,8 +3,10 @@
 Big O notation is the language we use for talking about how long an algorithm takes to run. We use it to we compare the time efficiency of different approaches to a problem.  
 With big O notation we express the runtime in terms of **how quickly it grows relative to the input (because: can't measure real time since it depends on the computer), as the input gets arbitrarily large (so: neglect what can be).** 
   
-**How to express it?** 
-_This function runs in O(n) time_ or _Our runtime is O(n)_ .
+**How to express it?**   
+_This function runs in O(n) time_  
+or  
+_Our runtime is O(n)_ . 
 Special ones: linear, quadratic.  
 
 **Exercises** 
