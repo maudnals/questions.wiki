@@ -6,7 +6,7 @@ With big O notation we express the runtime in terms of **how quickly it grows re
 **How to express it?**   
 _This function runs in O(n) time_  
 or  
-_Our runtime is O(n)_ . 
+_Our runtime is O(n)_ .   
 Special ones: linear, quadratic.  
 
 **Exercises** 
