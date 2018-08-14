@@ -12,6 +12,3 @@ Beware:
 **CommonJS modules vs ES6 modules: syntax diff?**   
 CommomJS (node): `module.exports` , `require` 
 ES6: `import x from '...'`, `import {x} from '...'`, `export`, `export default`.   
-
-**What's a react component?**   
-It's a function returning some JSX.
