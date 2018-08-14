@@ -1,4 +1,4 @@
-# questions
+
 
 ### MPA vs SPA?
 Multi-page application: the backend might send HTML pages, and frontend and backend might be tightly coupled.
