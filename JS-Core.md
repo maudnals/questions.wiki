@@ -1,6 +1,9 @@
 ### How to compute the min/max of an array of numbers?
 `Math.min(...array1));` 
 
+### What happens when writing an arrow function on one line (or at least the opening parenthesis on the same line)?
+The return statement can be omitted.
+
 ### How to properly return within a for loop?
 
   ```javascript 
