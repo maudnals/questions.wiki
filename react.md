@@ -92,6 +92,7 @@ export default Person;
 
 
 NB - Sometimes one needs to convert a component to class-based just on order to use proptypes. It can still remain in the `components` folder!
+Tip - a stateful component should have a rather lean `render()` method.
 
 ### What's the convention for a JSX file xtension?  
 `.js`
