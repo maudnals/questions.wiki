@@ -18,8 +18,6 @@ So CPU usage and RAM can often correlate, but don't have to.
 ### How does the RAM looks inside ?
 It's like a tall bookcase with many shelves.  
 Shelves are numbered, and the shelf's number is its address. 
-Each shelf holds 8 bits, ie 1 byte of storage.  
-![](http://img/k)   
-![](https://raw.github.com/maudnals/questions/wiki/img/ram.PNG)
+Each shelf holds **8 bits**, ie **1 byte** of storage.  
 
 ![](https://user-images.githubusercontent.com/9762897/44135752-b5743f74-a06a-11e8-8d56-d6b8c67f36f9.png)
