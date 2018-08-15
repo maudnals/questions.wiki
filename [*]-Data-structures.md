@@ -19,7 +19,3 @@ So CPU usage and RAM can often correlate, but don't have to.
 It's like a tall bookcase with many shelves.  
 Shelves are numbered, and the shelf's number is its address. 
 Each shelf holds 8 bits, ie 1 byte of storage.  
-
- ----------
-| 10100101 |
- ----------
