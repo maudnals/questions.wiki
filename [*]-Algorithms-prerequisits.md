@@ -1,4 +1,7 @@
-### Big O Notation 
+### Big O Notation  
+
+![](https://user-images.githubusercontent.com/9762897/44138658-e7a65ab8-a074-11e8-8584-8c9095926227.png)
+
 #### What's big O notation for?
 Big O notation is the language we use for talking about how long an algorithm takes to run. We use it to compare the time efficiency of different approaches to a problem.  
 With big O notation we express the runtime in terms of **how quickly it grows relative to the input (because: can't measure real time since it depends on the computer), as the input gets arbitrarily large (so: neglect what can be).** 
