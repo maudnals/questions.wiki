@@ -13,4 +13,13 @@ No direct link. Think, we're doing some heavy-duty number-crunching.
 * RAM is how many of those numbers can be stored for faster retrieval - the data will get loaded into RAM so it is ready for the CPU to speed things up because RAM is faster to access than storage devices. 
 * CPU is how fast those numbers can have mathematical operations performed on them - the CPU processes the stuff in memory.  
 
-So CPU usage and RAM can often correlate, but don't have to.
+So CPU usage and RAM can often correlate, but don't have to.   
+
+### How does the RAM looks inside ?
+It's like a tall bookcase with many shelves.  
+Shelves are numbered, and the shelf's number is its address. 
+Each shelf holds 8 bits, ie 1 byte of storage.  
+
+ ----------
+| 10100101 |
+ ----------
