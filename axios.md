@@ -10,7 +10,8 @@ Middleware
 Add a return value.  
 
 ### Axios interceptor gotcha #1 
-`axiosOrders.interceptors.request.use(req => {
+```javascript
+axiosOrders.interceptors.request.use(req => {
  this.setState({
  error: null
         });
