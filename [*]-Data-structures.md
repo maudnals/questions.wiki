@@ -27,8 +27,8 @@ The memory controller does all the actual read and write to the RAM, and has a *
 ![](https://user-images.githubusercontent.com/9762897/44136212-3050a222-a06c-11e8-919f-e829909f394d.png) 
 
 But: computers still get an extra speed boost when reading sequential memory (RAM) adresses. 
-Hence the processor is a cache where it stores a copy of the stuff that was recently read from RAM ; and reading from the cache is much faster to read from RAM. 
+Hence the processor has a cache where it stores a copy of the stuff that was recently read from RAM ; and reading from the cache is much faster to read from RAM. 
 
 ### How is the cache filled ?  
-Whenever the processor asks for the contents of a given memory address, the memory controller also sends teh content of a handful of nearby memory adresses.
+Whenever the processor asks for the contents of a given memory address, the memory controller also sends the content of a handful of nearby memory adresses.
 
