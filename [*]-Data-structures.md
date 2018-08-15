@@ -20,4 +20,4 @@ It's like a tall bookcase with many shelves.
 Shelves are numbered, and the shelf's number is its address. 
 Each shelf holds 8 bits, ie 1 byte of storage.  
 ![](http://img/k)   
-![](https://github.com/maudnals/questions/wiki/img/ram.PNG)
+![](https://raw.github.com/maudnals/questions/wiki/img/ram.PNG)
