@@ -18,9 +18,17 @@ So CPU usage and RAM can often correlate, but don't have to.
 ### How does the RAM looks inside ?
 It's like a tall bookcase with many shelves.   
 Shelves are numbered, and the shelf's number is its address.   
-Each shelf holds **8 bits**, ie **1 byte** of storage.  
+Each shelf holds **8 bits**, ie **1 byte** of storage.   
 
+### How is RAM access fast?
 There is also a processor, that does the work, and that is connected to a **memory controller**. 
 The memory controller does all the actual read and write to the RAM, and has a **direct connection** to each RAM shelf ; because of this **direct connection** we can access the bits at any random address really fast.
 
-![](https://user-images.githubusercontent.com/9762897/44135752-b5743f74-a06a-11e8-8d56-d6b8c67f36f9.png)
+![](https://user-images.githubusercontent.com/9762897/44135752-b5743f74-a06a-11e8-8d56-d6b8c67f36f9.png) 
+
+But: computers still get an extra speed boost when reading sequential memory (RAM) adresses. 
+Hence the processor is a cache where it stores a copy of the stuff that was recently read from RAM ; and reading from the cache is much faster to read from RAM. 
+
+### How is the cache filled ?  
+Whenever the processor asks for the contents of a given memory address, the memory controller also sends teh content of a handful of nearby memory adresses.
+
