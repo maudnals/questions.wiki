@@ -1,0 +1,15 @@
+### What is RAM? 
+RAM stands for random access memory (also called _working memory_ or _memory_).  
+RAM is where the computer keeps the variables our functions allocate as code is run. 
+
+### What is it different from ? 
+RAM is different from storage (also called _persistent storage_ or _disc_). Storage is where our apps and media files are stored. 
+RAM vs storage:  
+* RAM is faster but has less space (16GB) 
+* Storage is slower but has more space (500GB)  
+
+### What's the link between RAM and CPU? 
+No direct link. Think, we're doing some heavy-duty number-crunching.  
+* RAM is how many of those numbers can be stored for faster retrieval - the data will get loaded into RAM so it is ready for the CPU to speed things up because RAM is faster to access than storage devices. 
+* CPU is how fast those numbers can have mathematical operations performed on them - the CPU processes the stuff in memory.
+So CPU usage and RAM can often correlate, but don't have to.
