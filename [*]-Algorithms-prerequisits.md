@@ -1,5 +1,7 @@
 ### Big O Notation  
 
+t is the time, n is the input size. 
+
 ![](https://user-images.githubusercontent.com/9762897/44138658-e7a65ab8-a074-11e8-8584-8c9095926227.png)
 
 #### What's big O notation for?
