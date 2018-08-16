@@ -1,4 +1,4 @@
-### What does `ReactDOM.render()` do? 
+### What does `ReactDOM.render(JSX code, DOM element ref)` do? 
 It renders a JS function as a component to the real DOM.
 
 
