@@ -17,6 +17,29 @@ class Person {
 }
 ```
 
+## Operations
+
+### How to transform arguments into an array? 
+  ```javascript 
+myFunc(...args) {
+  return args.sort();
+}
+```
+
+### How to transform an array onto an object?   
+2 ways:  
+**Spread syntax**
+  ```javascript 
+x = [1,2,3,10]
+{...x}
+```  
+**Object.assign**  
+  ```javascript 
+Object.assign({}, ['a', 'b', 'c']) 
+```  
+Spread is static vs assign is dynamic. 
+Using object spread, null values are silently spread to nothing.
+
 
 ### How to compute the min/max of an array of numbers?
 `Math.min(...array1));` 
@@ -150,16 +173,4 @@ Better:
 ### Bind vs call vs apply 
 See google keep notes
 
-### How to transform an array onto an object?   
-2 ways:  
-**Spread syntax**
-  ```javascript 
-x = [1,2,3,10]
-{...x}
-```  
-**Object.assign**  
-  ```javascript 
-Object.assign({}, ['a', 'b', 'c']) 
-```  
-Spread is static vs asign is dynamic. 
-Using object spread null values are silently spread to nothing.
+
