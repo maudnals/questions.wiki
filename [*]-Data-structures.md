@@ -1,4 +1,7 @@
-## Array
+## (Static) Arrays 
+
+⚠️In JS (and ruby?), arrays are dynamic (data type and size). But they're still called arrays.  
+In this section we'll consider only static arrays.
 
 ### What's an array? 
 An array organizes items sequentially, one after another in memory. 
@@ -17,7 +20,7 @@ delete:	O(n)
 * Fast appends. Adding a new element at the end of the array takes O(1) time.
 
 ### What are arrays weaknesses?  
-* Fixed size. You need to specify how many elements you're going to store in your array ahead of time. Unless you're using a dynamic array. NB: Arrays in JavaScript and ruby are dynamic (data type and size).
+* Fixed size. You need to specify how many elements you're going to store in your array ahead of time. Unless you're using a dynamic array. 
 * Costly inserts and deletes. You have to "scoot over" the other elements to fill in or close gaps, which takes worst-case O(n) time.
 
 ### Data structures built on arrays
