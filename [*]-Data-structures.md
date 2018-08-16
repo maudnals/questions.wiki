@@ -25,7 +25,10 @@ delete:	O(n)
 
 ### Data structures built on arrays
 * Don't want to specify the size of your array ahead of time? One option: use a dynamic array.
-* Want to look up items by something other than an index? Use an object. 
+* Want to look up items by something other than an index? Use an object.  
+
+
+## (Dynamic) Arrays  
 
 
 
