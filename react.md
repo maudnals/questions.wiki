@@ -1,7 +1,8 @@
 ### What does `ReactDOM.render(JSX code, DOM element ref)` do? 
 It renders a JS function as a component to the real DOM.
 
-
+### Where should the root HTML element where the React app is mounted be? 
+In `public/index.html`.
 
 ### What's the `public` folder when using `create-react-app`?
 
