@@ -54,13 +54,6 @@ My favorite combination: sass for syntax capabilities (write less code) + css va
 
 **Async with babel**  
 
-## Modules 
-
-**ES6 modules: what's the syntax?**  
-myModule.js --- `export default hi;`   
-index.js --- `import hello from './myModule';` (can use `hello` or whatever I like because export is default)
-
-
 ## Real-time
 
 **Message broker: what's the diff between a topic and queue, and when would you use one over the other?**  
