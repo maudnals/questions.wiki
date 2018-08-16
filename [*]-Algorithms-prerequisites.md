@@ -1,4 +1,4 @@
-## Big O Notation  
+## Big O Notation 🔄1  
 
 ### Give some typical runtimes, from most costly to least costly, with big O notation
 t is the time, n is the input size. 
