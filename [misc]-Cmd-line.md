@@ -1,6 +1,8 @@
 ### How to make a dir and navigate into it ?
 `mkdir movie-bot && cd movie-bot` 
 
+## SSH and permissions 
+
 ### How to create an SSH key? 
 First backup existing keys:  
 `mkdir key_backup`
