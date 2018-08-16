@@ -24,7 +24,11 @@ class Person {
 }
 ```
 
-## Operations
+## Operations 
+
+### How to safely copy an array or object?  
+Use spread:  
+`...`.
 
 ### How to transform arguments into an array? 
   ```javascript 
