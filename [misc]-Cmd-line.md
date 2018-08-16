@@ -13,7 +13,12 @@ Then create mine:
 ### How to add an SSH key?  
 `ssh-ad id_rsa* key_backup`  
 
-### What is an SSH key? 
+### What is an SSH key?   
+The Secure Shell (SSH) system can be configured to allow the use of different types of authentication: usually with a password, but you can also authenticate using Public-key Cryptography.   
+You do this by generating a SSH key pair, consisting of: 
+* a public key - that you copy to the system you're connecting to ; 
+* a private key - that you keep the private key on your own system, or on the system you're connecting from.  
+These keys are only used for authentication purposes, and play no role once the connection is established.
 
 ### How to see permissions?  
 `ls -l` 
