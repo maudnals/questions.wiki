@@ -1,6 +1,12 @@
 ### What does `ReactDOM.render(JSX code, DOM element ref)` do? 
 It renders a JS function as a component to the real DOM.
 
+### What is `src/index.js` for?    
+* imports React and ReactDOM
+* mounts React root component onto the DOM 
+```javascript 
+ReactDOM.render(<App />, document.getElementById('root')); 
+```
 
 ### What is `public/index.html` for?  
 * root element where the React app will be mounted 
