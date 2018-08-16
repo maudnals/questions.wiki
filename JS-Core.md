@@ -1,4 +1,4 @@
-### How to compute the min/max of an array of numbers?
+#### How to compute the min/max of an array of numbers?
 `Math.min(...array1));` 
 
 ### What happens when writing an arrow function on one line (or at least the opening parenthesis on the same line)?
