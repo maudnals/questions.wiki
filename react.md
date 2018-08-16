@@ -6,8 +6,8 @@ It renders a JS function as a component to the real DOM.
 ### What's the `public` folder when using `create-react-app`?
 
 It's the root folder that gets served by our **local dev server**.   
-It looks like our bundle (!== index.js) is inhected and updated at runtime into index.html ; that's what the dev servr does.
-That's why `index.html` in `public` doesn't contain a script tag in VS code, but it does in the browser console.
+It looks like our bundle (!== index.js) is injected and updated at runtime into index.html ; that's what the dev server does.
+That's why `public/index.html` doesn't contain a script tag in VS code, but it does in the browser console.
 
 ### How to build for our prod server?
 * `yarn build` ---> a `build` folder will be created. See how `build/index.html` contains a script tag pointing to the bundle. 
