@@ -9,7 +9,7 @@ ReactDOM.render(<App />, document.getElementById('root'));
 ```
 
 ### What is `public/index.html` for?  
-* root element where the React app will be mounted 
+* root element where the React root component (`<App/>`) will be mounted 
 * manual other script inserts (note that the bundle will be injected by webpack automatically) 
 
 It will be retaken by the dev server and for the build, beware!
