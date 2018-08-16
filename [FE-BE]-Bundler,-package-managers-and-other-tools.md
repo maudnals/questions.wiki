@@ -58,7 +58,8 @@ Because it doesn't just bundle - it enables us to apply a couple fo build steps.
 * modules
 * plugins 
 * ...  
-we pack modulesmvs plugins vs test? Top down or bottom up? 
+we pack modulesmvs plugins vs test? 
+**Also:Top down or bottom up? **
 What does `module` mean in `webpack.config.js`?
 Not very intuitive: `module` is an object in which is defined how webpack should deal with different types of modules. In the webpack sense, a module can be: an ES2015 import, an AMD require, a CommonJS require(), a CSS/SaSS/less @import, an image url in a stylesheet (url(...)) or html (<img src=...>) file.     
 
@@ -74,7 +75,18 @@ Not very intuitive: `module` is an object in which is defined how webpack should
   
 ### What is webpack's url-loader for? 
 Webpack plugin url-loader will convert any asset url (either a path required from JS, or an asset URL in css) into a base-64 string inlined into my bundle. 
-It's very nice for small assets, for which it's more performant to have it inlined in the bundle rather than making a new network request just for this.  
+It's very nice for small assets, for which it's more performant to have it inlined in the bundle rather than making a new network request just for this.   
+
+
+### Style-loader vs css-loader?  
+CSS loader is just a translater which resolves imports and URLs. 
+Style loader turns CSS into JS modules that inject <style> tags.
+Workflow example: 
+* with theLess loader: Turn file.less into plain CSS  
+* with the CSS loader: Resolve all the imports and url(...)s in the CSS 
+* with the style loader: Insert those styles into the page  (STYLE LOADER IS THE ONE WHO DOES THE INSERT JOB)
+
+https://stackoverflow.com/questions/34039826/webpack-style-loader-vs-css-loader
 
 ### What is webpack-merge for?   
 It's useful to merge webpack configurations (common+dev or common+prod).  
