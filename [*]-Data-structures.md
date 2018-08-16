@@ -9,7 +9,7 @@ Each position in the array has an index, starting at 0.
 
 ### Runtimes 
 (Worst Case)  
-lookup:	O(1) because index 
+lookup:	O(1) because index   
 append:	O(1)  
 insert:	O(n)  
 delete:	O(n)  
