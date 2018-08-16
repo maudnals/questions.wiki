@@ -1,6 +1,8 @@
 ## JS types ?
 
-Primitive types vs reference types (array, objects).  
+Primitive types  
+vs  
+Reference types (array, objects): pointer in memory.  
 
 
 ## JS classes 
