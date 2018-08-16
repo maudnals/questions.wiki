@@ -5,6 +5,7 @@ It renders a JS function as a component to the real DOM.
 ### What is `public/index.html` for?  
 * root element where the React app will be mounted 
 * manual other script inserts (note that the bundle will be injected by webpack automatically) 
+
 It will be retaken by the dev server and for the build, beware!
 
 ### Where should the root HTML element where the React app is mounted be? 
