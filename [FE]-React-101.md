@@ -91,7 +91,17 @@ Under the hood: state is a class ppty of the `Component` class.
 NB:   
 * The name `state` is mandatory.  
 * State can only be manipulated by class-based components.  
-* Functional components can read it but not manipulate it.
+* Functional components can read it but not manipulate it.  
+
+
+### How to keep a lower-level component stateless?  
+* State remains in the container component  
+* Keep the inner component functional  
+* If an event from inside the functional component needs to change state, e.g. change its age:  
+   * pass the handler (defined in the container component) to the inner component as a **prop**  
+   * if need to pass arguments - for example if the state change relates to this inner component such as change own age - use **bind** :   
+   `increaseAgeHandler={this.increaseAgeHandler.bind(this, this.state.persons[2])}`   
+   Remember: bind creates a new function, it doesn't execute the function's inner code.  
 
 
 ## Class and this 
@@ -106,17 +116,10 @@ Use arrow function to keep the this context: .then((response) => {
  console.log(response.data);
 })
 
+## Misc 
 
-
-
-
-
-
-
-
-
-
-
+### How to pass down props from a container to an inner component?
+`<Child {...this.props}></Child>`  
 
 ### How to mutate the state? 
 Use `this.setState()`.  
@@ -124,38 +127,15 @@ NOT NEEDED: `this.setState(Object.assign(this.state,...)`
 React already does that under the hood within `setState()`: the argument of `setState` gets merged with the
 original state.   
 
-### How to keep a lower-level component stateless?  
-* State remains in the container component  
-* Keep the inner component functional  
-* If an event from inside the functional component needs to change state, e.g. change its age:  
-   * pass the handler (defined in the container component) to the inner component as a **prop**  
-   * if need to pass arguments - for example if the state change relates to this inner component such as change own age - use **bind** :   
-   `increaseAgeHandler={this.increaseAgeHandler.bind(this, this.state.persons[2])}`   
-   Remember: bind creates a new function, it doesn't execute the function's inner code.  
-   
-
-### Conditional display?  
-React only renders to the DOM when the condition is true. 
-! No block statements like `if` - only ternary operators are allowed. 
-
 ### What's a must when rendering a list in react?  
 NB a list in react = anything using array map.  
 Using key ppty, to make virtual DOM diff possible and so that react can target re-rendering to only elements that changed. Important for performance on larger lists.  
 
 ### What's the good practice for conditional JSX?  
-Don't do it in `return()`.  
-
-
-### JS Core tips very useful in react:  
-* object spread operator
-
+Don't do it in the JSX `return()`, but before, e.g. in `render()`'s body.  
 
 ### How to handle an HTTP request error locally in the UI?  
 One way is to have a `error` ppty on the local state, to set it to `true` in the catch callback of a promise, and to use its value for conditional rendering in `render` method.
 
-### GOTCHAS  
-* when a prop is not passed, it fails silently. Just nothing displayed or called.  
-
-
-  
-
+### What happens when a prop is not passed?  
+It fails silently. Just nothing displayed or called.  
