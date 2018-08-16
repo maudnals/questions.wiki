@@ -11,13 +11,13 @@ Reference types (array, objects): pointer in memory, ie passed by reference.
 map, filter, reduce  
 find, findIndex  
 slice: return a portion of an existing array   
-splice: adds/removes elements from an array  
+**splice**: adds/removes elements from an array  
 
 ⚠️ Mutators:  
-pop (also returns the last element) , push (returns new length), shift (returns new length), unshift (also returns the first element) 
-splice   
+pop (also returns the last element) , push (returns new length), shift (returns new length), unshift (also returns the first element)  
+**splice**   
 sort  
-reverse
+**reverse**
 
 
 ## JS classes 
