@@ -18,7 +18,7 @@ Then create mine:
 ### How to see permissions?  
 `ls -l` 
 --> 
-`-rw-r--r--@ 1 d068996  1694527156    84 Aug  7 10:52 config` // rw: owner has read and write, r: group has read, everybody has read.
+`-rw-r--r--@ 1 d068996  1694527156    84 Aug  7 10:52 config` // rw: owner has read and write, r: group has read, everybody has read.  
 NB: an "x" would stand for "execute".
 
 ### How to change permissions?  
