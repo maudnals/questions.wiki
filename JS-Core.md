@@ -22,7 +22,7 @@ class Person {
 ### How to transform arguments into an array? 
   ```javascript 
 myFunc(...args) {
-  return args.sort();
+    return args.sort();
 }
 ```
 
