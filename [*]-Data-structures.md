@@ -17,7 +17,7 @@ delete:	O(n)
 * Fast appends. Adding a new element at the end of the array takes O(1) time.
 
 ### What are arrays weaknesses?  
-* Fixed size. You need to specify how many elements you're going to store in your array ahead of time. Unless you're using a dynamic array. NB: Arrays in JavaScript are dynamic.
+* Fixed size. You need to specify how many elements you're going to store in your array ahead of time. Unless you're using a dynamic array. NB: Arrays in JavaScript and ruby are dynamic (data type and size).
 * Costly inserts and deletes. You have to "scoot over" the other elements to fill in or close gaps, which takes worst-case O(n) time.
 
 ### Data structures built on arrays
