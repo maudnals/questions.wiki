@@ -1,4 +1,24 @@
-#### How to compute the min/max of an array of numbers?
+## JS classes 
+
+### How to define ppties and methods? 
+Ppties can be directly defined in the class body (instead of in the constructor).  
+Methods can be defined as function syntax, or as variables arrow functions. 
+```javascript
+class Person {
+  name = "";
+  constructor() {
+  } 
+  printName() {
+    // ...
+  }
+  const sayHi = () => {
+    // ...
+  }
+}
+```
+
+
+### How to compute the min/max of an array of numbers?
 `Math.min(...array1));` 
 
 ### What happens when writing an arrow function on one line (or at least the opening parenthesis on the same line)?
