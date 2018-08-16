@@ -3,7 +3,7 @@ It renders a JS function as a component to the real DOM.
 
 ### What is `src/index.js` for?    
 * imports React and ReactDOM
-* mounts React root component onto the DOM 
+* mounts React root component onto the DOM: 
 ```javascript 
 ReactDOM.render(<App />, document.getElementById('root')); 
 ```
