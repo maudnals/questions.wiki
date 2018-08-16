@@ -21,7 +21,7 @@ class Person {
 
 ### How to transform arguments into an array? 
   ```javascript 
-myFunc(...args) {
+myFunc(...args) { // rest (!== spread)
     return args.sort();
 }
 ```
