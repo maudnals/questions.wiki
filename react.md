@@ -3,10 +3,11 @@ It renders a JS function as a component to the real DOM.
 
 
 
-### What's one key feature of React? 
+### What's the `public` folder when using `create-react-app` ?
 
-ThReact builds on the fact that it can rerender all the time to simplify the programming model. T
-his allows you to define once how you want the view to look given a state and then just rerender the view on "every" change of state.
+It's trhe root folder that gets served by our local dev server.
+
+### How to handle an HTTP request error locally in the UI?   
 
 ### Where exactly is the `React` import used in a React component?   
 JSX (return value of render() method) compiles to `React.createElement(...)`.    
