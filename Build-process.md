@@ -2,6 +2,9 @@
 
 **Where does "env" come from?** 
 
+#### What is a dev server? 
+It's a web server running locally.
+
 #### What's the whole point of having a build workflow? 
 * Optimization: minification etc.) 
 * Productivity: benefit from autoprefixer and the like 
