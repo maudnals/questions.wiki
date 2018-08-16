@@ -6,4 +6,10 @@ Some algorithms like binary search are built around a sorted data structure.
 
 ## Sorting algos 
 
-http://blog.benoitvallon.com/sorting-algorithms-in-javascript/sorting-algorithms-in-javascript/
+http://blog.benoitvallon.com/sorting-algorithms-in-javascript/sorting-algorithms-in-javascript/ 
+
+https://hackernoon.com/programming-with-js-insertion-sort-1316df8354f5 
+http://blog.benoitvallon.com/sorting-algorithms-in-javascript/the-insertion-sort-algorithm/ 
+
+
+https://www.geeksforgeeks.org/fundamentals-of-algorithms/
