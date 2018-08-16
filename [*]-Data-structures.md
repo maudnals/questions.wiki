@@ -1,4 +1,4 @@
-## (Static) Arrays 
+## (Static) Arrays (reviewed: 1)
 
 ⚠️In JS (and ruby?), arrays are dynamic (data type and size). But they're still called arrays.  
 In this section we'll consider only static arrays.
