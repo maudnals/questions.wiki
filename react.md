@@ -3,10 +3,14 @@ It renders a JS function as a component to the real DOM.
 
 
 
-### What's the `public` folder when using `create-react-app` ?
+### What's the `public` folder when using `create-react-app`?
 
-It's the root folder that gets served by our local dev server.  
-... And also by our prod server, since we'll basically paste the content of `public` onto our prod server.
+It's the root folder that gets served by our **local dev server**.  
+That's why `index.html` in `public` doesn't contain a script tag.
+
+### How to build for our prod server?
+* `yarn build` ---> a `build` folder will be created. See how `index.html` contains a script tag pointing to the bundle. 
+* paste the content of `public` onto our prod server.
 
 ### How to handle an HTTP request error locally in the UI?   
 
