@@ -1,7 +1,13 @@
-## Mis cmd line stuff
+## Misc commands
  
 ### How to make a dir and navigate into it ?
-`mkdir movie-bot && cd movie-bot` 
+`mkdir movie-bot && cd movie-bot`  
+
+### How to create a file ?
+`touch` 
+
+### How to open a folder ? 
+`open .`
 
 ## SSH and permissions 
 
