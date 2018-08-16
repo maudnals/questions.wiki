@@ -22,12 +22,17 @@ Then create mine:
 NB: an "x" would stand for "execute".
 
 ### How to change permissions?   
-`chmod 060 id_rsa.pub`  
-0, 6, and 0 each individually represent the permissions for the user, group, and others, in that order.  
+`chmod 600 id_rsa.pub`  
+
+6, 0 and 0 each individually represent the permissions for the user, group, and others, in that order.  
 And 6 = 4 + 2. 
 
 4 = "read",
 2 = "write",
 1 = "execute", 
-0 = "no permission".
+0 = "no permission". 
+
+`chmod 600 file` – owner can read and write  
+`chmod 700 file` – owner can read, write and execute  
+`chmod 666 file` – all can read and write  
 
