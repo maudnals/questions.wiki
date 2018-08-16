@@ -12,6 +12,8 @@ https://hackernoon.com/programming-with-js-insertion-sort-1316df8354f5
 http://blog.benoitvallon.com/sorting-algorithms-in-javascript/the-insertion-sort-algorithm/  
 https://medium.com/javascript-algorithms/javascript-algorithms-insertion-sort-59b6b655373c
 
-https://medium.com/basecs/making-sense-of-merge-sort-part-1-49649a143478
+https://medium.com/basecs/making-sense-of-merge-sort-part-1-49649a143478 
+
+https://medium.com/@kamyarg/comparison-sorting-algorithms-and-mystery-of-nlogn-complexity-d7e80c34876
 
 https://www.geeksforgeeks.org/fundamentals-of-algorithms/
