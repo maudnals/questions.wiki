@@ -18,7 +18,12 @@ Special ones: linear, quadratic.
 https://gist.github.com/jhwheeler/995dab35210c550b51b3b4160933a541 
 
 #### NB  
-Something can be worst case O(n) and best case O(1) runtime.
+Something can be worst case O(n) and best case O(1) runtime. 
+
+## Logarithms 
+
+#### What famous serach algorithm has a log in its complexity? Why? Implement it.   
+Binary search - see github repo.
 
 ## RAM 
 
