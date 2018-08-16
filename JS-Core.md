@@ -1,3 +1,8 @@
+## JS types ?
+
+Primitive types vs reference types (array, objects).  
+
+
 ## JS classes 
 
 ### How to define ppties and methods? 
