@@ -11,8 +11,17 @@ http://blog.benoitvallon.com/sorting-algorithms-in-javascript/sorting-algorithms
 https://hackernoon.com/programming-with-js-insertion-sort-1316df8354f5 
 http://blog.benoitvallon.com/sorting-algorithms-in-javascript/the-insertion-sort-algorithm/  
 https://medium.com/javascript-algorithms/javascript-algorithms-insertion-sort-59b6b655373c
+https://gist.github.com/claudiahdz/d46e6558e6cf4346b6a3de826baca710
+
+https://gist.github.com/claudiahdz/02d49aebb02030cd4364b01ce134cc20
+https://gist.github.com/vaidehijoshi/df3c260603d5feeaa32a1e7903ee5193
+
+https://gist.github.com/claudiahdz/39a86084edaaabe7fc17c321c0bb6896
 
 https://medium.com/basecs/making-sense-of-merge-sort-part-1-49649a143478 
+https://gist.github.com/claudiahdz/d46e6558e6cf4346b6a3de826baca710
+
+https://medium.com/basecs/bubbling-up-with-bubble-sorts-3df5ac88e592
 
 https://medium.com/@kamyarg/comparison-sorting-algorithms-and-mystery-of-nlogn-complexity-d7e80c34876
 
