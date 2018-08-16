@@ -1,69 +1,16 @@
+## Components 
+
+### What's a react component?  
+A function that returns some JSX.  
+
+### Why is the `React` import needed in a React component?   
+JSX (return value of render() method) compiles to `React.createElement(...)`.  
+
 ### What does `ReactDOM.render(JSX code, DOM element ref)` do? 
-It renders a JS function as a component to the real DOM.
-
-### What is `src/index.js` for?    
-* imports React and ReactDOM
-* mounts React root component (`<App/>`) onto the DOM: 
-```javascript 
-ReactDOM.render(<App />, document.getElementById('root')); 
-```
-
-### What is `public/index.html` for?  
-* root element where the React root component (`<App/>`) will be mounted 
-* manual other script inserts (note that the bundle will be injected by webpack automatically) 
-
-It will be retaken by the dev server and for the build, beware!
-
-### Where should the root HTML element where the React app is mounted be? 
-In `public/index.html`.
-
-### What's the `public` folder when using `create-react-app`?
-
-It's the root folder that gets served by our **local dev server**.   
-It looks like our bundle (!== index.js) is injected and updated at runtime into index.html via the build workflow (and then served onto our dev server). 
-That's why `public/index.html` doesn't contain a script tag in VS code, but it does in the browser console.
-
-### How to build for our prod server?
-* `yarn build` ---> a `build` folder will be created. See how `build/index.html` contains a script tag pointing to the bundle. 
-* paste the content of `public` onto our prod server.
-
-### How to handle an HTTP request error locally in the UI?   
-
-### Where exactly is the `React` import used in a React component?   
-JSX (return value of render() method) compiles to `React.createElement(...)`.    
-
-### How to pass down props from a container to an inner component?
-`<Child {...this.props}></Child>`  
-
-### Can HOC also be used to wrap a stateless component (functional)? 
-Yes! That's the point.
-
-### What's the correct notation when importing a component?  
-`Person.js`: // capital P is a just convention  
-`export default person; // here by convention: use uppercase P for smart components and lowercase p for dumb (functional) components.`  
-`X.js`:   
-`import Person from 'path/to/Person.js'; // !!! for JSX to understand Person as a react component the capital letter is a must (even if the export is default so in a non-react context it can be named whatever).` 
-
-### How is a react app architectured?  
-A react app is typically component tree:  
-* one root component, the `App` component   
-* a potentially infinite amount of nested child components.   
-
-Tips:
-* Stateful components, who manage state, should have a lean render method - they shouldn't be involved in UI manipulations too much.  
-* Always favor stateless components over stateful    
+It renders a JS function as a component to the real DOM. 
 
 
-Structure:  
-`src`   
-|-- `assets`  
-|-- `containers`   
-|-- `components` (inkl ui-utils)  
-|-- `hoc`  
-`App.js`  
-`index.js`   
-`index.css`   
-`registerServiceWorkers.js`  
+## JSX
 
 ### What's JSX?  
 JSX is JS that looks like HTML. Compiled onto JS via Babel.  
@@ -78,11 +25,15 @@ becomes
     );`.  
     Much nicer.
 
-
-
 ### JSX constraints? 
 * Only one parent (buyt not anymore actually)  
 * Some words forbidden because they're JS, e.g. `class` (--> `className`) 
+
+### What's the convention for a JSX file xtension?  
+`.js`
+
+
+## Stateful vs stateless
 
 ### What are two ways of creating a react component?  
 **Dumb component (= stateless = functional = presentational)**  
@@ -120,8 +71,6 @@ export default Person;
 NB - Sometimes one needs to convert a component to class-based just on order to use proptypes. It can still remain in the `components` folder!
 Tip - a stateful component should have a rather lean `render()` method.
 
-### What's the convention for a JSX file xtension?  
-`.js`
 
 ### Props vs State?    
 What they have in common:  
@@ -144,14 +93,89 @@ NB:
 * State can only be manipulated by class-based components.  
 * Functional components can read it but not manipulate it.
 
-### What's a react component?  
-A function that returns some JSX. 
 
-### What does `this` refers to in a `class X extends Component`?  
-To the class (that's just ES6). 
+## Class and this 
 
-### About event handlers? 
-Use ES6 arrow functions to keep the reference `this`--- this class, to be able to access state. 
+### WWhat syntax to use for class methods in react? 
+In `class X extends Component`, `this` refers to the class (that's just ES6).  
+So for event handlers: use ES6 arrow functions to keep the reference `this`---this class, to be able to access state.  
+In general, favor arrow functions since it never hurts and only does good.
+
+### What to look for when using then() in a class method? 
+Use arrow function to keep the this context: .then((response) => {
+ console.log(response.data);
+})
+
+
+
+
+
+### What is `src/index.js` for?    
+* imports React and ReactDOM
+* mounts React root component (`<App/>`) onto the DOM: 
+```javascript 
+ReactDOM.render(<App />, document.getElementById('root')); 
+```
+
+### What is `public/index.html` for?  
+* root element where the React root component (`<App/>`) will be mounted 
+* manual other script inserts (note that the bundle will be injected by webpack automatically) 
+
+It will be retaken by the dev server and for the build, beware!
+
+### Where should the root HTML element where the React app is mounted be? 
+In `public/index.html`.
+
+### What's the `public` folder when using `create-react-app`?
+It's the root folder that gets served by our **local dev server**.   
+It looks like our bundle (!== index.js) is injected and updated at runtime into index.html via the build workflow (and then served onto our dev server). 
+That's why `public/index.html` doesn't contain a script tag in VS code, but it does in the browser console.
+
+### How to build for our prod server?
+* `yarn build` ---> a `build` folder will be created. See how `build/index.html` contains a script tag pointing to the bundle. 
+* upload the content of `public` onto our prod server.
+
+### How to handle an HTTP request error locally in the UI?   
+  
+
+### How to pass down props from a container to an inner component?
+`<Child {...this.props}></Child>`  
+
+### Can HOC also be used to wrap a stateless component (functional)? 
+Yes! That's the point.
+
+### What's the correct notation when importing a component?  
+`Person.js`: // capital P is a just convention  
+`export default person; // here by convention: use uppercase P for smart components and lowercase p for dumb (functional) components.`  
+`X.js`:   
+`import Person from 'path/to/Person.js'; // !!! for JSX to understand Person as a react component the capital letter is a must (even if the export is default so in a non-react context it can be named whatever).` 
+
+### How is a react app architectured?  
+A react app is typically component tree:  
+* one root component, the `App` component   
+* a potentially infinite amount of nested child components.   
+
+Tips:
+* Stateful components, who manage state, should have a lean render method - they shouldn't be involved in UI manipulations too much.  
+* Always favor stateless components over stateful    
+
+
+Structure:  
+`src`   
+|-- `assets`  
+|-- `containers`   
+|-- `components` (inkl ui-utils)  
+|-- `hoc`  
+`App.js`  
+`index.js`   
+`index.css`   
+`registerServiceWorkers.js`  
+
+
+
+
+
+
 
 ### How to mutate the state? 
 Use `this.setState()`.  
@@ -175,10 +199,10 @@ React only renders to the DOM when the condition is true.
 
 ### What's a must when rendering a list in react?  
 NB a list in react = anything using array map.  
-What's important is using a unique key ppty, to make virtual DOM diff possible and so that react can target re-rendering to only elements that changed. Important for performance on larger lists.  
+Using key ppty, to make virtual DOM diff possible and so that react can target re-rendering to only elements that changed. Important for performance on larger lists.  
 
 ### What's the good practice for conditional JSX?  
-Don't do it in return.  
+Don't do it in `return()`.  
 
 
 ### JS Core tips very useful in react:  
@@ -192,9 +216,5 @@ One way is to have a `error` ppty on the local state, to set it to `true` in the
 * when a prop is not passed, it fails silently. Just nothing displayed or called.  
 
 
-### What to look for when using then() in a class method? 
-Use arrow function to keep the this context: .then((response) => {
- console.log(response.data);
-})
   
 
