@@ -11,7 +11,7 @@ class Person {
   printName() {
     // ...
   }
-  const sayHi = () => {
+  sayHi = () => {
     // ...
   }
 }
