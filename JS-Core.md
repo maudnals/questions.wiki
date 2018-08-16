@@ -1,8 +1,23 @@
-## JS types ?
+## JS types
 
-Primitive types  
+### What are the two big types in JS? 
+Primitive types: passed by value   
 vs  
-Reference types (array, objects): pointer in memory.  
+Reference types (array, objects): pointer in memory, ie passed by reference.  
+
+## Array functions 
+
+### List some 
+map, filter, reduce  
+find, findIndex  
+slice: return a portion of an existing array   
+splice: adds/removes elements from an array  
+
+! Mutators: 
+pop (also returns the last element) , push (returns new length), shift (returns new length), unshift (also returns the first element) 
+splice   
+sort  
+reverse
 
 
 ## JS classes 
