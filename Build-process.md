@@ -5,7 +5,10 @@
 #### What's the whole point of having a build workflow? 
 * Optimization: minification etc.) 
 * Productivity: benefit from autoprefixer and the like 
-* Use next-gen JS features: thanks to Babel, that needs a build process
+* Use next-gen JS features: thanks to Babel, that needs a build process 
+
+#### Why is webpack useful? 
+Because it doesn't just bundle - it enables us to apply a couple fo build steps.
 
 
 #### Yarn vs npm: what's the difference?
