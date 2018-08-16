@@ -13,7 +13,7 @@ With big O notation we express the runtime in terms of **how quickly it grows re
 _This function runs in O(n) time._  
 or  
 _Our runtime is O(n)._    
-Special ones: linear, quadratic.  
+Special ones: linear, quadratic.   
 
 ### What's the runtime of the following?  
 https://gist.github.com/jhwheeler/995dab35210c550b51b3b4160933a541 
