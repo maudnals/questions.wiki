@@ -21,8 +21,13 @@ Then create mine:
 `-rw-r--r--@ 1 d068996  1694527156    84 Aug  7 10:52 config` // rw: owner has read and write, r: group has read, everybody has read.  
 NB: an "x" would stand for "execute".
 
-### How to change permissions?  
+### How to change permissions?   
+`chmod 060 id_rsa.pub`
+Here the digits 0, 6, and 0 each individually represent the permissions for the user, group, and others, in that order.  
+And 6 = 4 + 2. 
 
-chmod 0600 id_rsa.pub
-chmod 0644 id_rsa.pub
+4 = "read",
+2 = "write",
+1 = "execute", 
+0 = "no permission".
 
