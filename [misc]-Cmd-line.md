@@ -1,3 +1,5 @@
+## Mis cmd line stuff
+ 
 ### How to make a dir and navigate into it ?
 `mkdir movie-bot && cd movie-bot` 
 
