@@ -1,3 +1,8 @@
+### What does `ReactDOM.render()` do? 
+It renders a JS function as a component to the real DOM.
+
+
+
 ### What's one key feature of React? 
 
 ThReact builds on the fact that it can rerender all the time to simplify the programming model. T
