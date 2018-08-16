@@ -6,7 +6,7 @@ It renders a JS function as a component to the real DOM.
 ### What's the `public` folder when using `create-react-app` ?
 
 It's the root folder that gets served by our local dev server.  
-... And also by our prod server, since we'll basically paste the content of `public` onto our server.
+... And also by our prod server, since we'll basically paste the content of `public` onto our prod server.
 
 ### How to handle an HTTP request error locally in the UI?   
 
