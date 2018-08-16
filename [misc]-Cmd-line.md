@@ -3,7 +3,17 @@
 
 ## SSH and permissions 
 
-### How to create an SSH key? 
+### What is an SSH key?   
+The Secure Shell (SSH) system can be configured to allow the use of different types of authentication: usually with a password, but you can also authenticate using Public-key Cryptography (as opposed to symmetric cryptography).   
+You do this by generating a **SSH key pair**, consisting of: 
+* a public key - that will be used for **encryption**, and that you copy to the system you're connecting to ; 
+* a private key - that will be used for **decryption**, and that you keep the private key on your own system, or on the system you're connecting from.  
+These keys are only used for authentication purposes, and play no role once the connection is established. 
+ 
+![](https://user-images.githubusercontent.com/9762897/44193794-50c10b00-a134-11e8-9d1a-bff1b23c7576.png) 
+
+
+### How to create an SSH key pair? 
 First backup existing keys:  
 `mkdir key_backup`
 `cp id_rsa* key_backup`  
@@ -12,15 +22,6 @@ Then create mine:
 
 ### How to add an SSH key?  
 `ssh-ad id_rsa* key_backup`  
-
-### What is an SSH key?   
-The Secure Shell (SSH) system can be configured to allow the use of different types of authentication: usually with a password, but you can also authenticate using Public-key Cryptography (as opposed to symmetric cryptography).   
-You do this by generating a SSH key pair, consisting of: 
-* a public key - that will be used for **encryption**, and that you copy to the system you're connecting to ; 
-* a private key - that will be used for **decryption**, and that you keep the private key on your own system, or on the system you're connecting from.  
-These keys are only used for authentication purposes, and play no role once the connection is established. 
- 
-![](https://user-images.githubusercontent.com/9762897/44193794-50c10b00-a134-11e8-9d1a-bff1b23c7576.png)
 
 
 ### How to see permissions?  
