@@ -9,11 +9,13 @@ Each position in the array has an index, starting at 0.
 
 ### Runtimes 
 (Worst Case)  
-space:	O(n)  
-lookup:	O(1)  
+lookup:	O(1) because index 
 append:	O(1)  
 insert:	O(n)  
 delete:	O(n)  
+
+### What is the memory space ? 
+O(n)  
 
 ### What are arrays strengths?  
 * Fast lookups. Retrieving the element at a given index takes O(1) time, regardless of the length of the array. 
