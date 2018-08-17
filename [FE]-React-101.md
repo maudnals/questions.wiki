@@ -1,4 +1,4 @@
-## Components 
+## Components 🔄1 
 
 ### What's a react component?  
 A function that returns some JSX.  
