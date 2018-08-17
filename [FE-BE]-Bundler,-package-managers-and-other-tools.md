@@ -154,6 +154,17 @@ CommonJS (because node!)
  
 ### What do the following do?     
 path.join(__dirname, 'dist') --> returns the correct file path of currentDirectory/dist. 
-path.resolve(__dirname, "../") --> returns the correct file path of parentDirectory/dist.  
+path.resolve(__dirname, "../") --> returns the correct file path of parentDirectory/dist.   
+
+
+### How does lazy loading work ? 
+```javascript
+import Mountain from './containers/Mountain';
+```
+--->
+```javascript
+import asyncComponent from './hoc/asyncComponent';
+``` 
+No need to import Mountain synchronously anymore.
  
 
