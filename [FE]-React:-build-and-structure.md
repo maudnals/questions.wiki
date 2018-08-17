@@ -79,11 +79,18 @@ I don't have just a package json file anymore, there's also a config folder with
 
 ### How does lazy loading work ? 
 ```javascript
-import Mountain from './containers/Mountain';
+import Mountain from './containers/Mountain'; 
+//... class def starts
+<Route path="/mountain" exact component={Mountain}/>
 ```
 --->
 ```javascript
-import asyncComponent from './hoc/asyncComponent';
+import asyncComponent from './hoc/asyncComponent'; 
+const AsyncMountain = asyncComponent(() => {
+  return import('./containers/Mountain.js');
+}); 
+// ... class def starts 
+<Route path="/mountain" exact component={AsyncMountain}/>
 ``` 
 No need to import Mountain synchronously anymore.
  
