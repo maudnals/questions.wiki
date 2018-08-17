@@ -74,4 +74,16 @@ I don't have just a package json file anymore, there's also a config folder with
 ### How to use sass in a create-react-app project? 
 * Eject 
 * Install as an npm **dev** dependency  
-* Edit the webpack dev config: Add a new rule as `test: /\.scss$/` before the existing css block, so the project still works with both. Before is important, since order matters in webpack config. 
+* Edit the webpack dev config: Add a new rule as `test: /\.scss$/` before the existing css block, so the project still works with both. Before is important, since order matters in webpack config.  
+
+
+### How does lazy loading work ? 
+```javascript
+import Mountain from './containers/Mountain';
+```
+--->
+```javascript
+import asyncComponent from './hoc/asyncComponent';
+``` 
+No need to import Mountain synchronously anymore.
+ 
