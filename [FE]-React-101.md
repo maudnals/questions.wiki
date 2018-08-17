@@ -26,7 +26,7 @@ becomes
     Much nicer.
 
 ### JSX constraints? 
-* Only one parent (buyt not anymore actually)  
+* Only one parent (but not anymore actually)  
 * Some words forbidden because they're JS, e.g. `class` (--> `className`) 
 
 ### What's the convention for a JSX file xtension?  
