@@ -54,17 +54,28 @@ A great popular feature is hot module reloading (browser refreshes automatically
 
 ## Build: webpack
 
-### Why is webpack useful? 
-Because it doesn't just bundle - it enables us to apply a couple fo build steps. 
+### What is webpack and why is webpack useful? 
+It's a bundler. 
+But not only: it also enables us to apply transformations/optimizations ("build steps").   
 
-### What are the key concepts in webpack? 
-* modules
-* plugins 
+![](https://user-images.githubusercontent.com/9762897/44253105-c1345e80-a1fe-11e8-9357-39a6c68d4c82.png) 
+ 
+### What are the key concepts in webpack?  And how does it refelect in `webpack.config.js` ?
+* entry (e.g. `app.js`): wp build the full dependency graph from this entry point 
+modules 
+* loaders: apply transformations on a per-file level. E.g.: babel-loader, css-loader   
+* plugins: apply transformations on the concatenated files, i.e. on the bundle. E.g.: uglify
+* output (e.g. `dist/bundle.js`): the one concatenated output
+
 * ...  
-we pack modulesmvs plugins vs test? 
-**Also:Top down or bottom up? **
+we pack modulesmvs plugins vs test?  
+**Also:Top down or bottom up? ** 
+
 What does `module` mean in `webpack.config.js`?
-Not very intuitive: `module` is an object in which is defined how webpack should deal with different types of modules. In the webpack sense, a module can be: an ES2015 import, an AMD require, a CommonJS require(), a CSS/SaSS/less @import, an image url in a stylesheet (url(...)) or html (<img src=...>) file.     
+Not very intuitive: `module` is an object in which is defined how webpack should deal with different types of modules. In the webpack sense, a module can be: an ES2015 import, an AMD require, a CommonJS require(), a CSS/SaSS/less @import, an image url in a stylesheet (url(...)) or html (<img src=...>) file.      
+
+
+### Why call the config file `webpack.config.js`?
 
 ### How does a typical folder structure look like for webpack config?  
 `webpack.config.js`  (using webpackMerge)  
