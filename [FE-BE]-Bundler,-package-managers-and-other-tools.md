@@ -11,7 +11,7 @@ Beware:
 `import { X } from './path/to/X';` // This will break since this {} syntax is for **named** exports.    
 
 ### CommonJS (node) modules vs ES6 modules: syntax diff?
-CommomJS (node): `module.exports` , `require` 
+CommomJS (node): `module.exports` , `require`   
 ES6: `import x from '...'`, `import {x} from '...'`, `export`, `export default`.   
 
 ## Package managers 
