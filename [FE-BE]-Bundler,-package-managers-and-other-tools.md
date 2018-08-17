@@ -87,6 +87,10 @@ Not very intuitive: `module` is an object in which is defined how webpack should
 --- `webpack.prod.js`  
 --- `common-paths.js`
   
+### Are webpack and webpack-dev dev dependency or production dependencies? 
+Dev dependencies - once the app is built, no need for any of these at runtime.  
+`npm i --save-dev wepback webpack-dev-server`. 
+
 ### What is webpack's url-loader for? 
 Webpack plugin url-loader will convert any asset url (either a path required from JS, or an asset URL in css) into a base-64 string inlined into my bundle. 
 It's very nice for small assets, for which it's more performant to have it inlined in the bundle rather than making a new network request just for this.   
