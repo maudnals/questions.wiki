@@ -92,5 +92,16 @@ const AsyncMountain = asyncComponent(() => {
 // ... class def starts 
 <Route path="/mountain" exact component={AsyncMountain}/>
 ``` 
-No need to import Mountain synchronously anymore.
+No need to import Mountain synchronously anymore. 
+
+### What does `index.js` look like for an app that's using react-router?   
+```javascript
+// ... imports
+const app = (
+  <BrowserRouter>
+    <App></App>
+  </BrowserRouter>
+);
+ReactDOM.render(app, document.getElementById("root")); 
+```
  
