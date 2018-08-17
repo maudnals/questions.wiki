@@ -87,7 +87,7 @@ Not very intuitive: `module` is an object in which is defined how webpack should
 --- `webpack.prod.js`  
 --- `common-paths.js`
   
-### Are webpack and webpack-dev dev dependency or production dependencies? 
+### Are `webpack` and `webpack-dev-server` dev dependencies or production dependencies? 
 Dev dependencies - once the app is built, no need for any of these at runtime.  
 `npm i --save-dev wepback webpack-dev-server`. 
 
