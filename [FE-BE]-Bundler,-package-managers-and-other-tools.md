@@ -103,6 +103,13 @@ Dev dependencies - once the app is built, no need for any of these at runtime.
 Webpack plugin url-loader will convert any asset url (either a path required from JS, or an asset URL in css) into a base-64 string inlined into my bundle. 
 It's very nice for small assets, for which it's more performant to have it inlined in the bundle rather than making a new network request just for this.   
 
+### How does webpack work with images? 
+```javascript 
+import MountainImage from '../../assets/mountain.jpg'; 
+// ... 
+<img src={MountainImage}/>
+```
+The build workflow will copy the file to a new destination and give a link to that file and assign it to `MountainImage`.
 
 ### Style-loader vs css-loader?  
 CSS loader is just a translater which resolves imports and URLs. 
