@@ -157,14 +157,4 @@ path.join(__dirname, 'dist') --> returns the correct file path of currentDirecto
 path.resolve(__dirname, "../") --> returns the correct file path of parentDirectory/dist.   
 
 
-### How does lazy loading work ? 
-```javascript
-import Mountain from './containers/Mountain';
-```
---->
-```javascript
-import asyncComponent from './hoc/asyncComponent';
-``` 
-No need to import Mountain synchronously anymore.
- 
 
