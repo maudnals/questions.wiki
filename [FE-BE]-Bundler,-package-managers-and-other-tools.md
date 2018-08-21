@@ -58,7 +58,7 @@ A great popular feature is hot module reloading (browser refreshes automatically
 * Productivity: benefit from autoprefixer and the like 
 * Use next-gen JS features: thanks to Babel, that needs a build process   
 
-#### Where does "env" come from?
+### Where does "env" come from?
 
 ## Build: webpack
 
