@@ -81,12 +81,12 @@ Also (secondary):
 * `{resolve: extensions: {...}}`: if webpack encounters a file without extension, it will try these.
 
 
-* ...  
-webpack modulesmvs plugins vs test?  
-**Also:Top down or bottom up? ** 
+NB: What does `module` mean in `webpack.config.js`?
+Not very intuitive: `module` is an object in which is defined how webpack should deal with different types of modules. In the webpack sense, a module can be: an ES2015 import, an AMD require, a CommonJS require(), a CSS/SaSS/less @import, an image url in a stylesheet (url(...)) or html (<img src=...>) file.     
 
-What does `module` mean in `webpack.config.js`?
-Not very intuitive: `module` is an object in which is defined how webpack should deal with different types of modules. In the webpack sense, a module can be: an ES2015 import, an AMD require, a CommonJS require(), a CSS/SaSS/less @import, an image url in a stylesheet (url(...)) or html (<img src=...>) file.      
+### What order matters `webpack.config.js`?  
+The loaders.  
+webpack parses the "use" array from bottom to top. 
 
 ### Why call the config file `webpack.config.js`? 
 Because webpack will automatically look for it. 
@@ -158,14 +158,17 @@ import MountainImage from '../../assets/mountain.jpg';
 The build workflow will copy the file to a new destination and give a link to that file and assign it to `MountainImage`.
 
 ### Style-loader vs css-loader?  
-CSS loader is just a translater which resolves imports and URLs. 
-Style loader turns CSS into JS modules that inject <style> tags.
+* css-loader is just a translater which resolves imports and URLs (it parses and handles the CSS) 
+* style-loader turns CSS into JS modules that inject <style> tags ; extracts the css code from files and injects it at top of HTML, to reduce the # of downloads
 Workflow example: 
 * with theLess loader: Turn file.less into plain CSS  
 * with the CSS loader: Resolve all the imports and url(...)s in the CSS 
 * with the style loader: Insert those styles into the page  (STYLE LOADER IS THE ONE WHO DOES THE INSERT JOB)
 
-https://stackoverflow.com/questions/34039826/webpack-style-loader-vs-css-loader
+https://stackoverflow.com/questions/34039826/webpack-style-loader-vs-css-loader 
+
+### What are plugins?   
+In the config of a loader, a plugin enables to define exactly the kinds of transformations that should be applied to the file.
 
 ### What is webpack-merge for?   
 It's useful to merge webpack configurations (common+dev or common+prod).  
