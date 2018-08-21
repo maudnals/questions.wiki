@@ -83,7 +83,8 @@ What does `module` mean in `webpack.config.js`?
 Not very intuitive: `module` is an object in which is defined how webpack should deal with different types of modules. In the webpack sense, a module can be: an ES2015 import, an AMD require, a CommonJS require(), a CSS/SaSS/less @import, an image url in a stylesheet (url(...)) or html (<img src=...>) file.      
 
 
-### Why call the config file `webpack.config.js`?
+### Why call the config file `webpack.config.js`? 
+Because webpack will automatically look for it.
 
 ### How does a typical folder structure look like for webpack config?  
 `webpack.config.js`  (using webpackMerge)  
