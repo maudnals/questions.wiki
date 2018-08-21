@@ -84,7 +84,12 @@ Not very intuitive: `module` is an object in which is defined how webpack should
 
 
 ### Why call the config file `webpack.config.js`? 
-Because webpack will automatically look for it.
+Because webpack will automatically look for it. 
+
+### What does a webpack config file look like? 
+```javascript   
+module.exports =  ...  
+```
 
 ### How does a typical folder structure look like for webpack config?  
 `webpack.config.js`  (using webpackMerge)  
