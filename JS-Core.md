@@ -5,8 +5,11 @@ Primitive types: passed by value
 vs  
 Reference types (array, objects): pointer in memory, ie passed by reference.  
 
-### What is a potential pitfall with using typeof bar === "object" to determine if bar is an object? How can this pitfall be avoided?
-null is an object too. 
+### What is a potential pitfall with using `typeof bar === "object"` to determine if bar is an object? How can this pitfall be avoided?
+`null` is an object too.   
+To avoid:  
+ `typeof bar === "object" && bar`
+
 
 
 ## Array functions 🔄1
