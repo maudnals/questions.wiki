@@ -69,7 +69,7 @@ But not only: it also enables us to apply transformations/optimizations ("build 
 ![](https://user-images.githubusercontent.com/9762897/44253105-c1345e80-a1fe-11e8-9357-39a6c68d4c82.png) 
  
 ### What are the key concepts in webpack?  And how does it refelect in `webpack.config.js` ?
-* entry (e.g. `app.js`): wp build the full dependency graph from this entry point 
+* entry (e.g. `app.js` or `index.js`): wp build the full dependency graph from this entry point 
 modules 
 * loaders: apply transformations on a per-file level. E.g.: babel-loader, css-loader   
 * plugins: apply transformations on the concatenated files, i.e. on the bundle. E.g.: uglify
