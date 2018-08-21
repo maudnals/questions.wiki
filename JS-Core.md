@@ -10,8 +10,9 @@ Reference types (array, objects): pointer in memory, ie passed by reference.
 ### List some array functions and these that mutate
 map, filter, reduce  
 find, findIndex  
-slice: return a portion of an existing array   
-**splice**: adds/removes elements from an array  
+slice: return a portion of an existing array (or the full array)  
+**splice**: adds/removes elements from an array   
+concat `array1.concat(array2)` 
 
 ⚠️ Mutators:  
 pop (also returns the last element) , push (returns new length), shift (returns new length), unshift (also returns the first element)  
@@ -42,8 +43,10 @@ class Person {
 ## Operations 
 
 ### How to safely copy an array or object?  
-Use spread:  
-`...`.
+Use spread `...` (or `slice()`).
+
+### How to merge two arrays?
+Use spread `...` (or `concat()`).
 
 ### How to transform arguments into an array? 
   ```javascript 
