@@ -209,9 +209,13 @@ NB:
 * path is a default node module, comes with node (no need for explicit installs if node is installed)   
 * `__dirname` is a special variable made available by node, so available to webpack 
 
-### Should the output be named dist or build? 
+### Should the output be named dist or build?  
+tbd  
 `dist` for dev server build   
-`build` for actual prod build
+`build` for actual prod build 
+
+### How to configure CSS modules? 
+In the config of css-loader. 
 
 
 
