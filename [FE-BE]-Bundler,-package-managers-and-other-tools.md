@@ -35,7 +35,9 @@ Also: yarn sends package usage information to Facebook. Yarn was much faster tha
 Push it. That's the whole point. 
 When other people use Yarn, the yarn.lock file will ensure that they get precisely the same dependencies as you have.
 
-### What is tree shaking?
+### What is tree shaking? 
+
+https://dev.to/aershov24/9-basic-webpack-interview-questions-and-answers-4ilk
 
 ## Dev server 
 
