@@ -11,6 +11,9 @@ To avoid:
  `typeof bar === "object" && bar`
 
 
+## Variables
+
+Shadowing ?
 
 ## Array functions 🔄1
 
