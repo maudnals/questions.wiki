@@ -5,7 +5,11 @@ Primitive types: passed by value
 vs  
 Reference types (array, objects): pointer in memory, ie passed by reference.  
 
-## Array functions 
+### What is a potential pitfall with using typeof bar === "object" to determine if bar is an object? How can this pitfall be avoided?
+null is an object too. 
+
+
+## Array functions 🔄1
 
 ### List some array functions and these that mutate
 map, filter, reduce  
@@ -20,6 +24,70 @@ pop (also returns the last element) , push (returns new length), shift (returns 
 sort  
 **reverse**
 
+
+## Operations in practice
+
+### How to safely copy an array or object?  
+Use spread `...` (or `slice()`).
+
+### How to merge two arrays?
+Use spread `...` (or `concat()`).
+
+### How to transform arguments into an array? 
+  ```javascript 
+myFunc(...args) { // rest (!== spread)
+    return args.sort();
+}
+```
+
+### How to transform an array into an object?   
+2 ways:  
+**Spread syntax**
+  ```javascript 
+x = [1,2,3,10]
+{...x}
+```  
+**Object.assign**  
+  ```javascript 
+Object.assign({}, ['a', 'b', 'c']) 
+```  
+Spread is static vs assign is dynamic. 
+Using object spread, null values are silently spread to nothing.
+
+
+### How to compute the min/max of an array of numbers?
+`Math.min(...array1));` 
+
+### Create array from arguments?
+var [a] = Array.from(arguments)
+
+### How to get all letters from a string separately?  
+`.split('')` 
+Then  
+`.join()`
+
+### How to remove an item from an array?  
+* Mutative:   
+Use `arr.splice(itemIndex, 1)`.  
+!!! Splice is mutative and retunms the removed element! So just call it, don't use its return value.   
+ * Immutable approach:   
+Copy the array first with `arrCopy = [...arr]`. (or `arrCopy = arr.slice()`)  
+
+### Remove an element from an array? 
+Mutative: direct splice()
+Immutable: copy then splice() 
+
+### Take a subarray? 
+Immutable: slice() 
+
+### Object spread? 
+{...post, author: "anna"}
+
+### Useful array/object methods (esp.for react)?   
+* `Object.entries(obj)`  
+* `Object.keys(obj)`  
+* `.map((item, index) => {})`  
+* `.reduce((accumulator, currentItem) => {}, startValue)` ! the reducer should return something! 
 
 ## JS classes 
 
@@ -40,38 +108,19 @@ class Person {
 }
 ```
 
-## Operations 
+## Misc syntax
 
-### How to safely copy an array or object?  
-Use spread `...` (or `slice()`).
+### How to fix a 2.000001?   
+Use `toFixed(2)`.  
 
-### How to merge two arrays?
-Use spread `...` (or `concat()`).
-
-### How to transform arguments into an array? 
+### What's the switch syntax like?   
   ```javascript 
-myFunc(...args) { // rest (!== spread)
-    return args.sort();
-}
+switch(...) {
+    case ():
+      ...
+      break;
+  } 
 ```
-
-### How to transform an array onto an object?   
-2 ways:  
-**Spread syntax**
-  ```javascript 
-x = [1,2,3,10]
-{...x}
-```  
-**Object.assign**  
-  ```javascript 
-Object.assign({}, ['a', 'b', 'c']) 
-```  
-Spread is static vs assign is dynamic. 
-Using object spread, null values are silently spread to nothing.
-
-
-### How to compute the min/max of an array of numbers?
-`Math.min(...array1));` 
 
 ### What happens when writing an arrow function on one line (or at least the opening parenthesis on the same line)?
 The return statement can be omitted.
@@ -90,53 +139,14 @@ function getFirstBlockOfColor(blocks, color) {
   } 
 ``` 
 
-### Create array from arguments?
-var [a] = Array.from(arguments)
 
-### Get all letter from an array separately?  
-.split('').join()
 
-### How to remove an item from an array?  
-* Mutative:   
-Use `arr.splice(itemIndex, 1)`.  
-!!! Splice is mutative and retunms the removed element! So just call it, don't use its return value.   
- * Immutable approach:   
-Copy the array first with `arrCopy = [...arr]`. (or `arrCopy = arr.slice()`)  
 
-### How to fix a 2.000001?   
-Use `toFixed(2)`.  
 
-### What's the switch syntax like?   
-  ```javascript 
-switch(...) {
-    case ():
-      ...
-      break;
-  } 
-```
-
-### Useful array/object methods (esp.for react)?   
-* `Object.entries(obj)`  
-* `Object.keys(obj)`  
-* `.map((item, index) => {})`  
-* `.reduce((accumulator, currentItem) => {}, startValue)` ! the reducer should return something! 
+## Functions
 
 ### `.call` vs `.apply`?  
 call and apply call a function while bind creates a function. Though with call() you pass arguments individually and apply() as an argument array.  
-
-### Remove an element from an array? 
-Mutative: direct splice()
-Immutable: copy then splice() 
-
-### Take a subarray? 
-Immutable: slice() 
-
-### Object spread? 
-{...post, author: "anna"}
-
-### What is a potential pitfall with using typeof bar === "object" to determine if bar is an object? How can this pitfall be avoided?
-null is an object too. 
-
 
 ### Closure example? 
 File 1
