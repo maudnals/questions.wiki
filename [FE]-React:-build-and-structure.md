@@ -1,5 +1,12 @@
 ## Create-react-app and structure  
 
+### What is what when shaping the structure manually?   
+
+![](https://user-images.githubusercontent.com/9762897/44392635-f4465d00-a532-11e8-8a8f-04f3676e7be9.png)
+
+### And with create-react-app?
+
+https://user-images.githubusercontent.com/9762897/44392635-f4465d00-a532-11e8-8a8f-04f3676e7be9.png
 ### What is `src/index.js` for?    
 * imports React and ReactDOM
 * mounts React root component (`<App/>`) onto the DOM: 
