@@ -53,6 +53,11 @@ Structure:
 `registerServiceWorkers.js`  
 
 
+## React dependencies 
+
+### Are react, react-dom and react-router-dom dev or prod dependencies? 
+prod.
+
 ## Webpack and build config  
 
 ### What to keep in mind when importing assets such as img? 
