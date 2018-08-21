@@ -122,6 +122,12 @@ switch(...) {
   } 
 ```
 
+### Should you always have case default? 
+Tbd
+
+### What to be careful about in a switch statement?
+Variables are not scoped to the case.
+ 
 ### What happens when writing an arrow function on one line (or at least the opening parenthesis on the same line)?
 The return statement can be omitted.
 
