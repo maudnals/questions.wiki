@@ -88,9 +88,12 @@ we pack modulesmvs plugins vs test?
 What does `module` mean in `webpack.config.js`?
 Not very intuitive: `module` is an object in which is defined how webpack should deal with different types of modules. In the webpack sense, a module can be: an ES2015 import, an AMD require, a CommonJS require(), a CSS/SaSS/less @import, an image url in a stylesheet (url(...)) or html (<img src=...>) file.      
 
-
 ### Why call the config file `webpack.config.js`? 
 Because webpack will automatically look for it. 
+
+### What loader to use for JS files? What exactly to install? 
+Babel.  
+`npm install --save-dev babel-loader babel-core`: babel-loader is just the webpack hook vs babel-core is babel itself. 
 
 ### What does a webpack config file look like? 
 ```javascript   
