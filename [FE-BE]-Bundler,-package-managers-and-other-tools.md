@@ -73,7 +73,7 @@ But not only: it also enables us to apply transformations/optimizations ("build 
 modules 
 * loaders: apply transformations on a per-file level. E.g.: babel-loader, css-loader   
 * plugins: apply transformations on the concatenated files, i.e. on the bundle. E.g.: uglify
-* output (e.g. `dist/bundle.js`): the one concatenated output
+* output (e.g. `dist/bundle.js`): the one concatenated output. Output is an object.
 
 * ...  
 we pack modulesmvs plugins vs test?  
@@ -158,9 +158,18 @@ Thanks to the function we can pass in arguments, such as the environment, and us
 CommonJS (because node!)
 => `module.exports` , `require`
  
-### What do the following do?     
-path.join(__dirname, 'dist') --> returns the correct file path of currentDirectory/dist. 
-path.resolve(__dirname, "../") --> returns the correct file path of parentDirectory/dist.   
+### Node module 'path': what do the following do?      
+`path.resolve`: generates an absolute path  
+`path.join(__dirname, 'dist')`: returns the correct file path of currentDirectory/dist.   
+`path.resolve(__dirname, "../")`: returns the correct file path of parentDirectory/dist.    
+NB:  
+* path is a default node module, comes with node (no need for explicit installs if node is installed)   
+* `__dirname` is a special variable made available by node, so available to webpack 
+
+### Should the output be named dist or build? 
+`dist` for dev server build   
+`build` for actual prod build
+
 
 
 
