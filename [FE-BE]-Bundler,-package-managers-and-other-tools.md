@@ -93,7 +93,10 @@ Because webpack will automatically look for it.
 
 ### What loader to use for JS files? What exactly to install? 
 Babel.  
-`npm install --save-dev babel-loader babel-core`: babel-loader is just the webpack hook vs babel-core is babel itself. 
+`npm install --save-dev babel-loader babel-core`: babel-loader is just the webpack hook vs babel-core is babel itself.  
+Additionally, one might want to install presets, to tell babel which kind of next gen JS / language features to support: 
+* `babel-preset-react` (JSX)
+* `babel-preset-env` automatic transpilation depending on the environment i.e. on the features we use
 
 ### What does a webpack config file look like? 
 ```javascript   
