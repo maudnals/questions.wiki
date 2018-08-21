@@ -70,10 +70,13 @@ But not only: it also enables us to apply transformations/optimizations ("build 
  
 ### What are the key concepts in webpack?  And how does it refelect in `webpack.config.js` ?
 * entry (e.g. `app.js` or `index.js`): wp build the full dependency graph from this entry point 
-modules 
+modules  
+* output (e.g. `dist/bundle.js`): the one concatenated output. Output is an object.  
 * loaders: apply transformations on a per-file level. E.g.: babel-loader, css-loader   
-* plugins: apply transformations on the concatenated files, i.e. on the bundle. E.g.: uglify
-* output (e.g. `dist/bundle.js`): the one concatenated output. Output is an object.
+* plugins: apply transformations on the concatenated files, i.e. on the bundle. E.g.: uglify  
+Also (secondary): 
+* resolve -> extensions: if webpack encounters a file without extension, it will try these.
+
 
 * ...  
 we pack modulesmvs plugins vs test?  
