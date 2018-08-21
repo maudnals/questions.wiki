@@ -82,7 +82,7 @@ Also (secondary):
 
 
 * ...  
-we pack modulesmvs plugins vs test?  
+webpack modulesmvs plugins vs test?  
 **Also:Top down or bottom up? ** 
 
 What does `module` mean in `webpack.config.js`?
@@ -96,7 +96,35 @@ Babel.
 `npm install --save-dev babel-loader babel-core`: babel-loader is just the webpack hook vs babel-core is babel itself.  
 Additionally, one might want to install presets, to tell babel which kind of next gen JS / language features to support: 
 * `babel-preset-react` (JSX)
-* `babel-preset-env` automatic transpilation depending on the environment i.e. on the features we use
+* `babel-preset-env` automatic transpilation depending on the environment i.e. on the features we use  
+
+### How to make babel work? 
+`.babelrc` file in the root (JSON file, just `{}`) 
+
+### How to make new JS features work in older browsers? 
+Use babel polyfill 
+
+### What if a loader config is complicated? 
+```javascript   
+
+module.exports = {
+  entry: './src/index.js',
+  module: {
+    rules: [
+      {
+        test: /\.js$/,
+        loader: 'babel-loader', // just loader name
+        exclude: /node_modules/ 
+      },
+      {
+        test: /\.css$/,
+        use: , // here complex config
+        exclude: /node_modules/ 
+      }
+    ]
+  }
+}
+``` 
 
 ### What does a webpack config file look like? 
 ```javascript   
