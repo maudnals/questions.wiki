@@ -232,7 +232,10 @@ tbd
 `build` for actual prod build 
 
 ### How to configure CSS modules? 
-In the config of css-loader. 
+In the config of css-loader.  
+
+### Which loader to use for images? 
+url-loader for small files, otherwise file-loader.
 
 
 
