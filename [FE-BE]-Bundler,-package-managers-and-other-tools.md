@@ -76,7 +76,9 @@ modules
 * output (e.g. `dist/bundle.js`): the one concatenated output. Output is an object.   
 * module: refers to imports/dependencies ; module defines what webpack should do with individual files. `module: { rules: [ {test: ...} ]}`
 * loaders: apply transformations on a per-file level. E.g.: babel-loader, css-loader   
-* plugins: apply transformations on the concatenated files, i.e. on the bundle. E.g.: uglify   
+* plugins: apply transformations on the concatenated files, i.e. on the bundle. E.g.: uglify  
+
+module: {} > rules: [] > loader/use: ./{} > options: {} > plugins
 
 
 Also (secondary): 
