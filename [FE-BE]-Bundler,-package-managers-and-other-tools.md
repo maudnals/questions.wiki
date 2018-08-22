@@ -164,10 +164,10 @@ CommonJS (because node!)
 Dev dependencies - once the app is built, no need for any of these at runtime.  
 `npm i --save-dev wepback webpack-dev-server`. 
 
-### What is webpack's url-loader for?  
-If the file size is above the specified limit (e.g. 8KB): 
-Webpack plugin url-loader will convert any asset url (either a path required from JS, or an asset URL in css) into a base-64 string inlined into my bundle. It's very nice for small assets, for which it's more performant to have it inlined in the bundle rather than making a new network request just for this.    
-If the file size is above a certain limit:   
+### What is the webpack loader url-loader for?  
+If the file size is above the specified limit (e.g. 8KB):  
+webpack-loader will convert any asset url (either a path required from JS, or an asset URL in css) into a base-64 string inlined into my bundle. It's very nice for small assets, for which it's more performant to have it inlined in the bundle rather than making a new network request just for this.    
+If the file size is above the specified limit:   
 files are copied to the output folder, and a link to them will be generated and inserted where relevant.   
 
 ### How does webpack work with images? 
