@@ -235,7 +235,7 @@ In the config of css-loader.
 
 ### Which loader to use for images? 
 If the file size is below the specified limit (e.g. 8KB): url-loader   
-If the file size is above the specified limit: file-loader
+If the file size is above the specified limit: file-loader (which just copies the file to the output folder as is, and replaces the reference everywhere)
 
 
 
