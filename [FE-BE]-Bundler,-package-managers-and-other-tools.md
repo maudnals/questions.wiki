@@ -144,7 +144,11 @@ module.exports = {
 ### What does a webpack config file look like? 
 ```javascript   
 module.exports =  ...  
-```
+``` 
+
+### Which module system should webpack configs use?   
+CommonJS (because node!)
+=> `module.exports` , `require`
 
 ### How does a typical folder structure look like for webpack config?  
 `webpack.config.js`  (using webpackMerge)  
@@ -212,9 +216,7 @@ module.exports = function(env) {
 Thanks to the function we can pass in arguments, such as the environment, and use them to build an appropriate config object that we then return.  
 
 
-### Which module system should webpack configs use?   
-CommonJS (because node!)
-=> `module.exports` , `require`
+
  
 ### Node module 'path': what do the following do?      
 `path.resolve`: generates an absolute path  
