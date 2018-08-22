@@ -80,6 +80,5 @@ My favorite combination: sass for syntax capabilities (write less code) + css va
 ** How to create a singleton service?  
 In ng 6, use forRoot in service definition.
 
-## Opinions  
-
-**Why didn’t polymer get love from the community?**
+### Regexp to check for images? 
+/\.(png|jpe?g|gif)$/
