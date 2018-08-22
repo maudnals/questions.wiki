@@ -83,12 +83,25 @@ Also (secondary):
 * `{resolve: extensions: {...}}`: if webpack encounters a file without extension, it will try these.
 
 
-NB: What does `module` mean in `webpack.config.js`?
-Not very intuitive: `module` is an object in which is defined how webpack should deal with different types of modules. In the webpack sense, a module can be: an ES2015 import, an AMD require, a CommonJS require(), a CSS/SaSS/less @import, an image url in a stylesheet (url(...)) or html (<img src=...>) file.     
+NB: in `webpack.config.js`, `module` is an object in which is defined how webpack should deal with different types of modules. In the webpack sense, a module can be: an ES2015 import, an AMD require, a CommonJS require(), a CSS/SaSS/less @import, an image url in a stylesheet (url(...)) or html (<img src=...>) file. Not very intuitive but it basically means a file...     
 
 ### What order matters `webpack.config.js`?  
 The loaders.  
-webpack parses the "use" array from bottom to top. 
+webpack parses the "use" array from bottom to top.  
+Example:
+```javascript  
+          { 
+            loader: 'style-loader' // third 
+          },
+          {
+            loader: 'css-loader', // second
+            options: ...
+          },
+          {
+            loader: 'postcss-loader', // post-css is applied first
+            options: ...
+          }
+``` 
 
 ### Why call the config file `webpack.config.js`? 
 Because webpack will automatically look for it. 
