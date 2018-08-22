@@ -81,4 +81,4 @@ My favorite combination: sass for syntax capabilities (write less code) + css va
 In ng 6, use forRoot in service definition.
 
 ### Regexp to check for images? 
-/\.(png|jpe?g|gif)$/
+`/\.(png|jpe?g|gif)$/`
