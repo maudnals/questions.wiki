@@ -1,5 +1,12 @@
 ### What is a dev server? 
-It's a web server running locally. 
+It's a web server running locally.  
+
+
+### What is code splitting and how to make it work? 
+Code splitting = lazy loading = dynamically generated chunks of code that are not part of the main bundle, in order to save download time.  
+Make it work:  
+* webpack.config: add `chunkFilename` to `output`
+* .babelrc: add `syntax-dynamic-import` in plugins, and `stage-2` in `presets`
 
 ### NPM vs. Bower vs. Browserify vs. Gulp vs. Grunt vs. Webpack?
 
