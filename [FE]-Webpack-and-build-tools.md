@@ -1,6 +1,16 @@
 ### What is a dev server? 
 It's a web server running locally. 
 
+### NPM vs. Bower vs. Browserify vs. Gulp vs. Grunt vs. Webpack?
+
+* npm & bower: package managers and place to define scripts. The diff is that bower builds flattened dependencies trees.
+* grunt & gulp: task runners to automate everything that can be automated (i.e. compile CSS/Sass, optimize images, make a bundle and minify/transpile it). Gulp requires less code and is based on Node streams, which allows it to build pipe chains (w/o reopening the same file) and makes it faster.
+* webpack (webpack-dev-server) - Webpack is a build tool that puts all of your assets, including Javascript, images, fonts, and CSS, in a dependency graph.
+* npm/bower + webpack can replace task runners unless the flow is very complex (take screenshot and deploy to dropbox over FTP)
+* browserify allows packaging node modules for browsers. browserify vs node's require is actually AMD vs CommonJS.
+
+
+
 ### What is webpack-dev-server, how does it work, and why is it useful? 
 When developing an SPA, a dev server is useful, in order to serve static content.  
 webpack-dev-server is a node module that is webpack's dev server.  
