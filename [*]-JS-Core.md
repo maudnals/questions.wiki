@@ -33,7 +33,7 @@ sort
 
 ## Operations in practice 
 
-## What does `true && "hi"` return? 
+### What does `true && "hi"` return? 
 "hi"
 
 ### How to safely copy an array or object?  
