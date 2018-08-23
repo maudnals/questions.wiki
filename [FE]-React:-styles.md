@@ -4,7 +4,8 @@ In `Person.js`:
 That's because of webpack: webpack will transform this and inject the right `style` tags in `index.html`.   
 With webpack's preconfig on `create-react-app`, the build also covers autoprefixing. 
 
-### Different ways to apply styles? 
+### What are CSS modules? 
+CSS Modules is not an official spec or an implementation in the browser but rather a process in a build step (with the help of Webpack/Browserify) that changes class names and selectors to be scoped, kinda like namespaced.
 
 ### How to scope styles?   
 By default styles are not scoped.  
