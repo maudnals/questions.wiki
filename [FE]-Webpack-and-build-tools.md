@@ -1,5 +1,11 @@
 ### What's the special thing with plugins in webpack.config.js? 
-They must be required first, and then called as new with some arguments.
+They must be required first, and then called as new with some arguments. 
+
+### Basic npm scripts for webpack? 
+```javascript    
+    "start": "webpack-dev-server",
+    "build": "webpack"
+```
 
 ### What is a dev server? 
 It's a web server running locally.  
