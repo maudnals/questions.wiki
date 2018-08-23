@@ -7,4 +7,10 @@ Also: yarn sends package usage information to Facebook. Yarn was much faster tha
 
 ### Should I put yarn.lock in .gitignore, or should I push it to the shared repo?
 Push it. That's the whole point. 
-When other people use Yarn, the yarn.lock file will ensure that they get precisely the same dependencies as you have.
+When other people use Yarn, the yarn.lock file will ensure that they get precisely the same dependencies as you have. 
+
+### npm scripts trick?   
+```javascript  
+npm start   
+npm run build // run can be omitted only with start
+```
