@@ -2,16 +2,21 @@
 In `Person.js`:
 `import './Person.css';` // syntax is... just like a JS import.  
 That's because of webpack: webpack will transform this and inject the right `style` tags in `index.html`.   
-With webpack's preconfig on `create-react-app`, the build also covers autoprefixing.
+With webpack's preconfig on `create-react-app`, the build also covers autoprefixing. 
+
+### Different ways to apply styles? 
 
 ### How to scope styles?   
 By default styles are not scoped.  
-2 ways:  
-* Apply `className="Person"` onto the wrapping div of the person component, and use this in `Person.css`.
-* Apply inline styles (using Person class variable `style` and then on the wrapping div, `style={style}`)   
-* Use Radium
-* Best: use CSS modules. Class names will bre replaced by unique, scoped identifiers. Then one can import classes as a JS object. To do this, need to eject from create react app and edit webpack config.
+Ways to scope styles:  
+* Apply `className="Person"` onto the wrapping div of the person component, and use this in `Person.css` - but artificial nesting and more prone to error    
+* Artificial scoping with scss - but artificial nesting and more prone to error    
+* Use Radium - but old now
+* Inline styles - but limitations like hover
+* BEST: CSS modules - setup once -> naturally scoped! Class names will bre replaced by unique, scoped identifiers. Then one can import classes as a JS object. To do this, need to eject from create react app and edit webpack config. 
 
+### How to apply inline styles? 
+Use Person class variable `style` and then on the wrapping div, `style={style}`.
 
 ### Limitations of inline styles? 
 No pseudo selectors or media queries.
