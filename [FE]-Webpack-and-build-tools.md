@@ -1,6 +1,12 @@
 ### What is a dev server? 
 It's a web server running locally.  
 
+### Where is the build output stored when using webpack-dev-server?
+Not in the dist folder, but in memory.
+
+### How to link HTML and bundle?
+HTMLWebpackPlugin.  
+It connects our HTML file with our output: webpack will inject our bundle into the HTML.
 
 ### What is code splitting and how to make it work? 
 Code splitting = lazy loading = dynamically generated chunks of code that are not part of the main bundle, in order to save download time.  
@@ -78,7 +84,11 @@ modules
 * loaders: apply transformations on a per-file level. E.g.: babel-loader, css-loader   
 * plugins: apply transformations on the concatenated files, i.e. on the bundle. E.g.: uglify  
 
-module: {} > rules: [] > loader/use: ./{} > options: {} > plugins
+mode: ''   
+entry: ''   
+output: {}   
+module: {} > rules: [] > loader/use: ./{} > options: {}    
+plugins: [] . 
 
 
 Also (secondary): 
