@@ -1,35 +1,11 @@
-## Package managers  🔄1
-
-### Yarn vs npm: what's the difference?
-Yarn was developed by Facebook in attempt to resolve some of npm’s shortcomings. Yarn isn’t technically a replacement for npm since it relies on modules from the npm registry. Think of Yarn as a new installer that still relies upon the same npm structure, and makes the same packages available. Yarn introduced a yarn.lock feature for deterministic dependency installs (just like with an npm shrinkwrap file, but in npm this wasn't automatic and required maintenance). Then with the release of npm 5, package-lock.json was added also to npm. 
-Also: yarn sends package usage information to Facebook. Yarn was much faster than npm untill npm 5 eleased in '17 (and st ill a little faster after that).
-
-### Yarn vs npm: how to add a package?
-`yarn add` vs `npm install`
-
-### Should I put yarn.lock in .gitignore, or should I push it to the shared repo?
-Push it. That's the whole point. 
-When other people use Yarn, the yarn.lock file will ensure that they get precisely the same dependencies as you have.
-
-### What is tree shaking? 
-
-https://dev.to/aershov24/9-basic-webpack-interview-questions-and-answers-4ilk
-
-## Dev server 
-
 ### What is a dev server? 
 It's a web server running locally. 
-
-
-### What's the difference between devServer and server?   
 
 ### What is webpack-dev-server, how does it work, and why is it useful? 
 When developing an SPA, a dev server is useful, in order to serve static content.  
 webpack-dev-server is a node module that is webpack's dev server.  
 It uses express behind the scenes - it automatically emits bundles in memory and fire web socket requests to the web server so that the app updates automatically in the browser.  
 A great popular feature is hot module reloading (browser refreshes automatically when changes are made), but also on top of that it enables for a rich dev environment/tooling.
-
-## Build: general
 
 ### What's the whole point of having a build workflow? 
 * Optimization: minification etc.) 
@@ -38,7 +14,6 @@ A great popular feature is hot module reloading (browser refreshes automatically
 
 ### Where does "env" come from?
 
-## Build: webpack
 
 ### What is webpack and why is webpack useful? 
 Webpack is an open-source JavaScript module bundler, i.e. a build tool, that also offers optimization capabilities. 
