@@ -1,10 +1,16 @@
 ### What's the special thing with plugins in webpack.config.js? 
-They must be required first, and then called as new with some arguments. 
+They must be required first, and then called as new with some arguments.    
+Some webpack are already included in webpack (need to import webpack in webpack config file, then). 
+
+
+### How to configure `webpack.prod.config.js` ?  
+* devtools: change sourcemaps  
+* mode: 'production'
 
 ### Basic npm scripts for webpack? 
 ```javascript    
-    "start": "webpack-dev-server",
-    "build": "webpack"
+    "start": "webpack-dev-server", // launches the web server
+    "build": "webpack" // gives us a dist or build folder
 ```
 
 ### What is a dev server? 
