@@ -41,10 +41,35 @@ A great popular feature is hot module reloading (browser refreshes automatically
 ## Build: webpack
 
 ### What is webpack and why is webpack useful? 
-It's a bundler. 
-But not only: it also enables us to apply transformations/optimizations ("build steps").   
+Webpack is an open-source JavaScript module bundler, i.e. a build tool, that also offers optimization capabilities. 
 
-![](https://user-images.githubusercontent.com/9762897/44253105-c1345e80-a1fe-11e8-9357-39a6c68d4c82.png) 
+* It takes the dependencies and generates a dependency graph allowing web developers to use a modular approach for their dev workflow. 
+* It also takes in assets (JS, CSS, Fonts, Images, and HTML) and transforms them into a browser-adapted format.
+
+In practice: 
+Webpack lets you use require() in your source code to point to local files, like images, and decide how they're processed in your final Javascript bundle, like replacing the path with a URL pointing to a CDN. 
+
+![](https://user-images.githubusercontent.com/9762897/44253105-c1345e80-a1fe-11e8-9357-39a6c68d4c82.png)  
+
+### Upsides and drawbacks of webpack ? 
+
+* Dead asset elimination: you only build the images and CSS into your dist/ folder that your application actually needs (e.g. dead CSS)  
+* More performant runtime: code splitting, img loading, etc.   
+* Control over how assets are processed
+* Stable production deploys: Yyou can't accidentally deploy code with images missing, or outdated styles.
+* Dev workflow: Hot page reloading, CDN cache busting because Webpack automatically changes file names to hashes of the file contents, etc.
+
+
+### Webpack gives us a dependency graph. What does that mean?
+
+Any time one file depends on another, webpack treats this as a dependency. It means webpack can take non-code assets (images/web fonts) and also provide them as dependencies for your application.  
+Webpack lets us use require() on local "static assets":  
+
+`<img src={ require('../../assets/logo.png') } />`   
+
+When webpack processes your application, it starts from a list of modules defined on the command line or in its config file. Starting from these entry points, webpack recursively builds a dependency graph that includes every module your application needs, then packages all of those modules into a small number of bundles - often, just one - to be loaded by the browser.
+
+The require('logo.png') source code never actually gets executed in the browser (nor in Node.js). Webpack builds a new Javascript file, replacing require() calls with valid Javascript code, such as URLs. The bundled file is what's executed by Node or the browser.
  
 ### What are the key concepts in webpack?  And how does it refelect in `webpack.config.js` ?
 * entry (e.g. `app.js` or `index.js`): wp build the full dependency graph from this entry point 
@@ -61,7 +86,7 @@ Also (secondary):
 * `{resolve: extensions: {...}}`: if webpack encounters a file without extension, it will try these.
 
 
-NB: in `webpack.config.js`, `module` is an object in which is defined how webpack should deal with different types of modules. In the webpack sense, a module can be: an ES2015 import, an AMD require, a CommonJS require(), a CSS/SaSS/less @import, an image url in a stylesheet (url(...)) or html (<img src=...>) file. Not very intuitive but it basically means a file...     
+NB: in `webpack.config.js`, `module` is an object in which is defined how webpack should deal with different types of modules. In the webpack sense, a module can be: an ES2015 import, an AMD require, a CommonJS require(), a CSS/SaSS/less @import, an image url in a stylesheet (url(...)) or html (<img src=...>) file. Not very intuitive but it basically means a file...      
 
 ### What order matters `webpack.config.js`?  
 The loaders.  
@@ -82,7 +107,7 @@ Example:
 ``` 
 
 ### Why call the config file `webpack.config.js`? 
-Because webpack will automatically look for it. 
+Because webpack will automatically look for it.  
 
 ### What loader to use for JS files? What exactly to install? 
 Babel.  
@@ -213,7 +238,14 @@ In the config of css-loader.
 
 ### Which loader to use for images? 
 If the file size is below the specified limit (e.g. 8KB): url-loader   
-If the file size is above the specified limit: file-loader (which just copies the file to the output folder as is, and replaces the reference everywhere)
+If the file size is above the specified limit: file-loader (which just copies the file to the output folder as is, and replaces the reference everywhere) 
+
+### Name some plugins you think are very important and helpful
+* CommonsChunkPlugin - creates a separate file (known as a chunk), consisting of common modules shared between multiple entry points.
+* DefinePlugin - allows you to create global constants which can be configured at compile time.
+* HtmlWebpackPlugin - simplifies creation of HTML files to serve your webpack bundles.
+* ExtractTextWebpackPlugin - Extract text from a bundle, or bundles, into a separate file.
+* CompressionWebpackPlugin - Prepare compressed versions of assets to serve them with Content-Encoding.
 
 
 
