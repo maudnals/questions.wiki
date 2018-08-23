@@ -51,14 +51,21 @@ Webpack lets you use require() in your source code to point to local files, like
 
 ![](https://user-images.githubusercontent.com/9762897/44253105-c1345e80-a1fe-11e8-9357-39a6c68d4c82.png)  
 
-### Upsides and drawbacks of webpack ? 
-
+### Upsides and pitfalls of webpack ? 
+Upsides:
 * Dead asset elimination: you only build the images and CSS into your dist/ folder that your application actually needs (e.g. dead CSS)  
 * More performant runtime: code splitting, img loading, etc.   
 * Control over how assets are processed
 * Stable production deploys: Yyou can't accidentally deploy code with images missing, or outdated styles.
-* Dev workflow: Hot page reloading, CDN cache busting because Webpack automatically changes file names to hashes of the file contents, etc.
+* Dev workflow: Hot page reloading, CDN cache busting because Webpack automatically changes file names to hashes of the file contents, etc. 
 
+Pitfalls: 
+* learning curve
+
+
+### Describe tree shaking mechanism in webpack
+
+Tree shaking means dead-code elimination. It relies on the static structure of ES2015 module syntax, i.e. import and export.
 
 ### Webpack gives us a dependency graph. What does that mean?
 
