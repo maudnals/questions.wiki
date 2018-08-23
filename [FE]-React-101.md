@@ -91,7 +91,10 @@ Under the hood: state is a class ppty of the `Component` class.
 NB:   
 * The name `state` is mandatory.  
 * State can only be manipulated by class-based components.  
-* Functional components can read it but not manipulate it.  
+* Functional components can read it but not manipulate it.   
+
+### What happens when the state change?     
+State is a special ppty ; whenever it changes, `render()` will be called.
 
 
 ### How to keep a lower-level component stateless?  
@@ -114,7 +117,7 @@ In general, favor arrow functions since it never hurts and only does good.
 ### What to look for when using then() in a class method? 
 Use arrow function to keep the this context: .then((response) => {
  console.log(response.data);
-})
+}) 
 
 ## Misc 
 
