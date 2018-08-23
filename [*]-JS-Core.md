@@ -31,7 +31,10 @@ sort
 **reverse**
 
 
-## Operations in practice
+## Operations in practice 
+
+## What does `true && "hi"` return? 
+"hi"
 
 ### How to safely copy an array or object?  
 Use spread `...` (or `slice()`).
