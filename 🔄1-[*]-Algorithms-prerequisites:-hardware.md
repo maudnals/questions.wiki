@@ -1,10 +1,3 @@
-## Logarithms 
-
-### What famous search algorithm has a log in its complexity? Why? Implement it.   
-Binary search - see github repo.
-
-## RAM 
-
 ### What is RAM? 
 RAM stands for random access memory (also called _working memory_ or _memory_).  
 RAM is where the computer keeps the variables our functions allocate as code is run. 
