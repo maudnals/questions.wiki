@@ -19,3 +19,6 @@ Beware:
 ### CommonJS (node) modules vs ES6 modules: syntax diff?
 CommonJS (node): `module.exports` , `require`   
 ES6: `import x from '...'`, `import {x} from '...'`, `export`, `export default`.   
+
+### Why do we need modules and history about them?
+https://medium.freecodecamp.org/javascript-modules-a-beginner-s-guide-783f7d7a5fcc
