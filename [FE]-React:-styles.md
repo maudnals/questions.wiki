@@ -15,7 +15,3 @@ In return(), but : not inside the render function.  Do it cleanly outside, so th
 
 ### Nice way to have multiple CSS classes? 
 classes as an array, and then classes.push , classes.push, then in JSX classes.join(' ')
-### Why the key ppty is important in lists
-Visible for example in the "highlight updated" of react developer tools.
-### JS Core:
-map(x, index) : index come sout of the box
