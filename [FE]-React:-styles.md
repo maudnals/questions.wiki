@@ -1,11 +1,6 @@
-### How to apply styles?   
-In `Person.js`:
-`import './Person.css';` // syntax is... just like a JS import.  
-That's because of webpack: webpack will transform this and inject the right `style` tags in `index.html`.   
-With webpack's preconfig on `create-react-app`, the build also covers autoprefixing. 
-
 ### What are CSS modules? 
-CSS Modules is not an official spec or an implementation in the browser but rather a process in a build step (with the help of Webpack/Browserify) that changes class names and selectors to be scoped, kinda like namespaced.
+CSS Modules is not an official spec or an implementation in the browser.
+It's rather a process in a build step (with the help of Webpack/Browserify), that changes class names and selectors to be scoped (=namespaced).
 
 ### How to scope styles?   
 By default styles are not scoped.  
