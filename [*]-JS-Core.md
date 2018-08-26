@@ -15,6 +15,28 @@ To avoid:
 
 Shadowing ?
 
+## Loops
+
+* for loop: if I KNOW the NUMBER OF ITERATIONS and/or INCREMENTING variable (e.g. for array indexes)
+* while loop: if I don't know the number of iterations
+
+### How to do something at least once with a while?
+```javascript
+while(!done)
+{
+    //Some code goes here
+}
+```
+
+vs. do once at least:
+```javascript
+do
+{
+    //Some code here
+}
+while(!done);
+```
+
 ## Array functions 🔄1
 
 ### List some array functions and these that mutate
