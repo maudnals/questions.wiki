@@ -1,5 +1,5 @@
 ### New line? 
 `o`
 
-### Exit?
-`: q!`
+### Exit? 
+escape then `:` then `x` (or `x!`)
