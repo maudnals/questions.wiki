@@ -13,14 +13,11 @@ Ways to scope styles:
 * Apply `className="Person"` onto the wrapping div of the person component, and use this in `Person.css` - but artificial nesting and more prone to error    
 * Artificial scoping with scss - but artificial nesting and more prone to error    
 * Use Radium - but old now
-* Inline styles - but limitations like hover
+* Inline styles - but limitations like no pseudo selectors (hover styles) or media queries.
 * BEST: CSS modules - setup once -> naturally scoped! Class names will bre replaced by unique, scoped identifiers. Then one can import classes as a JS object. To do this, need to eject from create react app and edit webpack config. 
 
 ### How to apply inline styles? 
 Use Person class variable `style` and then on the wrapping div, `style={style}`.
-
-### Limitations of inline styles? 
-No pseudo selectors or media queries.
 
 ### What's the good practice for inline styles declaration? 
 In return(), but : not inside the render function.  Do it cleanly outside, so that the JSX only contains <> and simple {}.
