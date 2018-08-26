@@ -14,4 +14,6 @@ Use Person class variable `style` and then on the wrapping div, `style={style}`.
 In return(), but : not inside the render function.  Do it cleanly outside, so that the JSX only contains <> and simple {}.
 
 ### Nice way to have multiple CSS classes? 
-classes as an array, and then classes.push , classes.push, then in JSX classes.join(' ')
+classes as an array.  
+Then classes.push.  
+Then in JSX classes.join(' ')
