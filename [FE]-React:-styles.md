@@ -1,12 +1,3 @@
-### What are CSS modules? 
-CSS Modules is not an official spec or an implementation in the browser.
-It's rather a process in a build step (with the help of Webpack/Browserify), that changes class names and selectors to be scoped (=namespaced).
-
-### What are different approaches for style scoping? 
-* shadow DOM like in polymer or angular. In angular, the styles specified in @Component apply only within the template of that component.
-* CSS modules
-
-
 ### How to scope styles in react?   
 By default styles are not scoped.  
 Ways to scope styles:  
