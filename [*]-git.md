@@ -75,19 +75,19 @@ A tree can for example contain a blob and a (sub) tree.
 ### What's the parent of a commit? 
 The previous commit. **The commits are linked.**
 
-### When is a tree updated (new SHA1)?
+### Versioning: When is a tree updated (new SHA1)?
 If the content of the tree changes, because the tree then needs to be pointing to a different blob.
 
-### When is a blob updated (new SHA1)?
+### Versioning: When is a blob updated (new SHA1)?
 As soon as the content changes.   
 Or, to optimize, it might just save the diff.  
 Hence the info and back directories in the database.
 
 ### To wrap up: what are the object types in the git object model?
-* commits
+* commits // a commit points to a tree
 * blobs
-* trees
-* tags  
+* trees // a tree points to blobs and maybe other trees
+* tags //  a tag points to a commit
 
 -> All of that is hashed and stored in the DB. 
 
