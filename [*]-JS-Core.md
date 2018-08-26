@@ -98,6 +98,9 @@ Immutable: slice()
 * `.map((item, index) => {})`  
 * `.reduce((accumulator, currentItem) => {}, startValue)` ! the reducer should return something! 
 
+### How to access the index in a map function?
+map(x, index) : index come sout of the box
+
 ## JS classes 
 
 ### How to define ppties and methods? 
