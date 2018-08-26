@@ -3,7 +3,7 @@
 
 
 ### What are different approaches for style scoping? 
-* shadow DOM like in polymer or angular. In angular, the styles specified in @Component apply only within the template of that component.
+* shadow DOM is a scoped styles subtree, like in polymer or angular. In angular, the styles specified in @Component apply only within the template of that component.
 * CSS modules
 * Inline styles
 
