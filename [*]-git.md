@@ -87,8 +87,11 @@ Hence the info and back directories in the database.
 * commits
 * blobs
 * trees
-* tags
--> Simply hashed and stored in the DB.
+* tags  
+
+-> All of that is hashed and stored in the DB. 
+
+![](https://user-images.githubusercontent.com/9762897/44630484-bbf1b500-a95e-11e8-9315-6b12a98f419b.png)
 
 ### How to count objects in a git DB?
 `git count-objects`
