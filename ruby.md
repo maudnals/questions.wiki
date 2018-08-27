@@ -9,3 +9,6 @@ Use cases:
 * as a key in a hash 
 * ...  
 More: https://www.culttt.com/2015/04/22/what-are-symbols-in-ruby/
+
+
+https://www.toptal.com/ruby/interview-questions
