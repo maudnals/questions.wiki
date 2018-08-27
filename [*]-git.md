@@ -5,6 +5,7 @@ https://wincent.com/wiki/Understanding_the_output_of_%22git_show-branch%22
 https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud
 https://www.quora.com/What-does-git-remote-and-origin-mean
 
+
 ### What is git?
 
 A distributed RCS (revision control system)  
@@ -170,8 +171,9 @@ A commit with two parents.
 
 ### How does git update the state of my working directory?   
 git doesn't care about history - it only cares about trees and blobs.  
-To rebuild the entire project state at the time of a commit (full snapshot): one commit is enough.  
+To rebuild the entire project state at the time of a commit (full snapshot): one commit is enough (this is what versioning is!).  
 git looks at the tree in the commit, and at all the objects that can be reached from there (blobs and subtrees). 
+History and commit parents don't matter. 
 
 ### Create branch B from A
 git checkout -b B A
@@ -218,7 +220,11 @@ git reset HEAD src/modules/skills
 * si mon changement est deja added et commited, juste besoin de push.
 * added + commit -> staging area survives corr-branch switch?
 => add s'en fout de sur quelle branche je suis ??
-* Does it matter which branch I'm on when doing add?
+* Does it matter which branch I'm on when doing add? 
+
+
+### What's a merge?
+girt creates a new commit to represent the merge (it has two commits), and moved master to point at the new commit.
 
 
 https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud
