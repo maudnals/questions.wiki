@@ -84,14 +84,19 @@ Or, to optimize, it might just save the diff.
 Hence the info and back directories in the database.
 
 ### To wrap up: what are the object types in the git object model?
-* commits // a commit points to a tree
+* commits // a commit points to a tree, and to its parent commit(s). 
 * blobs
 * trees // a tree points to blobs and maybe other trees
 * tags //  a tag points to a commit
 
--> All of that is hashed and stored in the DB. 
+-> All of that is hashed and stored in the DB. All these object are arranged in a graph, they reference each other.
 
 ![](https://user-images.githubusercontent.com/9762897/44630484-bbf1b500-a95e-11e8-9315-6b12a98f419b.png)
+
+### What are these references used for? 
+* commit -> parent // used to track history  
+* all others (trees and blobs) // used to track content 
+
 
 ### How to count objects in a git DB?
 `git count-objects`
@@ -154,7 +159,12 @@ In red: commits
 By default, it's not staged for the next commit.  We need to `git add` to tell git the conflict has been solved.
 
 ### What is a merge commit? 
-A commit with two parents
+A commit with two parents. 
+
+### How does git update the state of my working directory?   
+git doesn't care about history - it only cares about trees and blobs.  
+To rebuild the entire project state at the time of a commit (full snapshot): one commit is enough.  
+git looks at the tree in the commit, and at all the objects that can be reached from there (blobs and subtrees).
 
 https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud
 https://www.toptal.com/git/interview-questions
