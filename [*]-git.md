@@ -20,7 +20,7 @@ And... just a content tracker, that looks like a file system.
 With a SHA1 algorithm ("shawn").
 
 ### What does a hash look like in SHA1? 
-20 bytes in hexa format, so a sequence of 40 letters and numbers.
+20 bytes in hexa format, so a sequence of 20 letters and numbers.
 
 ### Every object in git has its own __ ?
 SHA1
