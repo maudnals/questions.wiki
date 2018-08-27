@@ -108,7 +108,8 @@ It's just a reference to a branch.
 i.e., a pointer to the last commit in the currently checked-out branch. We can think of the HEAD as the "current branch".
 
 ### Ho does git know what HEAD is? 
-It's store din `refs/heads/master`.
+It's store din `refs/heads/master`.  
+When HEAD file contains `ref: refs/heads/master`, it means my head is on master.
 
 ### What is a branch?
 It's just a **reference to a commit**.
@@ -136,10 +137,12 @@ If a files has been staged (`git add`) but not commited, switching branch will a
 Basically, `git add` is branch-independant. (????)
 NOT SURE
 
-### When just making a commit, branch xx moves onto the new commit, but master doesn't.
-When HEAD contains `ref: refs/heads/master`, it means my head is on master.
+### When just making a commit, ___
+Branch xx moves onto the new commit, but master doesn't.
 
 
 
+
+https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud
 https://www.toptal.com/git/interview-questions
 https://dev.to/aershov24/11-painful-git-interview-questions-you-will-cry-on-1n2g
