@@ -11,4 +11,5 @@ Use cases:
 More: https://www.culttt.com/2015/04/22/what-are-symbols-in-ruby/
 
 
-https://www.toptal.com/ruby/interview-questions
+https://www.toptal.com/ruby/interview-questions   
+https://launchschool.com/blog/object-passing-in-ruby
