@@ -137,8 +137,19 @@ If a files has been staged (`git add`) but not commited, switching branch will a
 Basically, `git add` is branch-independant. (????)
 NOT SURE
 
-### When just making a commit, ___
-Branch xx moves onto the new commit, but master doesn't.
+### When just making a commit, ___ 
+* git looks at the HEAd file to see what the current branch is, and points that branch to the new commit 
+* HEAD is not moving - just coming along for the ride 
+* any other branch is still pointing at the older commit
+
+
+### What does `git checkout lisa` do ? 
+* move HEAd - git changes HEAD to point to lisa  
+* update working area - git replaces the files and folder in our working area to the files in the commit pointed at by lisa  
+![](https://user-images.githubusercontent.com/9762897/44642165-5091fc80-a9cb-11e8-8113-d72eb8521b6b.png)
+In red: commits
+
+
 
 
 
