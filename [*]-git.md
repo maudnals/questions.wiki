@@ -107,6 +107,36 @@ A label for the current state of the project. It's a simple label that is **poin
 
 HEAD is a reference to the last commit in the currently checked-out branch. You can think of the HEAD as the "current branch".
 
+### What is a branch?
+It's just a **reference to a commit**.
+A branch is just a SHA1, same as the current commit.
+Remember that commits are linked together.
+
+### How to see the list of branches?
+`git branch`
+
+### How to create a branch?
+`git branch <branch-name>`
+
+### When first branching, the two branches are referencing the same commit.
+
+### What does * mean?
+It means it's the current branch.
+The file named HEAD gives us this information 
+
+### What is HEAD?
+It's just a reference to a branch.
+i.e., a pointer to a pointer.
+
+### What does `git log` do?
+It shows the commit history on the branch I'm on - basically, the commit on the HEAD and the ones linked to it (parent and parent).
+### What are things like as long as I've not commited?
+If a files has been staged (`git add`) but not commited, switching branch will always show its latest state.
+Basically, `git add` is branch-independant. (????)
+### When just making a commit, branch xx moves onto the new commit, but master doesn't.
+When HEAD contains `ref: refs/heads/master`, it means my head is on master.
+
+
 
 https://www.toptal.com/git/interview-questions
 https://dev.to/aershov24/11-painful-git-interview-questions-you-will-cry-on-1n2g
