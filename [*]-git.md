@@ -1,3 +1,10 @@
+https://nathanleclaire.com/blog/2014/09/14/dont-be-scared-of-git-rebase/
+https://multiplestates.wordpress.com/2015/02/05/rename-a-local-and-remote-branch-in-git/
+https://makandracards.com/makandra/621-git-delete-a-branch-local-or-remote
+https://wincent.com/wiki/Understanding_the_output_of_%22git_show-branch%22
+https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud
+https://www.quora.com/What-does-git-remote-and-origin-mean
+
 ### What is git?
 
 A distributed RCS (revision control system)  
