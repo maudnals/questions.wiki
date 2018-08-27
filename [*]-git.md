@@ -104,8 +104,11 @@ A label for the current state of the project. It's a simple label that is **poin
 
 
 ### What is HEAD?
+It's just a reference to a branch.
+i.e., a pointer to the last commit in the currently checked-out branch. We can think of the HEAD as the "current branch".
 
-HEAD is a reference to the last commit in the currently checked-out branch. You can think of the HEAD as the "current branch".
+### Ho does git know what HEAD is? 
+It's store din `refs/heads/master`.
 
 ### What is a branch?
 It's just a **reference to a commit**.
@@ -124,10 +127,6 @@ The two branches are referencing the same commit.
 ### What does `*` mean?
 It means it's the current branch.
 The file named HEAD gives us this information. 
-
-### What is HEAD?
-It's just a reference to a branch.
-i.e., a pointer to a pointer.
 
 ### What does `git log` do?
 It shows the commit history on the branch I'm on - basically, the commit on the HEAD and the ones linked to it (parent and parent).
