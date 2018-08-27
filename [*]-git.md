@@ -102,7 +102,7 @@ Hence the info and back directories in the database.
 
 ### What are these references used for? 
 * commit -> parent // used to track history  
-* all others (trees and blobs) // used to track content 
+* all others (commit -> trees, trees -> trees and blobs) // used to track content 
 
 
 ### How to count objects in a git DB?
