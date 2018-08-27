@@ -1,9 +1,9 @@
 ### What is git?
 
-A distributed RCS (revision control system)
-"Distributed" as opposed to client/server paradigms like Subversion.
-And... just a persistent map.
-And... a content tracker, that looks like a file system.
+A distributed RCS (revision control system)  
+"Distributed" as opposed to client/server paradigms like Subversion.  
+And... just a persistent map.  
+And... just a content tracker, that looks like a file system.
 
 ### OK, so if git is just a map, what are keys and what are values?
 * value: any sequence of bytes. 
