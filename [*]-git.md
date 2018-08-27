@@ -150,9 +150,11 @@ NOT SURE
 In red: commits
 
 
+### What happens to a file in conflict?   
+By default, it's not staged for the next commit.  We need to `git add` to tell git the conflict has been solved.
 
-
-
+### What is a merge commit? 
+A commit with two parents
 
 https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud
 https://www.toptal.com/git/interview-questions
