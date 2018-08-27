@@ -171,7 +171,55 @@ A commit with two parents.
 ### How does git update the state of my working directory?   
 git doesn't care about history - it only cares about trees and blobs.  
 To rebuild the entire project state at the time of a commit (full snapshot): one commit is enough.  
-git looks at the tree in the commit, and at all the objects that can be reached from there (blobs and subtrees).
+git looks at the tree in the commit, and at all the objects that can be reached from there (blobs and subtrees). 
+
+### Create branch B from A
+git checkout -b B A
+
+### Check that B came from A
+git branch --contains feature/small-ui-improvements
+
+### Pour checker que mon commit est là
+git log
+
+### Pour checker  les commits (sur cette branche??)
+git log
+
+### Gotchas
+* Sur gitlab l'ordre n'est pas chronologique
+* Sur gitlab attention a Target
+
+### See all branches
+git branch
+
+### Complete check
+git status
+git diff
+git log
+
+### Navigate to module
+cd modules/skills
+
+### Quand changement sur submodule:
+--- D'abord me mettre sur le submodule
+cody/modules/skills: Brancher (une seule branche, pas forcément besoin de branches mères -> pourquoi?)
+cody/modules/skills: Add & pusher sur le submodule ie depuis le bon repo en local
+cody/modules/skills: Merger mes changements sur le submodule via merge request on GitLab, on master (+ ! see potential lint fails)
+cody/modules/skills: Une fois le merge fait, pull le submodule tant qu'a faire
+--- Me remettre sur cody (cd ../../..)
+cody: Me remettre sur ma branche de feature sur cody (git checkout feature/small-ui-improvements)
+cody: Add, commit & push mes changements du submodule sur remote cody (depuis local cody) (= dire a cody ou regarder pour le submodule): git add src/modules/skills, git commit -m "feat(skills): 124, 126, 127", git push. Maintenant sur ma branche small-ui-improvements, §cody sait sur quel commit de skills pointer
+
+### Si j'ai fait un add alors que j'etais sur la mauvais branche?
+git reset HEAD src/modules/skills
+
+
+### Questions
+* si mon changement est deja added et commited, juste besoin de push.
+* added + commit -> staging area survives corr-branch switch?
+=> add s'en fout de sur quelle branche je suis ??
+* Does it matter which branch I'm on when doing add?
+
 
 https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud
 https://www.toptal.com/git/interview-questions
