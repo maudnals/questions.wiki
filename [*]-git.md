@@ -3,7 +3,9 @@ https://multiplestates.wordpress.com/2015/02/05/rename-a-local-and-remote-branch
 https://makandracards.com/makandra/621-git-delete-a-branch-local-or-remote
 https://wincent.com/wiki/Understanding_the_output_of_%22git_show-branch%22
 https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud
-https://www.quora.com/What-does-git-remote-and-origin-mean
+https://www.quora.com/What-does-git-remote-and-origin-mean 
+https://www.toptal.com/git/interview-questions
+https://dev.to/aershov24/11-painful-git-interview-questions-you-will-cry-on-1n2g
 
 
 ### What is git?
@@ -161,7 +163,6 @@ NOT SURE
 ![](https://user-images.githubusercontent.com/9762897/44642165-5091fc80-a9cb-11e8-8113-d72eb8521b6b.png)
 In red: commits
 
-
 ### What happens to a file in conflict?   
 By default, it's not staged for the next commit.  We need to `git add` to tell git the conflict has been solved.
 
@@ -180,26 +181,20 @@ git checkout -b B A
 ### Check that B came from A
 git branch --contains feature/small-ui-improvements
 
-### Pour checker que mon commit est là
-git log
-
-### Pour checker  les commits (sur cette branche??)
-git log
+### Pour checker que mon commit est là / Pour checker  les commits (sur cette branche??)
+`git log`
 
 ### Gotchas
 * Sur gitlab l'ordre n'est pas chronologique
 * Sur gitlab attention a Target
 
-### See all branches
-git branch
-
 ### Complete check
-git status
-git diff
-git log
+`git status`  
+`git diff`   
+`git log`  
 
 ### Navigate to module
-cd modules/skills
+`cd modules/skills`
 
 ### Quand changement sur submodule:
 --- D'abord me mettre sur le submodule
@@ -212,7 +207,7 @@ cody: Me remettre sur ma branche de feature sur cody (git checkout feature/small
 cody: Add, commit & push mes changements du submodule sur remote cody (depuis local cody) (= dire a cody ou regarder pour le submodule): git add src/modules/skills, git commit -m "feat(skills): 124, 126, 127", git push. Maintenant sur ma branche small-ui-improvements, §cody sait sur quel commit de skills pointer
 
 ### Si j'ai fait un add alors que j'etais sur la mauvais branche?
-git reset HEAD src/modules/skills
+Move to OK branch then `git reset HEAD src/modules/skills`
 
 
 ### Questions
@@ -226,6 +221,33 @@ git reset HEAD src/modules/skills
 girt creates a new commit to represent the merge (it has two commits), and moved master to point at the new commit.
 
 
-https://www.atlassian.com/git/tutorials/learn-git-with-bitbucket-cloud
-https://www.toptal.com/git/interview-questions
-https://dev.to/aershov24/11-painful-git-interview-questions-you-will-cry-on-1n2g
+### Objects in the git database are _____ 
+Immutable and persistant.
+
+### Merge branch B vs fast-forward?
+In a normal merge: git would create a new commit with 2 parents and then move branch B to point at this new commit.
+But it might be wasteful! If B's last commit is an ancestor of X, and X contains... all the latest stuff in X of course. So we can as well move B to point at X's last commit, without the need to create a new one. This is called a **fast-forward** (and git does it automatically). FF is like merging without merging.
+It makes the project history less complicated, and spares an object in the DB (a new commit).
+
+### What happens when I checkout a branch?
+It just means changing HEAD.
+
+### What does HEAD point to?
+To a branch, usually.
+But it can also point to a single commit, in that case it's called a detached HEAD.
+My console will show something like `➦ 08cce91 ` (instead of a branch name).
+
+### What's the problem with commits done when HEAD was detached?
+They're in the DB, but not really accessible, since no branch or tag (or HEAD) is pointing at them. Unless I took note of the SHA1s, these commits are unreachable. They're isolated.
+And, when an object can't be reached (same as OO languages, with objects unreachable through a variable): it gets garbage-collected.
+
+### When to use detached HEAD?
+To do small experiments.
+
+### What are the 3 rules of git?
+* The current branch tracks new commits (implicitely) - if I'm in detached HEAD, then HEAD itself tracks the new commits
+* When moving to another commit e.g. with `git checkout`, git updates my working directory
+* Unreachable objects are garbage-collected
+
+
+
