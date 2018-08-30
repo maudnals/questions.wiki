@@ -229,9 +229,6 @@ In a normal merge: git would create a new commit with 2 parents and then move br
 But it might be wasteful! If B's last commit is an ancestor of X, and X contains... all the latest stuff in X of course. So we can as well move B to point at X's last commit, without the need to create a new one. This is called a **fast-forward** (and git does it automatically). FF is like merging without merging.
 It makes the project history less complicated, and spares an object in the DB (a new commit).
 
-### What happens when I checkout a branch?
-It just means changing HEAD.
-
 ### What does HEAD point to?
 To a branch, usually.
 But it can also point to a single commit, in that case it's called a detached HEAD.
