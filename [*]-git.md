@@ -246,6 +246,8 @@ To do small experiments.
 * When moving to another commit e.g. with `git checkout`, git updates my working directory
 * Unreachable objects are garbage-collected
 
+### What is rebase? 
+
 Rebase is an alternative to merge, to put two branches together.
 
 Rebase B over A:
