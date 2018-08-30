@@ -246,5 +246,33 @@ To do small experiments.
 * When moving to another commit e.g. with `git checkout`, git updates my working directory
 * Unreachable objects are garbage-collected
 
+Rebase is an alternative to merge, to put two branches together.
+
+Rebase B over A:
+git will look for the latest COMMON commit to the 2 branches (all commits before that are shared) - this commit is the "base" of B.
+Then git "detaches" the entire B branch and moves it on top of A (without teh common commit) : so, the base of B changes, hence the name "rebase".
+There might be merge cinflicts.
+Now, B contains all commits from B and from A.
+Actually, commits are DB objects so immutable - so if we change anything (parent) in a commit then we get a different hash. So we can't just detach. git actually makes COPIES of the commits, and makes a NEW commit with the exact same data except the parent.
+Then git moves the rebased branch to the new commits, LEAVING old commits behind (and will be garbage collected if relevant; git garbage-collects unreachable objects).
+
+It's like rewriting history, so that they look like one single branch.
+
+If rebase a branch onto an other where they're already aligned, then it's just a FF.
+
+### Why use rebase over merge? 
+Both rebase and merge enroll existing commits in the history of a branch.
+Merge preserves history (esp. through merge commit), but it makes history more complicated - e.g. to know which commits are contributing to which branches.
+Rebase history is cleaner, it already looks like a timeline. Rebasing helps refactor a project history - but it's forged history and rebassing is a destructive operation. In particular, commits created in parallel will be arranged sequentially even if it's not the reality! Rebasing has side effects.
+Rebasing is a power tool and can have bad consequences.
+
+
+### What's a tag?
+It's a **reference** to a commit - but contrary to a branch, it doesn't move.
+`git tag`
+
+
+
+
 
 
