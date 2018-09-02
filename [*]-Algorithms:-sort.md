@@ -3,7 +3,8 @@
 Some algorithms like binary search are built around a sorted data structure.
 * Computers have historically spent more time sorting than doing anything else. Sorting remains a very ubiquitous combinatorial algorithm problem in practice. 
 
-+++++++ https://github.com/trekhleb/javascript-algorithms
++++++++ https://github.com/trekhleb/javascript-algorithms  
++++++++ http://blog.benoitvallon.com/sorting-algorithms-in-javascript/sorting-algorithms-in-javascript-all-the-code/
 
 
 ## Sorting algos 
