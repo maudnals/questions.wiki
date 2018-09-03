@@ -289,7 +289,7 @@ When I make a change to my repo and commit it: there is now a new blob, a new tr
 
 
 ![](https://user-images.githubusercontent.com/9762897/44971019-5bf9a080-af54-11e8-9c52-a4aa44989daa.png)
-![](https://user-images.githubusercontent.com/9762897/44971020-5bf9a080-af54-11e8-85c2-aaa894e2a536.png
+![](https://user-images.githubusercontent.com/9762897/44971020-5bf9a080-af54-11e8-85c2-aaa894e2a536.png) 
 ![](https://user-images.githubusercontent.com/9762897/44971021-5bf9a080-af54-11e8-8783-0d7dc5c6e76e.png)
 ![](https://user-images.githubusercontent.com/9762897/44971022-5c923700-af54-11e8-8a2e-0effb670c413.png)
 ![](https://user-images.githubusercontent.com/9762897/44971023-5c923700-af54-11e8-9494-7a9238e284e2.png)
