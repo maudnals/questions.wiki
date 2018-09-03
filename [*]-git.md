@@ -181,7 +181,8 @@ Move to OK branch then `git reset HEAD src/modules/skills`
 ### What's a merge?
 git:  
 * creates a new commit to represent the merge (the merge commit has then 2 parent commits)  
-* moves B to point at this new commit.
+* moves B to point at this new commit. 
+![](https://user-images.githubusercontent.com/9762897/44970839-adedf680-af53-11e8-84c6-fa518de30774.png)
 
 ### Merge branch B vs fast-forward?
 A normal merge might be wasteful! If B's last commit is an ancestor of X, and X contains... all the latest stuff in X of course. So we can as well move B to point at X's last commit, without the need to create a new one. This is called a **fast-forward** (and git does it automatically). FF is like merging without merging.
@@ -190,7 +191,10 @@ It makes the project history less complicated, and spares an object in the DB (a
 ### What does HEAD point to?
 To a branch, usually.
 But it can also point to a single commit, in that case it's called a **detached HEAD**.
-My console will show something like `➦ 08cce91 ` (instead of a branch name).
+My console will show something like `➦ 08cce91 ` (instead of a branch name).  
+
+![](https://user-images.githubusercontent.com/9762897/44970842-afb7ba00-af53-11e8-8341-c1cfb0b8a2be.png) 
+Detached head
 
 ### What's the problem with commits done when HEAD was detached?
 They're in the DB, but not really accessible, since no branch or tag (or HEAD) is pointing at them. Unless I took note of the SHA1s, these commits are unreachable. They're isolated.
