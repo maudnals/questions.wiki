@@ -285,16 +285,28 @@ When I make a change to my repo and commit it: there is now a new blob, a new tr
 * `git fetch`:  get the new objects from remote, and update my local remote ref to point to the latest commit 
 * `git merge`: merge my local changes to the remote ones. Once this is done, the history is remote history + some more stuff. 
 = `git pull`
-* `git push` the result of the merge 
+* `git push` the result of the merge  
+
+
+![](https://user-images.githubusercontent.com/9762897/44971019-5bf9a080-af54-11e8-9c52-a4aa44989daa.png)
+![](https://user-images.githubusercontent.com/9762897/44971020-5bf9a080-af54-11e8-85c2-aaa894e2a536.png
+![](https://user-images.githubusercontent.com/9762897/44971021-5bf9a080-af54-11e8-8783-0d7dc5c6e76e.png)
+![](https://user-images.githubusercontent.com/9762897/44971022-5c923700-af54-11e8-8a2e-0effb670c413.png)
+![](https://user-images.githubusercontent.com/9762897/44971023-5c923700-af54-11e8-9494-7a9238e284e2.png)
+
+
 
 ### Why can rebase get nasty when remote copies? 
 Because it forces history changes. If I rebase branch B, its latest commit will now be xxx (vs yyy) - and my collegue will have a hard conflict to solve. 
-NEVER REBASE SHARED COMMITS. 
+NEVER REBASE SHARED COMMITS.  
+![](https://user-images.githubusercontent.com/9762897/44971026-5ef49100-af54-11e8-99ab-ac7899ece6b2.png)
 
 ### 2 features of git that are not features of GitHub?
 * a FORK = a remote clone, so that I can get rights on the content of a repo that's not mine. If i clone my fork locally, git doesn't know that my local clone is connected to the original project. Origin points at MY remote copy. To track changes on the original project, I need to add ANOTHER remote manually ("remote upstream"). Workflow: pull from upstream, push to origin.
 * If there are changes on upstream, I can pull. 
-But I'm not allowed to push changes to upstream (no write access) - so I can ask about it: it's a PULL REQUEST. It's not a git feature, just a social network feature: I'm just sending people a message!
+But I'm not allowed to push changes to upstream (no write access) - so I can ask about it: it's a PULL REQUEST. It's not a git feature, just a social network feature: I'm just sending people a message! 
+
+![](https://user-images.githubusercontent.com/9762897/44971033-6320ae80-af54-11e8-9f20-7506dc7fbb17.png)
 
 
 
