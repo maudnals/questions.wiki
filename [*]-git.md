@@ -224,7 +224,73 @@ If rebase a branch onto an other where they're already aligned, then it's just a
 Both rebase and merge enroll existing commits in the history of a branch.
 Merge preserves history (esp. through merge commit), but it makes it more complicated - e.g. to know which commits are contributing to which branches.
 Rebase history is cleaner, it already looks like a timeline. Rebasing helps refactor a project history - but it's forged history and rebasing is a destructive operation. In particular, commits created in parallel will be arranged sequentially even if it's not the reality! Rebasing has side effects.
-Rebasing is a power tool and can have bad consequences.
+Rebasing is a power tool and can have bad consequences. 
+
+### How does distribution work in git? What does `git clone` do?
+A repo is on the cloud (for example hosted on the GitHub servers)  
+git clone: takes the address of a git repo and copies it locally; in fact git creates locally an empty dir for the project, copies the .git dir to it, and then git checks out master to rebuild the needed files in the working area.  
+All clones are equally good in git (contrary to other revision control systems like Subsversion where one is a centralized server). They are PEERS.  
+We can however decide that one clone is more important, e.g. the GitHub (remote) one. It will be the reference clone, and we want to stay in sync with it.   
+NB: by default `git clone` only copies one branch: the master branch.
+
+### Where is git config file and what's in it?
+`.git/config`  
+It contains about all REMOTE copies.  
+
+Default config: **we have one master branch, that maps to the master branch of the remote.** 
+
+### What's `origin`?
+It's the conventional name for the default REMOTE copy.  
+It points to the URL that we clone the project from.  
+
+### What does `remotes/origin/HEAD -> origin/develop` mean?
+It tells us what the remote HEAD is currently pointing at (remote branch).
+
+### What does `git branch` do?
+Only shows the local branches.
+
+### How to see remote branches?
+`git branch --all`
+All branches, including remote branches.
+
+### Are all branches listed in the ref directory?  
+Sometimes not, they're in packed-ref for optimization reasons.
+
+### What does `*` mean?
+It's teh current position of HEAD.
+
+### What does `->` mean?
+It means "points to".  
+Example: `remotes/origin/HEAD -> origin/develop`
+
+### Where are remote branches tracked? 
+Just like local ones: in the refs folder: `refs/remote/...`
+
+### Why are not all branches visible?
+To avoid having individual files for each branch, sometimes git compacts some branches in a single file (packed-ref).
+
+### How to see all remotes and local branches named B, and the commit they're pointing at?
+`git show-ref B` e.g. `git show-ref master`  
+Good way to see i.e. if local is up to date with remote (or umgekehrt).
+
+### What does `git push` do?
+When I make a change to my repo and commit it: there is now a new blob, a new tree pointing to my new blob, and a new commit. 
+`git push` sends to remote the new git objects and the new commit the REMOTE branch should point to (local branch is already pointing at the latest commit).
+
+### What does `git pull` do?
+* `git fetch`:  get the new objects from remote, and update my local remote ref to point to the latest commit 
+* `git merge`: merge my local changes to the remote ones. Once this is done, the history is remote history + some more stuff. 
+= `git pull`
+* `git push` the result of the merge 
+
+### Why can rebase get nasty when remote copies? 
+Because it forces history changes. If I rebase branch B, its latest commit will now be xxx (vs yyy) - and my collegue will have a hard conflict to solve. 
+NEVER REBASE SHARED COMMITS. 
+
+### 2 features of git that are not features of GitHub?
+* a FORK = a remote clone, so that I can get rights on the content of a repo that's not mine. If i clone my fork locally, git doesn't know that my local clone is connected to the original project. Origin points at MY remote copy. To track changes on the original project, I need to add ANOTHER remote manually ("remote upstream"). Workflow: pull from upstream, push to origin.
+* If there are changes on upstream, I can pull. 
+But I'm not allowed to push changes to upstream (no write access) - so I can ask about it: it's a PULL REQUEST. It's not a git feature, just a social network feature: I'm just sending people a message!
 
 
 
