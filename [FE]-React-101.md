@@ -156,4 +156,7 @@ Then will be FIRST:
     });
 // e is event
   }
-```  
+```   
+
+### What's an alternative to `{condition? null : <Component/>}` in JSX? 
+`{!condition && <Component/>}`
