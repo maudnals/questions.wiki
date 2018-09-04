@@ -142,3 +142,18 @@ One way is to have a `error` ppty on the local state, to set it to `true` in the
 
 ### What happens when a prop is not passed?  
 It fails silently. Just nothing displayed or called.  
+
+
+### How to pass additional arguments to a handler?  
+```javascript 
+changeColor.bind(this, "yellow")
+```  
+Then will be FIRST:
+```javascript 
+  changeColor = (color, e) => {
+    this.setState({
+      color: color
+    });
+// e is event
+  }
+```  
