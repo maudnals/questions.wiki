@@ -175,4 +175,21 @@ Use event.target. Can be done all in the parent since the event is passed up!
 `{!condition && <Component/>}` 
 
 ### How does an input with two-way binding look like?  
-`<input type="text" onChange={props.change} value={props.name}/>`
+`<input type="text" onChange={props.change} value={props.name}/>` 
+
+### What should a class method look like by default? 
+  ```javascript 
+togglePersonsHandler = () => {
+    this.setState((state, props) => ({
+      showPersons: !state.showPersons
+    }));
+  } 
+``` 
+
+### What should `setState()` look like when based on previous state? 
+  ```javascript 
+    this.setState((state, props) => ({
+      showPersons: !state.showPersons
+    }));
+  } 
+```
