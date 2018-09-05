@@ -101,7 +101,8 @@ Check commit history (on the branch I'm on - basically, the commit on the HEAD a
 Complete check? `git status` `git diff` `git log`    
 How do I add a file onto the staging area? `git add`   
 How to see inside a commit? `git cat-file <SHA1> -p`    
-Create a tag?  `git tag`
+Create a tag?  `git tag`  
+Merge remote master w my currently checked out branch? `git pull origin master` (OR: `git checkout master` `git pull` `git checkout B` `git merge master`)
 
 
 ### Gotchas
