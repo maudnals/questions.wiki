@@ -165,7 +165,10 @@ Then the argument will be FIRST:
 {() => changeColor("yellow")}
 ```   
 Note how changeColor is not executed immediately: it will be on click, and then will return the result of the changeColor call.  
-NB: beware, options 2 might be inefficient.
+NB: beware, options 2 might be inefficient. 
+
+### From a child, how to pass up HTML element ppties such as input value?  
+Use event.target. Can be done all in the parent since the event is passed up!   
 
 
 ### What's an alternative to `{condition? null : <Component/>}` in JSX? 
