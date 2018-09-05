@@ -163,7 +163,9 @@ Then the argument will be FIRST:
 **Option 2: anonymous arrow function**:  
 ```javascript 
 {() => changeColor("yellow")}
-```  
+```   
+Note how changeColor is not executed immediately: it will be on click, and then will return the result of the changeColor call.  
+NB: beware, options 2 might be inefficient.
 
 
 ### What's an alternative to `{condition? null : <Component/>}` in JSX? 
