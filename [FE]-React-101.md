@@ -144,19 +144,27 @@ One way is to have a `error` ppty on the local state, to set it to `true` in the
 It fails silently. Just nothing displayed or called.  
 
 
-### How to pass additional arguments to a handler?  
+### How to pass additional arguments to a handler?   
+🚩 IMPORTANT  
+
+**Option 1: Bind**:
 ```javascript 
-changeColor.bind(this, "yellow")
+{changeColor.bind(this, "yellow")}
 ```  
-Then will be FIRST:
+Then the argument will be FIRST:
 ```javascript 
   changeColor = (color, e) => {
     this.setState({
       color: color
     });
 // e is event
-  }
-```   
+  } 
+```    
+**Option 2: anonymous arrow function**:  
+```javascript 
+{() => changeColor("yellow")}
+```  
+
 
 ### What's an alternative to `{condition? null : <Component/>}` in JSX? 
 `{!condition && <Component/>}`
