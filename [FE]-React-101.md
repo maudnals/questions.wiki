@@ -172,4 +172,7 @@ Use event.target. Can be done all in the parent since the event is passed up!
 
 
 ### What's an alternative to `{condition? null : <Component/>}` in JSX? 
-`{!condition && <Component/>}`
+`{!condition && <Component/>}` 
+
+### How does an input with two-way binding look like?  
+`<input type="text" onChange={props.change} value={props.name}/>`
