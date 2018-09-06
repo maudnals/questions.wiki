@@ -151,7 +151,7 @@ It fails silently. Just nothing displayed or called.
 ```javascript 
 {changeColor.bind(this, "yellow")}
 ```  
-Then the argument will be FIRST:
+Then the argument will be FIRST, all other args will come next:
 ```javascript 
   changeColor = (color, e) => {
     this.setState({
@@ -168,8 +168,32 @@ Note how changeColor is not executed immediately: it will be on click, and then 
 NB: beware, options 2 might be inefficient. 
 
 ### From a child, how to pass up HTML element ppties such as input value?  
-Use event.target. Can be done all in the parent since the event is passed up!   
+Use `event.target`. Can be done all in the parent since the event is passed up!   
 
+### How to access indexes on an iterated list, for example to delete an element?  
+This is accessible from the parent container in map.  Because in `map()`, index is accessible, so it can be `bind()` already at the list level:  
+```javascript 
+  deletePersonHandler = (index) => {
+    this.setState((state, props) => ({
+      persons: state.persons.splice(index-1, 1)
+    }))
+  }  
+// ... 
+render() { 
+    const persons = 
+      this.state.persons.map((person, index) => {
+        return (
+          <Person
+            key={person.name}
+            delete={this.deletePersonHandler.bind(this, index)}
+          >{index}
+          </Person>
+        )
+      })
+// return...
+}
+}
+```
 
 ### What's an alternative to `{condition? null : <Component/>}` in JSX? 
 `{!condition && <Component/>}` 
