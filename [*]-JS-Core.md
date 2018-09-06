@@ -52,7 +52,8 @@ pop (also returns the last element) , push (returns new length), shift (returns 
 sort  
 **reverse** 
 
-### How to use splice?  
+### How to use splice?   
+WARNING SPLICE IS MUTATIVE. ALSO, IT RETURNS THE ELEMENT THAT HAS BEEN REMOVED!!!!
 Remove element at index i:
 ```javascript
 // persons passed as arg for correct state mutation 
