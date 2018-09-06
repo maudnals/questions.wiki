@@ -196,7 +196,13 @@ render() {
 ```
 
 ### What's an alternative to `{condition? null : <Component/>}` in JSX? 
-`{!condition && <Component/>}` 
+```javascript 
+{condition && <Component/>}
+``` 
+`true && expression` always evaluates to expression, and `false && expression` always evaluates to false.
+So:  
+If the condition is true, the element right after && will appear in the output.  
+If it is false, React will ignore and skip it.
 
 ### How does an input with two-way binding look like?  
 `<input type="text" onChange={props.change} value={props.name}/>` 
