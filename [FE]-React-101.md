@@ -131,8 +131,9 @@ React already does that under the hood within `setState()`: the argument of `set
 original state.   
 
 ### What's a must when rendering a list in react?  
-NB a list in react = anything using array map.  
-Using key ppty, to make virtual DOM diff possible and so that react can target re-rendering to only elements that changed. Important for performance on larger lists.  
+NB a list in react = anything using array map.   
+Using key ppty, to make virtual DOM diff possible and so that react can target re-rendering to only elements that changed. Important for performance especially larger lists.   
+As a key, DON't use index since it changes together with the list i.e. ID would change at runtime! Use x.name or x.id instead.
 
 ### What's the good practice for conditional JSX?  
 Don't do it in the JSX `return()`, but before, e.g. in `render()`'s body.  
@@ -144,14 +145,13 @@ One way is to have a `error` ppty on the local state, to set it to `true` in the
 It fails silently. Just nothing displayed or called.  
 
 
-### How to pass additional arguments to a handler?   
-🚩 IMPORTANT  
+### 🚩 How to pass additional arguments to a handler?   
 
 **Option 1: Bind**:
 ```javascript 
 {changeColor.bind(this, "yellow")}
 ```  
-Then the argument will be FIRST, all other args will come next:
+The argument given in bind will become **FIRST**, all other args will come next:
 ```javascript 
   changeColor = (color, e) => {
     this.setState({
@@ -167,10 +167,10 @@ Then the argument will be FIRST, all other args will come next:
 Note how changeColor is not executed immediately: it will be on click, and then will return the result of the changeColor call.  
 NB: beware, options 2 might be inefficient. 
 
-### From a child, how to pass up HTML element ppties such as input value?  
-Use `event.target`. Can be done all in the parent since the event is passed up!   
+### 🚩From a child, how to pass up HTML element ppties such as input value?  
+Use `event.target`. Can be done all in the **parent** since the event is passed up!   
 
-### How to access indexes on an iterated list, for example to delete an element?  
+### 🚩How to access indexes on an iterated list, for example to delete an element?  
 This is accessible from the parent container in map.  Because in `map()`, index is accessible, so it can be `bind()` already at the list level:  
 ```javascript 
   deletePersonHandler = (index) => {
