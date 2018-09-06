@@ -50,7 +50,14 @@ concat `array1.concat(array2)`
 pop (also returns the last element) , push (returns new length), shift (returns new length), unshift (also returns the first element)  
 **splice**   
 sort  
-**reverse**
+**reverse** 
+
+### How to use splice?  
+Remove element at index i:
+```javascript
+// persons passed as arg for correct state mutation 
+persons: state.persons.splice(i-1, 1)
+```
 
 
 ## Operations in practice 
