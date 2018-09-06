@@ -52,11 +52,34 @@ pop (also returns the last element) , push (returns new length), shift (returns 
 sort  
 **reverse** 
 
+
+## Operations in practice   
+
 ### How to use splice?   
-WARNING SPLICE IS MUTATIVE. ALSO, IT RETURNS THE ELEMENT THAT HAS BEEN REMOVED!!!!
+WARNING SPLICE IS MUTATIVE. ALSO, IT RETURNS THE ELEMENT THAT HAS BEEN REMOVED!!!!   
+So we need to set an temp variable:   
+```javascript
+    const persons = [...this.state.persons];
+    persons.splice(index, 1);
+    this.setState((state, props) => ({
+      persons: persons
+    }))
+```
 
+### How to edit one element in an array? 
+Need to set it manually.   
+```javascript
+    const newPerson = {
+      ...this.state.persons[index], 
+      name: e.target.value
+    };
+    const persons = [...this.state.persons];
+    persons[index] = newPerson;
 
-## Operations in practice 
+    this.setState({
+      persons: persons
+    });
+```
 
 ### What does `true && "hi"` return? 
 "hi"
