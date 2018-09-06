@@ -14,7 +14,7 @@ A distributed RCS (revision control system)
 "Distributed" as opposed to client/server paradigms like Subversion.  
 And... just a content tracker / persistent map, that looks like a file system.
 
-### got is juts a map. Why and how? 
+### git is just a map. Why and how? 
 git can take any piece of content, generate a key for it, and then persist it in the repo as blob (and persist the key/value mapping).
 * value: any sequence of bytes. 
 * key: if I give a value to git it will calculate a key for it, i.e. a hash. git calculates a key/hash with a SHA1 algorithm ("shawn"). A SHA1 is 20 bytes in hexa format, so a sequence of 20 letters and numbers. 
@@ -102,7 +102,7 @@ Complete check? `git status` `git diff` `git log`
 How do I add a file onto the staging area? `git add`   
 How to see inside a commit? `git cat-file <SHA1> -p`    
 Create a tag?  `git tag`  
-Merge remote master w my currently checked out branch? `git pull origin master` (OR: `git checkout master` `git pull` `git checkout B` `git merge master`)
+Merge remote master w my currently checked out branch? `git pull origin master` will attempt a merge of the remote master and your live branch. (OR: `git checkout master` `git pull` `git checkout B` `git merge master`)
 
 
 ### Gotchas
