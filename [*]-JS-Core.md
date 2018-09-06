@@ -54,11 +54,6 @@ sort
 
 ### How to use splice?   
 WARNING SPLICE IS MUTATIVE. ALSO, IT RETURNS THE ELEMENT THAT HAS BEEN REMOVED!!!!
-Remove element at index i:
-```javascript
-// persons passed as arg for correct state mutation 
-persons: state.persons.splice(i-1, 1)
-```
 
 
 ## Operations in practice 
