@@ -10,6 +10,22 @@ Reference types (array, objects): pointer in memory, ie passed by reference.
 To avoid:  
  `typeof bar === "object" && bar`
 
+## Math
+
+### What does Math.random() return?
+A number between 0 and 1
+
+
+## Functions
+
+### What to be careful about when using arrow functions?
+They're not hoisted, i.e. they might be undefined when defined after being called.
+
+## Booleans
+
+
+### What does `true && "hi"` return? 
+"hi"
 
 ## Variables
 
@@ -81,9 +97,6 @@ Need to set it manually.
     });
 ```
 
-### What does `true && "hi"` return? 
-"hi"
-
 ### How to safely copy an array or object?  
 Use spread `...` (or `slice()`).
 
@@ -150,6 +163,11 @@ Immutable: slice()
 map(x, index) : index come sout of the box
 
 ## JS classes 
+
+## What's a static method?
+
+## Prototype vs __proto__? 
+
 
 ### How to define ppties and methods? 
 Ppties can be directly defined in the class body (instead of in the constructor).  
