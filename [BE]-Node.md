@@ -6,3 +6,6 @@
    PORT: 5000,
    MOVIEDB_TOKEN: 'XXX',
 };`
+
+### How to start a simple http server locally?
+http-server
