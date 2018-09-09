@@ -19,4 +19,11 @@ or
   ...state,
   counter
   } 
-```
+``` 
+
+### What's a good place to create the store in a React app? 
+`index.js` because we need to create the store at app start time.  `index.js` is also where we mount our app to the DOM.
+
+
+### What package is needed to connect redux to react? 
+`react-redux`
