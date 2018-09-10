@@ -5,6 +5,60 @@
 ### Why use Redux?
 Managing state can get difficult: passing down/up state can get hard, especially for components that are deep in the component tree.  
 Redux makes it all easier: it stores the entire app state in one object, the store. 
+ 
+### What is redux? 
+Redux is a predictable state container for JavaScript apps. It's an application data-flow architecture.
+Redux is used mostly for application state management. Redux **maintains the state of an entire application in a single immutable state tree (object)**, which can’t be changed directly. When something changes, a new object is created (using actions and reducers).  The redux data flow is **unidirectional**.
+
+
+### How does it work? 
+* It all starts with the **store** = central store that stores the entire application state (like a big JS object)
+* Components want to update the state. But they don't do that directly on the store ;  it would make it unpredictable. And we need a clearly, unique, defined process for how the state changes (that's what redux is all about). So, instead: **actions** are dispatched from the components; an action is just an information package, with a type and optionally a payload associated to the action. That action doesn't directly touch the store, nor updates the store.
+* The one changing the state and holding the logic for it is the **reducer** (the root reducer, since we might have several then combined into one) It's directly connected to the store. An action reaches the reducer, and the reducer defines how the state should be updated depending on the action and payload. The reducer receives the action and the old state as input, and returns **immutably** a new state object that replaces the old state in the store. A reducer must be a **pure function** ; it must execute synchronous code only (no HTPP requests, no side effects).
+* Our components also need to get the updated state without manual calls to `store.getState()`. Our components simply need to **subscribe** to state updates ; the store triggers all subscriptions whenever the state updates.   
+
+NB: State vs store? The store (`createStore()`) is where the state is. The state is the JS object.
+
+![](https://user-images.githubusercontent.com/9762897/45276654-d16cf000-b4c3-11e8-9741-d8e4f6c29cc3.png)
+
+Most basic implementation of react:
+```
+const redux = require('redux');
+
+const initialState = {
+  counter: 0
+};
+
+// Reducer
+const rootReducer = (state = initialState, action) => {
+  switch (action.type) {
+    case "UPDATE_COUNTER":
+      counter = action.payload.counter;
+      break;
+    case "INC_COUNTER":
+      counter = state.counter + 1;
+      break;
+    default: 
+      counter = state.counter;
+  }
+  return {
+    ...state,
+    counter: counter
+  };
+}
+
+// Store
+const store = redux.createStore(rootReducer);
+
+// Subscription
+store.subscribe(() => {
+  console.log("store updated: ", store.getState());
+})
+
+// Dispatching an action
+store.dispatch({ type: "UPDATE_COUNTER", payload: { counter: 3 } });
+store.dispatch({ type: "INC_COUNTER" });
+```
 
 ### How to update the state immutably?  
 ```javascript
