@@ -80,4 +80,31 @@ or
 
 
 ### What package is needed to connect redux to react? 
-`react-redux`
+`react-redux` 
+
+### How to react state and redux state work together?
+Components don't manage their state on their own anymore: they receive it from redux. Core pattern doesn't change: have just a few containers getting the state, and passing it on.  
+The state is managed by redux: no component should manage internally anymore, it's managed from the outside so it becomes **props**.
+
+### What is needed to hook up a redux store to a react app? 
+
+* Wrap our App component in a Provider, so that react can access the store.   
+How: in `index.js`:
+```javascript
+import reducer from './store/reducer';
+import { Provider } from 'react-redux';
+const store = createStore(reducer);
+ReactDOM.render(
+  <Provider store={store}><App /></Provider>,
+  document.getElementById('root'));
+``` 
+* Set up a subscription, so that react components can get notified about state updates.  
+How: in components: use the `connect` function that returns a HOC. `mapStateToProps` defines how the redux state should be made accessible here within this component, as a prop.
+```javascript
+import { connect } from 'react-redux'; 
+// ... class 
+const mapStateToProps = (state) => {
+    ctr: state.counter
+}
+export default connect(mapStateToProps)(Counter);
+```
