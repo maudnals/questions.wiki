@@ -21,7 +21,7 @@ NB: State vs store? The store (`createStore()`) is where the state is. The state
 
 ![](https://user-images.githubusercontent.com/9762897/45276654-d16cf000-b4c3-11e8-9741-d8e4f6c29cc3.png)
 
-Most basic implementation of react:
+Most basic implementation of redux:
 ```javascript
 const redux = require('redux');
 
@@ -99,12 +99,22 @@ ReactDOM.render(
   document.getElementById('root'));
 ``` 
 * Set up a subscription, so that react components can get notified about state updates.  
-How: in components: use the `connect` function that returns a HOC. `mapStateToProps` defines how the redux state should be made accessible here within this component, as a prop.
-```javascript
-import { connect } from 'react-redux'; 
-// ... class 
-const mapStateToProps = (state) => {
-    ctr: state.counter
+How: in components: use the `connect` function that returns a HOC. Pass it a `mapStateToProps` and a `mapDispatchToProps`.
+ 
+```javascript 
+// mapStateToProps defines (which slices of) the redux state should be made accessible here within this component, as props 
+const mapStateToProps = (state) => (
+    {
+        ctr: state.counter
+    }
+)
+
+// mapDispatchToProps defines which kinds of actions do I want to dispatch in this container
+const mapDispatchToProps = (dispatch) => {
+    return {
+        onIncrementCounter: () => dispatch({type: 'INCREMENT'})
+    }
 }
-export default connect(mapStateToProps)(Counter);
+
+export default connect(mapStateToProps, mapDispatchToProps)(Counter); 
 ```
