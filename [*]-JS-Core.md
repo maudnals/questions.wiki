@@ -19,7 +19,15 @@ A number between 0 and 1
 ## Functions
 
 ### What to be careful about when using arrow functions?
-They're not hoisted, i.e. they might be undefined when defined after being called.
+They're not hoisted, i.e. they might be undefined when defined after being called. 
+
+### Gotcha    
+! IMPORTANT
+```javascript 
+//...
+onIncrementCounter: () => dispatch({type: 'INCREMENT'}) 
+```
+`dispatch({type: 'INCREMENT'})` is NOT a call ; it's just a function definition!
 
 ## Booleans
 
