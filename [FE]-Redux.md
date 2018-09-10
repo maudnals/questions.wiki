@@ -118,3 +118,6 @@ const mapDispatchToProps = (dispatch) => {
 
 export default connect(mapStateToProps, mapDispatchToProps)(Counter); 
 ```
+
+### How to pass additional data? 
+`{type: XXX_XXX, payload: {...}`
