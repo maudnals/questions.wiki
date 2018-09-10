@@ -22,7 +22,7 @@ NB: State vs store? The store (`createStore()`) is where the state is. The state
 ![](https://user-images.githubusercontent.com/9762897/45276654-d16cf000-b4c3-11e8-9741-d8e4f6c29cc3.png)
 
 Most basic implementation of react:
-```
+```javascript
 const redux = require('redux');
 
 const initialState = {
