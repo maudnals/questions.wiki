@@ -107,7 +107,7 @@ State is a special ppty ; whenever it changes, `render()` will be called.
    Remember: bind creates a new function, it doesn't execute the function's inner code.  
 
 
-## Class and this 
+## Class, this and misc
 
 ### What syntax to use for class methods in react? 
 In `class X extends Component`, `this` refers to the class (that's just ES6).  
@@ -115,11 +115,19 @@ So for event handlers: use ES6 arrow functions to keep the reference `this`---th
 In general, favor arrow functions since it never hurts and only does good.
 
 ### What to look for when using then() in a class method? 
-Use arrow function to keep the this context: .then((response) => {
+Use arrow function to keep the this context:  
+```javascript
+.then((response) => {
  console.log(response.data);
-}) 
+})  
+```
 
-## Misc 
+### Where to declare a const in a component?
+
+Outside the component, at the beginning of the file. Because we might want to share this variable to other (`export const HEIGHT_DRAGGING_PX = 200`), which is "impossible" if you declare it into your component.
+
+
+## State and props 
 
 ### How to pass down props from a container to an inner component?
 `<Child {...this.props}></Child>`  
