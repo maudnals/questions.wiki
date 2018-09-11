@@ -15,6 +15,13 @@ To avoid:
 ### What does Math.random() return?
 A number between 0 and 1
 
+## Object destructuring
+
+### How to destructure and rename simultaneously?
+```javascript 
+const { item: prevItem } = prevProps;
+```
+
 
 ## Functions
 
@@ -172,9 +179,9 @@ map(x, index) : index come sout of the box
 
 ## JS classes 
 
-## What's a static method?
+### What's a static method?
 
-## Prototype vs __proto__? 
+### Prototype vs __proto__? 
 
 
 ### How to define ppties and methods? 
