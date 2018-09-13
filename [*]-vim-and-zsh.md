@@ -6,4 +6,7 @@ escape then `:` then `x` (or `x!`)
 
 
 ### Exit?  
-`:q`
+`:q` 
+
+### Reload zsh
+`source ~/.zshrc`
