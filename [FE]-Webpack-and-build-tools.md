@@ -266,7 +266,8 @@ If the file size is above the specified limit: file-loader (which just copies th
 
 ### Name some plugins you think are very important and helpful
 * CommonsChunkPlugin - creates a separate file (known as a chunk), consisting of common modules shared between multiple entry points.
-* DefinePlugin - allows you to create global constants which can be configured at compile time.
+* DefinePlugin - allows to create global constants which can be configured at compile time. So, makes some environment variables available to the JS code, for example:
+    // if (process.env.NODE_ENV === 'production') { ... }.
 * HtmlWebpackPlugin - simplifies creation of HTML files to serve your webpack bundles.
 * ExtractTextWebpackPlugin - Extract text from a bundle, or bundles, into a separate file.
 * CompressionWebpackPlugin - Prepare compressed versions of assets to serve them with Content-Encoding.
