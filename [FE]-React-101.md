@@ -213,7 +213,8 @@ If the condition is true, the element right after && will appear in the output.
 If it is false, React will ignore and skip it.
 
 ### How does an input with two-way binding look like?  
-`<input type="text" onChange={props.change} value={props.name}/>` 
+`<input type="text" onChange={props.change} value={props.name}/>`  
+in `props.change`: `setState`
 
 ### What should a class method look like by default? 
   ```javascript 
