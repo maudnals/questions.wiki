@@ -121,3 +121,7 @@ export default connect(mapStateToProps, mapDispatchToProps)(Counter);
 
 ### How to pass additional data? 
 `{type: XXX_XXX, payload: {...}`
+
+
+### Why should state stay flattened? 
+Because the process of correctly applying immutable updates to deeply nested state can easily become verbose and hard to read. Each layer of nesting makes this harder to read, and gives more chances to make mistakes. This is one of several reasons why you are encouraged to keep your state flattened, and compose reducers as much as possible.
