@@ -7,7 +7,12 @@ A function that returns some JSX.
 JSX (return value of render() method) compiles to `React.createElement(...)`.  
 
 ### What does `ReactDOM.render(JSX code, DOM element ref)` do? 
-It renders a JS function as a component to the real DOM. 
+It renders a JS function as a component to the real DOM.  
+
+### `{this.props.children}` vs `React.cloneElement`?
+First of all, the `React.cloneElement` example only work if your child is a single React element.
+For almost everything `{this.props.children}` is the one you want.  
+Cloning is useful in more advanced scenarios, where a parent send in an element and the child component needs to change some props on that element or add things like ref for accessing the actual DOM element.
 
 
 ## JSX
