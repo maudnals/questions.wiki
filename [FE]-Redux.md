@@ -134,13 +134,25 @@ Use payload.
 Because the process of correctly applying immutable updates to deeply nested state can easily become verbose and hard to read. Each layer of nesting makes this harder to read, and gives more chances to make mistakes. This is one of several reasons why you are encouraged to keep your state flattened, and compose reducers as much as possible. 
 
 ### What are two common practices when using redux?  
-* Centralize actions  
+* Centralize actions   
+`actions.js`
 ```javascript
 export default {
   INCREMENT: 'INCREMENT',
 // ...
 }
+```  
+* Split reducers to combine them  
+`index.js`
+```javascript  
+const rootReducer = combineReducers({
+    ctr: counterReducer,
+    rs: resultsReducer,
+  }
+)
 ``` 
+
+
 `store`  
 |- `actions.js`   
 |- `reducers`    
