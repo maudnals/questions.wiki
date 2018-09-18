@@ -141,10 +141,10 @@ export default {
 // ...
 }
 ``` 
-`store`
-|- `actions.js`  
-|- `reducers`   
-   |- `counter.js`   
-   |- `results.js`      
+`store`  
+|- `actions.js`   
+|- `reducers`    
+--- `counter.js`   
+--- `results.js`      
 
 
