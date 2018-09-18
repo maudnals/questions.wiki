@@ -2,10 +2,11 @@
 * The data, than comes from / is sent to a server
 * The UI state e.g. is a modal open
 
-### When to sue redux? 
+### When to use redux? 
 * Local UI state: no, can be managed within components
 * Persistent state (= also stored server-side): yes, some slices 
-* Client state (e.g. filters set by user, is user authenticated): yes, that's where redux shines as central storage
+* Client state (e.g. filters set by user, is user authenticated): yes, that's where redux shines as central storage 
+In a given component, it's totally possible to combine both local UI state (e.g. an input's value) and redux state (e.g. to save that input value to the store).
 
 ### Why use Redux?
 Managing state can get difficult: passing down/up state can get hard, especially for components that are deep in the component tree.  
