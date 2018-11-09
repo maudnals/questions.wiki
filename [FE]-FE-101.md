@@ -10,7 +10,7 @@ NB: an SPA would have just `ReactDOM.render()` call.
 ## DOM events 
 
 ### DOM content loaded vs others 
-`DOMContentLoaded` is fired when the initial HTML document has been completely loaded and parsed, *without waiting* for stylesheets, images, and subframes to finish loading.  
+`DOMContentLoaded` is fired when the initial HTML document has been completely loaded and parsed, **without waiting** for stylesheets/images/etc to finish loading.  
 
 To detect a fully-loaded page: use `load` event instead.
 
