@@ -21,7 +21,8 @@ NOT in the dist folder (unless configured so), but in memory.
 
 ### What are the pros and cons of using memory storage for webpack dev server?
 Cons:  
-* Memory limitation: the output should be  small enough to fit. But not so important because e.g. a 100 MiB Webpack app probably wouldn't be very nice to use anyways.  
+* Memory limitation: the output should be  small enough to fit. But not so important because e.g. a 100 MiB Webpack app probably wouldn't be very nice to use anyways.   
+
 Pros:  
 * Using memory means that the storage is fully ephemeral, such that there's no clean-up needed, and no possibility of accidentally reusing stale files from a previous run. Avoid that a version of the app with hot reload enabled to get deployed. 
 * Memory is faster to write to/serve from than disk, though the difference here is probably very minuscule. May help much more if you use a remote filesystem.
