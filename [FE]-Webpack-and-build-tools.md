@@ -17,7 +17,15 @@ Some webpack are already included in webpack (need to import webpack in webpack 
 It's a web server running locally.  
 
 ### Where is the build output stored when using webpack-dev-server?
-Not in the dist folder, but in memory.
+NOT in the dist folder (unless configured so), but in memory.
+
+### What are the pros and cons of using memory storage for webpack dev server?
+Cons:  
+* Memory limitation: the output should be  small enough to fit. But not so important because e.g. a 100 MiB Webpack app probably wouldn't be very nice to use anyways.  
+Pros:  
+* Using memory means that the storage is fully ephemeral, such that there's no clean-up needed, and no possibility of accidentally reusing stale files from a previous run. Avoid that a version of the app with hot reload enabled to get deployed. 
+* Memory is faster to write to/serve from than disk, though the difference here is probably very minuscule. May help much more if you use a remote filesystem.
+* Nothing to add to .gitignore or similar, since there's no disk output. Nothing to clear from the home folder if it crashes.
 
 ### How to link HTML and bundle?
 HTMLWebpackPlugin.  
