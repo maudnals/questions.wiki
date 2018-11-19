@@ -308,7 +308,20 @@ Better:
     return ppty;
   }
 
-### Bind vs call vs apply 
-See google keep notes
+### Bind vs call vs apply vs ES6 function
+See google keep notes 
+* To pass a different set of params / some params, some of which are always the same: use an ES6 function 
+* To modify the value of this: use call or apply 
+
+### Hoisting and ES6
+```javascript 
+
+const x = canvasToCanvasData(xxx); 
+
+const canvasToCanvasData = canvas =>
+  canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data; 
+``` 
+`// canvasToCanvasData is not a function`
+Because ES6 function expressions are not hoisted. Either transform `canvasToCanvasData` into a classical function, or move it to the top of the file.
 
 
