@@ -316,6 +316,38 @@ But I'm not allowed to push changes to upstream (no write access) - so I can ask
 ![](https://user-images.githubusercontent.com/9762897/44971033-6320ae80-af54-11e8-9f20-7506dc7fbb17.png)
 
 
+### Merging: aouch
+
+A merge commit shall be complete.  
+When on branch A, say I have run `git merge M`. And I have only resolved conflicting files. All other files that are new/updated from M are UNTRACKED! For the merge to be complete, they need to be added. Nothing is automatic (really??).
+So say, I know there are new changes on M, and I want to include these changes in my branch again.
+
+```
+ ✘ ✝  _recast/cody-temp/cody   feature/712_713_GDPR_bot_data±  git checkout master
+error: The following untracked working tree files would be overwritten by checkout:
+        src/actions/botTopics.js
+...
+```
+Well, sure. Because I haven;t added these files, they are untracked.   
+So I can do instead:
+```
+ ✘ ✝  _recast/cody-temp/cody   feature/712_713_GDPR_bot_data±  git pull origin master
+remote: Counting objects: 46, done.
+...
+From git.recast.ai:recast/cody
+ * branch              master     -> FETCH_HEAD
+   0c7962b8..162d2fa5  master     -> origin/master
+Fetching submodule src/modules/skills
+From...
+Auto-merging src/reducers/main/expression.js
+CONFLICT (content): ...
+```  
+
+Cool, now I have my merge conflicts! I can work with this.  
+
+In VS Code, right after I do that:
+* MERGE CHANGES = files with conflicts, that need manual merging
+* STAGED CHANGES = files coming from M but without conflicts, can be staged automatically by git
 
 
 
