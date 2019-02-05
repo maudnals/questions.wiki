@@ -1,3 +1,9 @@
+### why one might use ActiveMQ in a Chat App
+Guaranteed delivery is required so ActiveMQ persistent delivery is used (perhaps chats are audited)
+Network reliability is known to be poor and chat app needs to handle network drops. A single message can not be lost.
+Near real-time monitoring of chat is required from an admin dashboard/console located at an operation center.
+
+
 ### Angular rxjs: how to use operators?  
 Use "pipe", the new way:  
 `.pipe(
