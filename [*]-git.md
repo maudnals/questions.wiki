@@ -11,7 +11,7 @@ https://dev.to/aershov24/11-painful-git-interview-questions-you-will-cry-on-1n2g
 ```javascript
 ssh-add ~/.ssh/personal
 git config user.name maudnals
-git config user.email maud.nalpas@gmail.com
+git config user.email m*****.com
 ```
 
 ### What is git?
