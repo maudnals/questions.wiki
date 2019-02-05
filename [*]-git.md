@@ -7,6 +7,12 @@ https://www.quora.com/What-does-git-remote-and-origin-mean
 https://www.toptal.com/git/interview-questions
 https://dev.to/aershov24/11-painful-git-interview-questions-you-will-cry-on-1n2g
 
+### Git snippets
+```javascript
+ssh-add ~/.ssh/personal
+git config user.name maudnals
+git config user.email maud.nalpas@gmail.com
+```
 
 ### What is git?
 
