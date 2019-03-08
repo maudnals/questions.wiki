@@ -185,10 +185,10 @@ class Animal {
         console.log("jump", this); // only available on Animal, not on the instances
     }
 	walk() {
-        console.log("walk", this); // at runtime, this = instance.
+        console.log("walk", this); // (at runtime, this = instance) Will be in the prototype, so will be shared across all instances (this concept is different than static methods, attention).
     }
 	swim = () => {
-        console.log("swim", this); // at runtime, this = instance. ATTENTION: under the hood, this creates our arrow function in a property. So swim will be moved in the constructor too (such as an instance property). 
+        console.log("swim", this); // (at runtime, this = instance) ATTENTION: under the hood, this creates our arrow function in a property. So `swim` will be moved in the constructor (such as an instance property), and WON'T BE IN THE PROTOTYPE. 
     }
 }
 ```
@@ -201,54 +201,13 @@ The body of a class is executed in strict mode, i.e.:
 * some otherwise silent errors will be thrown 
 * certain keywords are reserved for future versions of ECMAScript.
 
-## Misc syntax
-
-### How to fix a 2.000001?   
-Use `toFixed(2)`.  
-
-### What's the switch syntax like?   
-  ```javascript 
-switch(...) {
-    case ():
-      ...
-      break;
-  } 
-```
-
-### Should you always have case default? 
-Tbd
-
-### What to be careful about in a switch statement?
-Variables are not scoped to the case.
- 
-### What happens when writing an arrow function on one line (or at least the opening parenthesis on the same line)?
-The return statement can be omitted.
-
-### How to properly return within a for loop?
-
-  ```javascript 
-function getFirstBlockOfColor(blocks, color) {
-    let firstBlockOfColor = null;
-    for (var i=0 ; i < blocks.length ; i++) {
-      if (blocks[i].color === color) {
-        firstBlockOfColor = blocks[i];
-        return; // won't return an error but function will return nothing! The correct way is `return firstBlockOfColor;
-      }
-    }
-  } 
-``` 
-
-
-
-
-
 ## Functions
 
 ### function declaration vs function expression 
 
-### arrow function vs normal function 
+### Arrow function vs normal function 
 
-### arrow function gotchas 
+### Arrow function gotchas 
 * Event handlers 
 * Hoisting: arrow function expressions are not hoisted, i.e. they'll be undefined if they're called before being defined. 
 ```javascript 
@@ -327,7 +286,56 @@ Better:
 Use cases:  
 * To modify the value of `this`: use call or apply 
 * To pass a different set of params OR some params, some of which are always the same: use an ES6 function. 
-By so what is "bind" for?  
+But so what is "bind" for?  
 
-Let's take the example of React. 
+Let's take the example of React debate: arrow functions vs bind().
+
+* Usual functions are defined in the prototype and will be shared across all instances. If we have a list of N components, these components will share the same method. So, if our components get clicked we still call our method N times, but it will call the same prototype. As we’re calling the same method multiple times across the prototype, the JavaScript engine can optimize it.
+* On the other hand, for the arrow functions in class properties, if we’re creating N components, these N components will also create N functions. Remember what we’ve seen in the transpiled version, class properties are initialized in the constructor. Which means if we click on N components, N different functions will be called.  
+
+Double-trouble with arrow function: 
+* more memory use 
+* no compiler optimization. 
+
+### Class desugar 
+Todo https://medium.com/@charpeni/arrow-functions-in-class-properties-might-not-be-as-great-as-we-think-3b3551c440b1
+
+
+## Misc syntax
+
+### How to fix a 2.000001?   
+Use `toFixed(2)`.  
+
+### What's the switch syntax like?   
+  ```javascript 
+switch(...) {
+    case ():
+      ...
+      break;
+  } 
+```
+
+### Should you always have case default? 
+Tbd
+
+### What to be careful about in a switch statement?
+Variables are not scoped to the case.
+ 
+### What happens when writing an arrow function on one line (or at least the opening parenthesis on the same line)?
+The return statement can be omitted.
+
+### How to properly return?
+
+  ```javascript 
+function getFirstBlockOfColor(blocks, color) {
+    let firstBlockOfColor = null;
+    for (var i=0 ; i < blocks.length ; i++) {
+      if (blocks[i].color === color) {
+        firstBlockOfColor = blocks[i];
+        return; // won't return an error but function will return nothing! The correct way is `return firstBlockOfColor; Otherwise a simple return is just void. 
+      }
+    }
+  } 
+``` 
+
 
