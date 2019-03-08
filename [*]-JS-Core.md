@@ -183,6 +183,12 @@ class Person {
 }
 ```
 
+### Strict mode and classes?
+The body of a class is executed in strict mode, i.e.: 
+* code written here is subject to stricter syntax for increased performance 
+* some otherwise silent errors will be thrown 
+* certain keywords are reserved for future versions of ECMAScript.
+
 ## Misc syntax
 
 ### How to fix a 2.000001?   
