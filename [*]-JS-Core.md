@@ -1,3 +1,19 @@
+## ES19 new features  
+* Array.prototype.{flat,flatMap} (flatMap = map() followed by flat())
+* Object.fromEntries // not available yet!!
+* String.prototype.{trimStart,trimEnd}
+* Symbol.prototype.description
+* Array.prototype.sort() is now required to be stable (ECMAScript spec) 
+
+## Iterators 
+* forEach
+* for...of 
+* for
+
+* Object.keys
+* Object.values
+* Object.entries
+
 ## Variables
 
 ### `let` vs `var`?
