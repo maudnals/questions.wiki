@@ -279,10 +279,12 @@ Better:
 
 ### `.call` vs `.apply` vs `bind` vs ES6 arrow function?  
 * `call` and `apply` CALL a function // with call() you pass arguments individually and apply() as an argument array  
-* `bind` CREATES a function   
+* `bind` CREATES a new function    
+
 Use cases:  
 * To modify the value of `this`: use call or apply 
-* To pass a different set of params OR some params, some of which are always the same: use an ES6 function. 
+* To pass a different set of params OR some params, some of which are always the same: use an ES6 function.  
+ 
 But so what is "bind" for?  
 
 Let's take the example of React debate: arrow functions vs bind().
