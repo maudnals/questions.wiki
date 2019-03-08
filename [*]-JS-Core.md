@@ -1,4 +1,10 @@
-## JS types
+## Variables
+
+### `let` vs `var`?
+* `var` is function scope 
+* `let` and `const` are block scope (curly brackets)
+
+## Types
 
 ### What are the two big types in JS? 
 Primitive types: passed by value   
