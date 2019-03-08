@@ -165,7 +165,11 @@ map(x, index) : index comes out of the box
 ### What's a static method?  
 It's available only on the class, not on its instances.
 
-### Prototype vs __proto__? 
+### Prototype vs __proto__?  
+https://hackernoon.com/understand-nodejs-javascript-object-inheritance-proto-prototype-class-9bd951700b29  
+
+* `prototype`: property only available on Function objects. It's what is used when calling `new`, and it defines what methods and ppties the newly created object will have. 
+* `__proto__`: is what is used in the prototype lookup chain.
 
 ### How to define ppties and methods? 
 Ppties can be directly defined in the class body (instead of in the constructor).  
@@ -181,10 +185,10 @@ class Animal {
         console.log("jump", this); // only available on Animal, not on the instances
     }
 	walk() {
-        console.log("walk", this); // this = instance
+        console.log("walk", this); // at runtime, this = instance.
     }
 	swim = () => {
-        console.log("swim", this); // this = instance
+        console.log("swim", this); // at runtime, this = instance. ATTENTION: under the hood, this creates our arrow function in a property. So swim will be moved in the constructor too (such as an instance property). 
     }
 }
 ```
@@ -240,8 +244,21 @@ function getFirstBlockOfColor(blocks, color) {
 
 ## Functions
 
-### `.call` vs `.apply`?  
-call and apply call a function while bind creates a function. Though with call() you pass arguments individually and apply() as an argument array.  
+### function declaration vs function expression 
+
+### arrow function vs normal function 
+
+### arrow function gotchas 
+* Event handlers 
+* Hoisting: arrow function expressions are not hoisted, i.e. they'll be undefined if they're called before being defined. 
+```javascript 
+const x = canvasToCanvasData(xxx); 
+const canvasToCanvasData = canvas =>
+...
+``` 
+`// canvasToCanvasData is not a function`
+Because ES6 function expressions are not hoisted.  
+Fix: Either transform `canvasToCanvasData` into a classical function, or move it to the top of the file. 
 
 ### Closure example? 
 File 1
@@ -304,34 +321,13 @@ Better:
     return ppty;
   }
 
-### Bind vs call vs apply vs ES6 function
-See google keep notes 
-* To pass a different set of params / some params, some of which are always the same: use an ES6 function 
-* To modify the value of this: use call or apply 
+### `.call` vs `.apply` vs `bind` vs ES6 arrow function?  
+* `call` and `apply` CALL a function // with call() you pass arguments individually and apply() as an argument array  
+* `bind` CREATES a function   
+Use cases:  
+* To modify the value of `this`: use call or apply 
+* To pass a different set of params OR some params, some of which are always the same: use an ES6 function. 
+By so what is "bind" for?  
 
-### Hoisting and ES6
-```javascript 
-
-const x = canvasToCanvasData(xxx); 
-
-const canvasToCanvasData = canvas =>
-  canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data; 
-``` 
-`// canvasToCanvasData is not a function`
-Because ES6 function expressions are not hoisted. Either transform `canvasToCanvasData` into a classical function, or move it to the top of the file.
-
-
-## Functions
-
-### What to be careful about when using arrow functions?
-They're not hoisted, i.e. they might be undefined when defined after being called. 
-
-### Gotcha    
-! IMPORTANT
-```javascript 
-//...
-onIncrementCounter: () => dispatch({type: 'INCREMENT'}) 
-```
-`dispatch({type: 'INCREMENT'})` is NOT a call ; it's just a function definition!
-
+Let's take the example of React. 
 
