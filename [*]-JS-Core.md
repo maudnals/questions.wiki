@@ -219,41 +219,38 @@ const canvasToCanvasData = canvas =>
 Because ES6 function expressions are not hoisted.  
 Fix: Either transform `canvasToCanvasData` into a classical function, or move it to the top of the file. 
 
-### Closure example? 
-File 1
-  ```javascript 
-  public navigateToNextMode = (raceId, vehicleColor, router, currentMode) => {
-    return (message: Message) => {
-          const destination = this.getRoute(message.mode, modesSectorsMap[message.mode], raceId, vehicleColor);
-          router.navigateByUrl(destination);
+### Closure use cases?   
+* Function factory 
+```javascript
+function prefix(prefix) {
+    return (str) => `${prefix}${str}`
+}
+const prefix_Mr = prefix("Mr"); 
+prefix_Mr("Maud");
+```  
+* Namespacing  
+```javascript 
+var dwightSalary = (function() {
+    var salary = 60000;
+    function changeBy(amount) {
+        salary += amount;
     }
-  }
+    return {
+        raise: function() {
+            changeBy(5000);
+        },
+        lower: function() {
+            changeBy(-5000);
+        },
+        currentAmount: function() {
+            return salary;
+        }
+    }; 
+})();
+```
 
-``` 
+Src: https://medium.com/@dis_is_patrick/practical-uses-for-closures-c65640ae7304 
 
-File 2   
-  ```javascript 
-    this.streamHelper.subscribeAndRegisterCallback(
-      this.navigationService.navigateToNextMode(
-        this.raceId,
-        this.vehicleColor,
-        this.router,
-        sectorsModesMap[this.sector].analytics
-      )
-    );
-``` 
-
-File 3 
-  ```javascript 
-    this.streamHelper.subscribeAndRegisterCallback(
-      this.navigationService.navigateToNextMode(
-        this.raceId,
-        this.vehicleColor,
-        this.router,
-        sectorsModesMap[this.sector].drive
-      )
-    );
-``` 
 
 ### Bind function 
 
@@ -295,7 +292,14 @@ Let's take the example of React debate: arrow functions vs bind().
 
 Double-trouble with arrow function: 
 * more memory use 
-* no compiler optimization. 
+* no compiler optimization.  
+
+Sumup: 
+* The initialization of arrow functions in class properties are transpiled into the constructor.
+* Arrow functions in class properties won’t be in the prototype and we can’t call them with super.
+* Arrow functions in class properties are much slower than bound functions, and both are much slower than usual function.  
+
+### Why must use bind()
 
 ### Class desugar 
 Todo https://medium.com/@charpeni/arrow-functions-in-class-properties-might-not-be-as-great-as-we-think-3b3551c440b1
