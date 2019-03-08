@@ -162,26 +162,34 @@ map(x, index) : index comes out of the box
 
 ## JS classes 
 
-### What's a static method?
+### What's a static method?  
+It's available only on the class, not on its instances.
 
 ### Prototype vs __proto__? 
 
 ### How to define ppties and methods? 
 Ppties can be directly defined in the class body (instead of in the constructor).  
 Methods can be defined as function syntax, or as variables arrow functions. 
+
 ```javascript
-class Person {
-  name = "";
-  constructor() {
-  } 
-  printName() {
-    // ...
-  }
-  sayHi = () => {
-    // ...
-  }
+class Animal {
+    feet = 4;
+    constructor(name) {
+        this.name = name;
+    }
+	static jump() {
+        console.log("jump", this); // only available on Animal, not on the instances
+    }
+	walk() {
+        console.log("walk", this); // this = instance
+    }
+	swim = () => {
+        console.log("swim", this); // this = instance
+    }
 }
 ```
+
+NB: there is no reason to use `function` for methods definition.
 
 ### Strict mode and classes?
 The body of a class is executed in strict mode, i.e.: 
