@@ -282,7 +282,7 @@ Better:
 * `bind` CREATES a new function    
 
 Use cases:  
-* To modify the value of `this`: use call or apply 
+* To modify the value of `this`: use call or apply or bind 
 * To pass a different set of params OR some params, some of which are always the same: use an ES6 function.  
  
 But so what is "bind" for?  
