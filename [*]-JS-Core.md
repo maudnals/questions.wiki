@@ -21,29 +21,7 @@ To avoid:
 ### What does Math.random() return?
 A number between 0 and 1
 
-## Object destructuring
-
-### How to destructure and rename simultaneously?
-```javascript 
-const { item: prevItem } = prevProps;
-```
-
-
-## Functions
-
-### What to be careful about when using arrow functions?
-They're not hoisted, i.e. they might be undefined when defined after being called. 
-
-### Gotcha    
-! IMPORTANT
-```javascript 
-//...
-onIncrementCounter: () => dispatch({type: 'INCREMENT'}) 
-```
-`dispatch({type: 'INCREMENT'})` is NOT a call ; it's just a function definition!
-
 ## Booleans
-
 
 ### What does `true && "hi"` return? 
 "hi"
@@ -74,7 +52,7 @@ do
 while(!done);
 ```
 
-## Array functions 🔄1
+## Array and objects
 
 ### List some array functions and these that mutate
 map, filter, reduce  
@@ -86,11 +64,8 @@ concat `array1.concat(array2)`
 ⚠️ Mutators:  
 pop (also returns the last element) , push (returns new length), shift (returns new length), unshift (also returns the first element)  
 **splice**   
-sort  
-**reverse** 
-
-
-## Operations in practice   
+**sort**
+**reverse**  
 
 ### How to use splice?   
 WARNING SPLICE IS MUTATIVE. ALSO, IT RETURNS THE ELEMENT THAT HAS BEEN REMOVED!!!!   
@@ -118,7 +93,7 @@ Need to set it manually.
     });
 ```
 
-### How to safely copy an array or object?  
+### How to safely copy an array (or an object)?  
 Use spread `...` (or `slice()`).
 
 ### How to merge two arrays?
@@ -130,27 +105,33 @@ myFunc(...args) { // rest (!== spread)
     return args.sort();
 }
 ```
+(Old: var [a] = Array.from(arguments))
+
 
 ### How to transform an array into an object?   
 2 ways:  
 **Spread syntax**
   ```javascript 
-x = [1,2,3,10]
-{...x}
+x = [1,2,3]
+{...x} // {0: 1, 1: 2, 2: 3}
 ```  
 **Object.assign**  
   ```javascript 
 Object.assign({}, ['a', 'b', 'c']) 
 ```  
 Spread is static vs assign is dynamic. 
-Using object spread, null values are silently spread to nothing.
+Using object spread, null values are silently spread to nothing. 
 
+### Do spread and Object.assign() only consider own enumerable properties?  
+Yes, operations ignore all inherited properties and all non-enumerable own properties. 
+
+### How to destructure an object and rename simultaneously?
+```javascript 
+const { item: prevItem } = prevProps;
+```
 
 ### How to compute the min/max of an array of numbers?
 `Math.min(...array1));` 
-
-### Create array from arguments?
-var [a] = Array.from(arguments)
 
 ### How to get all letters from a string separately?  
 `.split('')` 
@@ -163,10 +144,6 @@ Use `arr.splice(itemIndex, 1)`.
 !!! Splice is mutative and retunms the removed element! So just call it, don't use its return value.   
  * Immutable approach:   
 Copy the array first with `arrCopy = [...arr]`. (or `arrCopy = arr.slice()`)  
-
-### Remove an element from an array? 
-Mutative: direct splice()
-Immutable: copy then splice() 
 
 ### Take a subarray? 
 Immutable: slice() 
@@ -181,14 +158,13 @@ Immutable: slice()
 * `.reduce((accumulator, currentItem) => {}, startValue)` ! the reducer should return something! 
 
 ### How to access the index in a map function?
-map(x, index) : index come sout of the box
+map(x, index) : index comes out of the box
 
 ## JS classes 
 
 ### What's a static method?
 
 ### Prototype vs __proto__? 
-
 
 ### How to define ppties and methods? 
 Ppties can be directly defined in the class body (instead of in the constructor).  
@@ -329,5 +305,19 @@ const canvasToCanvasData = canvas =>
 ``` 
 `// canvasToCanvasData is not a function`
 Because ES6 function expressions are not hoisted. Either transform `canvasToCanvasData` into a classical function, or move it to the top of the file.
+
+
+## Functions
+
+### What to be careful about when using arrow functions?
+They're not hoisted, i.e. they might be undefined when defined after being called. 
+
+### Gotcha    
+! IMPORTANT
+```javascript 
+//...
+onIncrementCounter: () => dispatch({type: 'INCREMENT'}) 
+```
+`dispatch({type: 'INCREMENT'})` is NOT a call ; it's just a function definition!
 
 
