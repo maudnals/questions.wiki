@@ -16,11 +16,12 @@
 ### Objects tour
 1. Where everything begins: object literals
 2. To create similar objects: factory function
-3. To create objects that share the same prototype (to save memory):
+3. To create similar objects that share the same prototype to save memory ("prototype delegation):
    * function constructor(deprecated)
    * `Object.assign(Object.create(proto), {...})`
    * ES6 class
-4. To make objects reusable: composition
+4. To make objects reusable: composition 
+
  
 
 ### What's the problem with classical inheritance? 
