@@ -4,7 +4,8 @@
 ## HTML
 
 **What's the diff between querySelector and getElementById?**  
-querySelector is faster 
+* querySelector is faster 
+* getElementById returns a live result, meaning that if you change the DOM , the change will be reflected by the result obtained by getElementByID
 
 ## Browsers
  
