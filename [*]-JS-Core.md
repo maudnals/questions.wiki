@@ -5,6 +5,14 @@
 * Symbol.prototype.description
 * Array.prototype.sort() is now required to be stable (ECMAScript spec)  
 
+## Error types 
+* EvalError	An error has occurred in the eval() function
+* RangeError	A number "out of range" has occurred
+* ReferenceError	An illegal reference has occurred
+* SyntaxError	A syntax error has occurred
+* TypeError	A type error has occurred
+* URIError	An error in encodeURI() has occurred
+
 ## OOP 
 
 ### Object.create vs Object.assign  
