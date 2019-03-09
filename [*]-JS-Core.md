@@ -21,7 +21,7 @@
    * B. `Object.assign(Object.create(proto), {...})`. Optionally together with a factory function.
    * EC. S6 class
 4. To make objects reusable: composition  
-   * if need a shared prototype: do like 3, and optionally separate functions as traits: 
+   * A. if need a shared prototype: do like 3, and optionally separate functions as traits: 
 ```javascript 
   function createCharacter(name, age) {
     const proto = ...
@@ -40,7 +40,7 @@
   }
 ```
 
-  * if no need for a shared prototype:
+   * B. if no need for a shared prototype:
 ```javascript  
   const fight = function() {
     this.stamina--;
@@ -62,11 +62,45 @@
     );
   }
 ```
-   * mixins: a function taking a superclass as input and outputing a subclass extending that superclass.
-```javscript 
-class Character {
-  constructor(name) {
-}
+   * C. mixins: a function taking a superclass as input and outputing a subclass extending that superclass.
+```javascript 
+
+  class Character {
+    constructor(name) {
+      Object.assign(this, {
+        health: 100,
+        name
+      });
+    }
+    sayHi() {
+      console.log(`${this.name} says hi`);
+    }
+  }
+
+  const FighterMixin = Base =>
+    class extends Base {
+      fight() {
+        console.log(`${this.name} is fighting`);
+        this.stamina--;
+      }
+    };
+
+  const MageMixin = Base =>
+    class extends Base {
+      cast() {
+        console.log(`${this.name} is casting a spell`);
+        this.aura--;
+      }
+    };
+
+  class Paladin extends FighterMixin(MageMixin(Character)) {
+    constructor(name) {
+      super();
+      this.name = name;
+      this.stamina = 100;
+      this.aura = 100;
+    }
+  }
 ```
  
 
