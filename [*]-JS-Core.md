@@ -6,13 +6,13 @@
 * Array.prototype.sort() is now required to be stable (ECMAScript spec)  
 
 ## OOP
-* 1. Where everything begins: object literals
-* 2. Similar objects: factory function
-* 3. Objects that share the same prototype (to save memory):
+1. Where everything begins: object literals
+2. Similar objects: factory function
+3. Objects that share the same prototype (to save memory):
    * function constructor(deprecated)
-   * Object.assign(Object.create(proto), { ...})
+   * `Object.assign(Object.create(proto), {...})`
    * ES6 class
-* 4. Making objects reusable: composition
+4. Making objects reusable: composition
 
 
 ## Iterators 
@@ -192,7 +192,16 @@ Immutable: slice()
 ### How to access the index in a map function?
 map(x, index) : index comes out of the box
 
-## JS classes 
+## JS classes  
+
+### How to avoid multiple `this.x` in a class constructor? 
+```javascript
+class Person {
+    constructor(name, age) {
+        Object.assign(this, { name, age });
+    }
+}
+```
 
 ### What's a static method?  
 It's available only on the class, not on its instances.
