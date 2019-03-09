@@ -19,7 +19,7 @@
 3. To create similar objects that share the same prototype to save memory ("prototype delegation"):
    * A. function constructor(deprecated)
    * B. `Object.assign(Object.create(proto), {...})`. Optionally together with a factory function.
-   * EC. S6 class
+   * C. ES6 class
 4. To make objects reusable: composition  
    * A. if need a shared prototype: do like 3, and optionally separate functions as traits: 
 ```javascript 
