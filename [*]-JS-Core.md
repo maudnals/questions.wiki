@@ -17,11 +17,30 @@
 1. Where everything begins: object literals
 2. To create similar objects: factory function (Object.assign())
 3. To create similar objects that share the same prototype to save memory ("prototype delegation"):
-   * function constructor(deprecated)
-   * `Object.assign(Object.create(proto), {...})`
-   * ES6 class
+   * A. function constructor(deprecated)
+   * B. `Object.assign(Object.create(proto), {...})`. Optionally together with a factory function.
+   * EC. S6 class
 4. To make objects reusable: composition  
-   * if no need for a shared prototype:
+   * if need a shared prototype: do like 3, and optionally separate functions as traits: 
+```javascript 
+  function createCharacter(name, age) {
+    const proto = ...
+    return Object.assign(Object.create(proto), {
+      name,
+      age
+    });
+  }
+  function createPaladin(name, age) {
+    return Object.assign(createCharacter(name, age), {
+      aura: 100,
+      cast: cast, // cast is separate, as a trait
+      stamina: 100,
+      fight: fight
+    });
+  }
+```
+
+  * if no need for a shared prototype:
 ```javascript  
   const fight = function() {
     this.stamina--;
@@ -44,7 +63,11 @@
   }
 ```
    * mixins: a function taking a superclass as input and outputing a subclass extending that superclass.
-
+```javscript 
+class Character {
+  constructor(name) {
+}
+```
  
 
 ### What's the problem with classical inheritance? 
