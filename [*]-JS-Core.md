@@ -5,7 +5,9 @@
 * Symbol.prototype.description
 * Array.prototype.sort() is now required to be stable (ECMAScript spec)  
 
-## OOP
+## OOP 
+
+### Objects tour
 1. Where everything begins: object literals
 2. Similar objects: factory function
 3. Objects that share the same prototype (to save memory):
@@ -13,7 +15,26 @@
    * `Object.assign(Object.create(proto), {...})`
    * ES6 class
 4. Making objects reusable: composition
+ 
 
+### What's the problem with classical inheritance? 
+It requires us to predict the future.
+```javascript
+class Character:
+- ppty name
+- ppty health
+
+class Fighter extends Character (super(name)):
+- ppty stamina
+- method fight()
+
+class Mage extends Character (super(name)):
+- ppty aura
+- method cast()
+
+// OK, now we need a Paladin, who can both cast and fight.
+:(
+```
 
 ## Iterators 
 * forEach
