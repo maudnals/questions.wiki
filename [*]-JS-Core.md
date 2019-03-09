@@ -18,7 +18,7 @@
  
 
 ### What's the problem with classical inheritance? 
-It requires us to predict the future.
+1) It requires us to predict the future.
 ```javascript
 class Character:
 - ppty name
@@ -34,6 +34,13 @@ class Mage extends Character (super(name)):
 
 // OK, now we need a Paladin, who can both cast and fight.
 :(
+```
+
+2) It makes us create artificial connections 
+
+3) Gorilla-Banana Problem 
+```javascript 
+Person < Actor < Improvisator < Referee
 ```
 
 ## Iterators 
