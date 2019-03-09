@@ -3,7 +3,17 @@
 * Object.fromEntries // not available yet!!
 * String.prototype.{trimStart,trimEnd}
 * Symbol.prototype.description
-* Array.prototype.sort() is now required to be stable (ECMAScript spec) 
+* Array.prototype.sort() is now required to be stable (ECMAScript spec)  
+
+## OOP
+* 1. Where everything begins: object literals
+* 2. Similar objects: factory function
+* 3. Objects that share the same prototype (to save memory):
+   * function constructor(deprecated)
+   * Object.assign(Object.create(proto), { ...})
+   * ES6 class
+* 4. Making objects reusable: composition
+
 
 ## Iterators 
 * forEach
