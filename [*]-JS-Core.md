@@ -70,6 +70,12 @@ while(!done);
 
 ## Array and objects
 
+### Object method definitions
+!! Don't use arrow function for object methods. 
+If we do: the object method will have the same this as its enclosing function. But the enclosing function is no function at all i.e. the global function (called just like that, standalone - so its `this`
+is the global object!!) i.e.: "Window" in a browser (and an empty object {} in node).  
+Instead, we want the object's this to refer to x when methods are called as such: `x.meth()`.
+
 ### List some array functions and these that mutate
 map, filter, reduce  
 find, findIndex  
