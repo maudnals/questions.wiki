@@ -15,12 +15,35 @@
 
 ### Objects tour
 1. Where everything begins: object literals
-2. To create similar objects: factory function
-3. To create similar objects that share the same prototype to save memory ("prototype delegation):
+2. To create similar objects: factory function (Object.assign())
+3. To create similar objects that share the same prototype to save memory ("prototype delegation"):
    * function constructor(deprecated)
    * `Object.assign(Object.create(proto), {...})`
    * ES6 class
-4. To make objects reusable: composition 
+4. To make objects reusable: composition  
+   * if no need for a shared prototype:
+```javascript  
+  const fight = function() {
+    this.stamina--;
+  };
+  const cast = ... // same
+
+  function createPaladin(name) {
+    return Object.assign(
+      {},
+      {
+        name: name,
+        health: 100
+      },
+      {
+        stamina: 100,
+        fight: fight
+      },
+       ...
+    );
+  }
+```
+   * mixins: a function taking a superclass as input and outputing a subclass extending that superclass.
 
  
 
