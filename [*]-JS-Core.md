@@ -7,7 +7,7 @@
 
 ## OOP 
 
-### Objects.create vs Object.assign  
+### Object.create vs Object.assign  
 `Object.create(proto)` // usually one argument. Creates a new object, using an existing object as the prototype of the newly created object.   
 
 `Object.assign({}, ...)`
