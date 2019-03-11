@@ -417,7 +417,19 @@ The body of a class is executed in strict mode, i.e.:
 
 ## Functions
 
-### function declaration vs function expression 
+### function declaration vs function expression  
+```javascript 
+// Function declaration
+function add(num1, num2) {
+	return num1 + num2;
+}
+
+// Function expression
+const add = function (num1, num2) {
+	return num1 + num2;
+};
+``` 
+Difference: the second one won't get hoisted.
 
 ### Arrow function vs normal function 
 
