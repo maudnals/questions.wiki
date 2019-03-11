@@ -215,13 +215,16 @@ concat `array1.concat(array2)`
 
 ⚠️ Mutators:  
 pop (also returns the last element) , push (returns new length), shift (returns new length), unshift (also returns the first element)  
-**splice**   
-**sort**
+**splice**    
+**sort**  
 **reverse**  
 
-### How to use splice?   
+### How to use splice?     
+```javascript
+splice(start, deleteCount?) 
+``` 
 WARNING SPLICE IS MUTATIVE. ALSO, IT RETURNS THE ELEMENT THAT HAS BEEN REMOVED!!!!   
-So we need to set an temp variable:   
+So we need to set an temp variable:    
 ```javascript
     const persons = [...this.state.persons];
     persons.splice(index, 1);
