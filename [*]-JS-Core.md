@@ -422,7 +422,18 @@ The body of a class is executed in strict mode, i.e.:
 ### Arrow function vs normal function 
 
 ### Arrow function gotchas 
-* Event handlers 
+* In objects: see object paragraph
+* Event handlers  
+```
+function clickHandler_normal(){ console.log(this); };
+const clickHandler_arrow = () => { console.log(this); };
+
+buttonNormal.onClick = clickHandler_normal;
+// on click: console logs actual button element 
+
+buttonArrow.onClick = clickHandler_arrow;
+// on click: console logs Window 
+```
 * Hoisting: arrow function expressions are not hoisted, i.e. they'll be undefined if they're called before being defined. 
 ```javascript 
 const x = canvasToCanvasData(xxx); 
