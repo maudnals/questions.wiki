@@ -519,4 +519,43 @@ function getFirstBlockOfColor(blocks, color) {
   } 
 ``` 
 
+## Async JS 
+
+
+up until recently (ES6), JavaScript itself has actually never had any direct notion of asynchrony built into it.
+A JS engine doesn't run in isolation , but in a hosting environent 
+The JS engine is an **on-demand execution environment**: it runs JS snippets when asked to by the event loop, provided by the hosting environment (web browser, node, ...)
+So it's this surrounding environment that has always scheduled "events" (JS code executions).
+
+Your program is generally broken up into lots of small chunks, which happen one after the other in the event loop queue. And technically, other events not related directly to your program can be interleaved within the queue as well.
+
+Note: We mentioned "up until recently" in relation to ES6 changing the nature of where the event loop queue is managed: ES6 now specifies how the event loop works, which means technically it's within the purview of the JS engine, rather than just the hosting environment. One main reason for this change is the introduction of ES6 Promises,because they require the ability to have direct, fine-grained control over scheduling operations on the event loop queue (see the discussion of setTimeout(..0) in the "Cooperation" section).
+
+
+### Async 
+= tthe relationship between now and later 
+
+### Parallel  
+= things are able to occur at the same instant on separate processors or cores.
+E.g. multi-threaded programming would be if  we had  cooperating event loops in separate threads. Threaded programming is very tricky (must avoid nondeterminism,  due to parallel access and changes to shared memory)
+E.g. single-threaded like an event loop: it breaks its work into tasks and executes them sequentially.
+
+### Concurrency  
+when two or more "processes" are executing simultaneously over the same period, regardless of whether their individual constituent operations happen in parallel or not. It's task-level parallelism, as opposed to operation-level parallelism (separate-processor threads).  
+E.g. the single-threaded event loop: 
+Let's imagine a site that displays a list of status updates (like a social network news feed) that progressively loads as the user scrolls down the list. To make such a feature work correctly, (at least) two separate "processes" will need to be executing simultaneously (i.e., during the same window of time, but not necessarily at the same instant).
+"Process 1" and "Process 2" run concurrently (task-level parallel), but their individual events run sequentially on the event loop queue.
+
+### Run-to-Completion 
+Because of JavaScript's single-threading, once the code inside a function starts running, the entirety of its code will finish before any other code can run.
+Generators are functions that don't have a run to completion behavior.
+
+### Race condition 
+Two outcomes from the same code - e.g. callbacks from two different ajax calls mute the same data but differently.
+Like parallelism (threads), this also creates nondeterminism, but it's at the function (event) ordering level (rather than at the statement ordering level as it is with threads). 
+So it's more deterministic than threads.
+
+### Jobs 
+a new concept layered on top of the event loop queue, that enables fine-grained control over the event loop and the asynchronous behavior of Promises.
+
 
