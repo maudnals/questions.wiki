@@ -217,7 +217,9 @@ const obj = {
 obj.f1() // window 
 obj.f2() // obj
 
-```
+``` 
+
+For an ES6 class it's ok, though!!
 
 ### List some array functions and these that mutate
 map, filter, reduce  
@@ -337,10 +339,24 @@ class Person {
         Object.assign(this, { name, age });
     }
 }
-```
+``` 
 
 ### What's a static method?  
-It's available only on the class, not on its instances.
+It's available only on the class, not on its instances. 
+```javascript
+class Animal {
+    feet = 4;
+    constructor(name) {
+        this.name = name;
+    }
+    static jump() {
+        console.log("jump", this); // only available on Animal, not on the instances
+    }
+	walk() {
+        console.log("walk", this); // (at runtime, this = instance)
+    }
+}
+```
 
 ### Prototype vs __proto__?  
 https://hackernoon.com/understand-nodejs-javascript-object-inheritance-proto-prototype-class-9bd951700b29  
@@ -350,25 +366,46 @@ https://hackernoon.com/understand-nodejs-javascript-object-inheritance-proto-pro
 
 ### How to define ppties and methods? 
 Ppties can be directly defined in the class body (instead of in the constructor).  
-Methods can be defined as function syntax, or as variables arrow functions. 
+Methods can be defined as function syntax, or as variables arrow functions.  
 
+### ES6 class: what's the diff between methods as f expressions and methods as f declarations?
+NB: usually in ES6 classes, methods as f expressions are arrow functions.
 ```javascript
 class Animal {
     feet = 4;
     constructor(name) {
         this.name = name;
     }
-	static jump() {
+    static jump() {
         console.log("jump", this); // only available on Animal, not on the instances
     }
 	walk() {
         console.log("walk", this); // (at runtime, this = instance) Will be in the prototype, so will be shared across all instances (this concept is different than static methods, attention).
     }
 	swim = () => {
-        console.log("swim", this); // (at runtime, this = instance) ATTENTION: under the hood, this creates our arrow function in a property. So `swim` will be moved in the constructor (such as an instance property), and WON'T BE IN THE PROTOTYPE. 
+        console.log("swim", this); // (at runtime, this = instance => no problem like for the objects!!) ATTENTION: under the hood, this creates our arrow function in a PROPERTY. So `swim` will be moved in the constructor (such as an instance property), and WON'T BE IN THE PROTOTYPE. So the method will NOT be SHARED. So it will be havier in memory
     }
 }
 ```
+
+```javascript 
+class C {
+    constructor(name) {
+        this.name = name;
+    }
+    f1() {
+        console.log(this);
+    }
+    f2 = () => {
+        console.log(this);
+    }
+}
+const c = new C("c");
+c.f1() // C {f2: ƒ, name: "c"}
+c.f2() // C {f2: ƒ, name: "c"}
+```
+
+
 
 NB: there is no reason to use `function` for methods definition.
 
