@@ -1,9 +1,3 @@
-
-
-
-
-
-
 ## ES19 new features  
 * Array.prototype.{flat,flatMap} (flatMap = map() followed by flat())
 * Object.fromEntries // not available yet!!
@@ -12,12 +6,10 @@
 * Array.prototype.sort() is now required to be stable (ECMAScript spec)  
 
 ## Error types 
-* EvalError	An error has occurred in the eval() function
-* RangeError	A number "out of range" has occurred
 * ReferenceError	An illegal reference has occurred
 * SyntaxError	A syntax error has occurred
-* TypeError	A type error has occurred
-* URIError	An error in encodeURI() has occurred
+* TypeError	A type error has occurred  
+And others like range
 
 ## OOP 
 
@@ -162,9 +154,8 @@ Person < Actor < Improvisator < Referee
 ## Types
 
 ### What are the two big types in JS? 
-Primitive types: passed by value   
-vs  
-Reference types (array, objects): pointer in memory, ie passed by reference.  
+* Primitive types: passed by value // null, undefined, Boolean, Number, String, Symbol
+* Reference types pointer in memory, passed by reference // array, objects
 
 ### What is a potential pitfall with using `typeof bar === "object"` to determine if bar is an object? How can this pitfall be avoided?
 `null` is an object too.   
