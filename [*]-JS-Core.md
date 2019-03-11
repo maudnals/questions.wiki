@@ -498,7 +498,7 @@ Better:
 Use cases:  
 * To modify the value of `this`: use call or apply or bind 
 * To pass a different set of params OR some params, some of which are always the same: use an ES6 function. 
-* To curry: use bind(). 
+* To curry: use bind() or ES6. 
 Function currying: create a copy of a function, but with some preset parameters.
 Here we don't care so much about bind's "this" feature, more about how a new copy is created.
 
@@ -506,8 +506,8 @@ Here we don't care so much about bind's "this" feature, more about how a new cop
 function multiply(a, b) {
   return a*b;
 }
-
-const multiplyByTwo = multiply.apply(this, 2); // tadaaaa: a will always be 2 and multiplyByTwo is available everywhere.
+const multiplyByTwo = multiply.bind(this, 2);
+const multiplyBy2_arrow = (x) => multiply(2, x);
 ```
   
 
