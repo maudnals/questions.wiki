@@ -204,7 +204,20 @@ while(!done);
 !! Don't use arrow function for object methods. 
 If we do: the object method will have the same this as its enclosing function. But the enclosing function is no function at all i.e. the global function (called just like that, standalone - so its `this`
 is the global object!!) i.e.: "Window" in a browser (and an empty object {} in node).  
-Instead, we want the object's this to refer to x when methods are called as such: `x.meth()`.
+Instead, we want the object's this to refer to x when methods are called as such: `x.meth()`.  
+
+```javascript
+const obj = {
+    f1: () => { console.log(this) },
+    f2: function() {
+        console.log(this)
+    }
+}
+
+obj.f1() // window 
+obj.f2() // obj
+
+```
 
 ### List some array functions and these that mutate
 map, filter, reduce  
