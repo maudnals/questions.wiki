@@ -138,7 +138,8 @@ Person < Actor < Improvisator < Referee
 
 ## Iterators   
 * Order matters => use good old for loop; otherwise: anything else.   
-* forEach is inly for objects
+* forEach is only for arrays 
+* for.. of is only for special objects
 ### Good old
 for loop
 ### Loop over keys  
