@@ -198,6 +198,18 @@ do
 while(!done);
 ```
 
+## Strings   
+
+Methods:  
+* substring(indexStart[, indexEnd]) i.e. like array slice (substr is legacy) 
+* includes
+* indexOf
+* endsWith()
+* lastIndexOf
+* search(regex) 
+
+## Regex basics
+
 ## Array and objects
 
 ### Object method definitions
@@ -234,7 +246,7 @@ pop (also returns the last element) , push (returns new length), shift (returns 
 **sort**  
 **reverse**  
 
-### How to use splice?     
+### How to use splice and slice? What's the diff?     
 ```javascript
 splice(start, deleteCount?) 
 ``` 
@@ -246,6 +258,26 @@ So we need to set an temp variable:
     this.setState((state, props) => ({
       persons: persons
     }))
+``` 
+----- 
+
+**Slice:**  
+* non mutative
+* `startIndex, endIndex` with lastIndex = endIndex-1
+* Example: 
+```javascript 
+const animals = ['ant', 'bison', 'camel', 'duck'];  
+console.log(animals.slice(1, 3)); --> ["bison", "camel"];   
+// end-start = newArr length
+```
+
+**Splice:** 
+* MUTATIVE
+* `start, deleteCount, itemsToInsert` 
+* SPLICE CAN BE USED FOR INSERTION, example: 
+```javascript 
+var myFish = ['angel', 'clown', 'mandarin', 'sturgeon'];
+var removed = myFish.splice(2, 0, 'drum', 'guitar');
 ```
 
 ### How to edit one element in an array? 
@@ -261,7 +293,9 @@ Need to set it manually.
     this.setState({
       persons: persons
     });
-```
+``` 
+
+
 
 ### How to safely copy an array (or an object)?  
 Use spread `...` (or `slice()`).
