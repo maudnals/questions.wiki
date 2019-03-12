@@ -136,14 +136,52 @@ class Mage extends Character (super(name)):
 Person < Actor < Improvisator < Referee
 ```
 
-## Iterators 
-* forEach
-* for...of 
-* for
+## Iterators   
+* Order matters => use good old for loop; otherwise: anything else.   
+* forEach is inly for objects
+### Good old
+for loop
+### Loop over keys  
+* Array: N/A
+* Objects: 
+```javascript 
+Object.keys(o).forEach() or .map(); // NO __proto__ ppties 
+for (let k in obj) // YES __proto__ own enumerable ppties ; nothing special for a basic obj, but some more stuff for a Class-created obj and similar. 
+```
+Reminder:  
+const p3 = Object.assign**(**Object.create(proto), {name: "maud"}**)**;  
 
-* Object.keys
-* Object.values
-* Object.entries
+But also only for ITERABLE objects (i.e. specials: **Strings, Maps, Sets**):  
+* for .. of  
+
+
+### Loop over values
+* Array: 
+```
+for loop
+arr.forEach()  
+for .. of
+```
+* Objects:  
+```
+for loop
+Object.values(obj).forEach()  
+```
+
+### Loop over both   
+* Array: N/A
+* Objects: 
+```javascript 
+Object.keys(o).forEach(([k, v])) or .map();  // NO __proto__ ppties 
+```
+
+### String, Set, Map   
+forEach gives VALUES. for..of is for ENTRIES.
+* for loop 
+* String: `for.. of` or for loop  !! NO forEach
+* Set: `forEach` or `for.. of` or for loop
+* Map: `forEach` (value) or `for... of` ([key, value]) !! NO Object.entries
+
 
 ## Variables
 
