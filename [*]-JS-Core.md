@@ -5,10 +5,21 @@
 * Symbol.prototype.description
 * Array.prototype.sort() is now required to be stable (ECMAScript spec)  
 
+## Scope   
+
+### Var vs let in a for loop?   
+```javascript 
+for (var i...
+```
+* Variables declared with `var` are NOT local to the loop, i.e. they are in the same scope the for loop is in. * Variables declared with `let` are LOCAL to the statement.   
+
+ 
+
 ## Error types 
 * ReferenceError	An illegal reference has occurred
 * SyntaxError	A syntax error has occurred
-* TypeError	A type error has occurred  
+* TypeError	A type error has occurred   
+
 And others like range
 
 ## OOP 
@@ -702,6 +713,57 @@ Like parallelism (threads), this also creates nondeterminism, but it's at the fu
 So it's more deterministic than threads.
 
 ### Jobs 
-a new concept layered on top of the event loop queue, that enables fine-grained control over the event loop and the asynchronous behavior of Promises.
+a new concept layered on top of the event loop queue, that enables fine-grained control over the event loop and the asynchronous behavior of Promises. 
+
+### Async, closures, and scopes   
+https://wsvincent.com/javascript-closure-settimeout-for-loop/  
+https://medium.com/coderbyte/a-tricky-javascript-interview-question-asked-by-google-and-amazon-48d212890703
+
+A closure does not merely pass the value of a variable or even a reference to the variable. A closure captures the variable itself! when we have a closure , variables  are not "passed down".  
+Instead it's more like a link is being created between the enclosed function's execution context, and the variable. This variable is hanging in the void, with just that link set to it. So: it's dynamic!!!!!  
+
+-------------  
+PROBLEM
+-------------  
+```javascript 
+for (var i=0 ; i < 4 ; i++) {
+	setTimeout(() => { console.log(i); }, 1000);
+} 
+```
+// print "4" 4 times
+How this runs:
+// the for loop runs first. i is incremented until 4 (it doesn't stop at 3! since ++). Note that i is declared with `var`, so its scope is the same scope as the for loop ; in that case, the global scope.
+// after 1000ms, the web api setTimeout pushed the four console.log function calls onto the stack. 
+// each function call is called ; because setTimeOut created a closure, i is still linked to each of these function calls.  
+// but i is = 4 since the loop finished running. 
+// so, we get 4 times "4" 
+
+
+-------------  
+FIX #1
+-------------  
+replace "var" by "let". 
+This time, i is block scoped. i.e. there is ONE I PER SCOPE. 
+So there is still a closure, but each function execution  this time is linked to a local i that had the right value.
+
+-------------
+FIX #3 IIFE
+-------------
+```javascript 
+for (var i=0 ; i<4 ; i++) {
+	(function(i) {
+		setTimeout(() => { console.log(i) }, 1000);
+	})(i);
+}
+```
+-------------
+FIX #4 same, create a local scope
+------------- 
+```javascript 
+for (var i=0 ; i<4 ; i++) {
+    setTimeout(function(i){ return () => console.log(i)}(i), 1000)
+}
+```
+
 
 
