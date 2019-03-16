@@ -448,9 +448,9 @@ class Animal {
 }
 ```    
 
-So... what is it good for?  
+So... what is it good for?    
 It's just a name space.   
-``javascript 
+```javascript 
 Math.round() // static method.
 Object.keys() // also a static method
 // Using const math = new Math(); return math.round(value); would be annoying;
