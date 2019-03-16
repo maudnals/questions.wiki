@@ -420,7 +420,7 @@ Immutable: slice()
 ### How to access the index in a map function?
 map(x, index) : index comes out of the box
 
-## JS classes  
+## ES6 classes  
 
 ### How to avoid multiple `this.x` in a class constructor? 
 ```javascript
@@ -454,13 +454,59 @@ It's just a name space.
 Math.round() // static method.
 Object.keys() // also a static method
 // Using const math = new Math(); return math.round(value); would be annoying;
-```
+``` 
 
 ### Prototype vs __proto__?  
-https://hackernoon.com/understand-nodejs-javascript-object-inheritance-proto-prototype-class-9bd951700b29  
+https://hackernoon.com/understand-nodejs-javascript-object-inheritance-proto-prototype-class-9bd951700b29   
 
 * `prototype`: property only available on Function objects. It's what is used when calling `new`, and it defines what methods and ppties the newly created object will have. 
-* `__proto__`: is what is used in the prototype lookup chain.
+* `__proto__`: is what is used in the prototype lookup chain. 
+
+```javascript 
+class Animal {
+    grow() {
+        console.log("grow");
+    }
+} 
+const animal = new Animal();
+animal.__proto__ ; // { constructor: class Animal, groe: function grow, __proto__: object }
+Animal.prototype ; // { constructor: class Animal, groe: function grow, __proto__: object }
+```
+
+### Class "inheritance"  
+* methods are inherited 
+* static methods are inherited  
+
+```javascript 
+class Animal {
+    name = "animal";
+	static eat() {
+        console.log("eat");
+    }
+	grow() {
+        console.log("grow");
+    }
+} 
+class Mammal extends Animal {
+    feed() {
+        console.log("feed")
+    }
+}
+const mammal = new Mammal();
+mammal.grow(); // "grow"
+Animal.eat(); // "eat"
+Mammal.eat(); // "eat"
+``` 
+* in the derived class, `super` needs to be called before referring to `this`  
+```javascript 
+class Insect extends Animal {
+    constructor(nbFeet) {
+        this.nbFeet = nbFeet;
+    }
+}
+// ok... silence. BUT: 
+const insect = new Insect(); // Uncaught ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor 
+```
 
 ### How to define ppties and methods? 
 Ppties can be directly defined in the class body (instead of in the constructor).  
