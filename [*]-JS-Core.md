@@ -11,7 +11,8 @@
 ```javascript 
 for (var i...
 ```
-* Variables declared with `var` are NOT local to the loop, i.e. they are in the same scope the for loop is in. * Variables declared with `let` are LOCAL to the statement.   
+* Variables declared with `var` are NOT local to the loop, i.e. they are in the same scope the for loop is in.  
+* Variables declared with `let` are LOCAL to the statement is there are actually several "i".   
 
  
 
@@ -27,7 +28,8 @@ And others like range
 ### Object.create vs Object.assign  
 `Object.create(proto)` // usually one argument. Creates a new object, using an existing object as the prototype of the newly created object.   
 
-`Object.assign({}, ...)`
+`Object.assign({}, ...)` 
+`Object.assign(Object.create(proto), ...)`
 
 
 ### Objects tour
@@ -150,7 +152,8 @@ Person < Actor < Improvisator < Referee
 ## Iterators   
 * Order matters => use good old for loop; otherwise: anything else.   
 * forEach is only for arrays 
-* for.. of is only for special objects
+* for.. of is only for special objects  
+* Would be for: see later
 ### Good old
 for loop
 ### Loop over keys  
@@ -260,7 +263,10 @@ Methods:
 
 ## Regex basics
 
-## Array and objects
+## Array and objects 
+
+### objects equality
+Json stringify
 
 ### Object method definitions
 !! Don't use arrow function for object methods. 
