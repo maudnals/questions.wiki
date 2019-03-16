@@ -446,6 +446,14 @@ class Animal {
         console.log("walk", this); // (at runtime, this = instance)
     }
 }
+```    
+
+So... what is it good for?  
+It's just a name space.   
+``javascript 
+Math.round() // static method.
+Object.keys() // also a static method
+// Using const math = new Math(); return math.round(value); would be annoying;
 ```
 
 ### Prototype vs __proto__?  
