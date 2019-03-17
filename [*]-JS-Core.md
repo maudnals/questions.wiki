@@ -1,3 +1,7 @@
+## this in arrow
+Is the same as the this in the LEXICALLY enclosing function, IE AT WRITE TIME.  
+With normal functions and prior to arrow functions, this depended on how the function was called!!!
+
 ## ES19 new features  
 * Array.prototype.{flat,flatMap} (flatMap = map() followed by flat())
 * Object.fromEntries // not available yet!!
