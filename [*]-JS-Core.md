@@ -218,7 +218,12 @@ To avoid:
 ## Math
 
 ### What does Math.random() return?
-A number between 0 and 1
+A number between 0 and 1 
+
+### How to get a random number between two values?
+```javascript 
+min + Math.random() * (max - min); 
+```
 
 ## Booleans
 
