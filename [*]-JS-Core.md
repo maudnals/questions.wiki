@@ -750,7 +750,7 @@ Note: We mentioned "up until recently" in relation to ES6 changing the nature of
 
 
 ### Async 
-= tthe relationship between now and later 
+= the relationship between now and later 
 
 ### Parallel  
 = things are able to occur at the same instant on separate processors or cores.
@@ -782,9 +782,9 @@ https://medium.com/coderbyte/a-tricky-javascript-interview-question-asked-by-goo
 A closure does not merely pass the value of a variable or even a reference to the variable. A closure captures the variable itself! when we have a closure , variables  are not "passed down".  
 Instead it's more like a link is being created between the enclosed function's execution context, and the variable. This variable is hanging in the void, with just that link set to it. So: it's dynamic!!!!!  
 
--------------  
-PROBLEM
--------------  
+ 
+#### PROBLEM
+
 ```javascript 
 for (var i=0 ; i < 4 ; i++) {
 	setTimeout(() => { console.log(i); }, 1000);
@@ -799,16 +799,15 @@ How this runs:
 // so, we get 4 times "4" 
 
 
--------------  
-FIX #1
--------------  
+#### FIX #1
+  
 replace "var" by "let". 
 This time, i is block scoped. i.e. there is ONE I PER SCOPE. 
 So there is still a closure, but each function execution  this time is linked to a local i that had the right value.
 
--------------
-FIX #3 IIFE
--------------
+
+#### FIX #3 IIFE
+
 ```javascript 
 for (var i=0 ; i<4 ; i++) {
 	(function(i) {
@@ -816,13 +815,58 @@ for (var i=0 ; i<4 ; i++) {
 	})(i);
 }
 ```
--------------
-FIX #4 same, create a local scope
-------------- 
+
+#### FIX #4 same, create a local scope
+
 ```javascript 
 for (var i=0 ; i<4 ; i++) {
     setTimeout(function(i){ return () => console.log(i)}(i), 1000)
 }
+```
+
+
+### Promises  
+#### What are the states of a promise?  
+* fulfilled: the action relating to the promise succeeded  
+* rejected: the action relating to the promise failed   
+* pending: not yet fulfilled or rejected  
+* settled: fulfilled or rejected
+
+#### How do you create a new promise?  
+```javascript 
+const getUser() = new Promise(resolve => {
+      setTimeout(() => {
+          // doesn't need to return anything since we're not using the return value
+          resolve("user")
+      }, 2000);
+}, reject => {});  
+``` 
+
+#### How do you use it?    
+```javascript 
+getUser()
+   .then(response => {...})
+   .catch(error => {...}).  
+``` 
+
+#### What are two interesting APIs of promises?  
+* Promise.all(array of promises or called thenables i.e. stuff than return promises) // once all are fulfilled
+* Promise.race(array of promises or called thenables i.e. stuff than return promises) // once one is fulfilled
+
+#### What about async/await?  
+* We still have a getUser function that returns a promise  
+* We can refer to the value this promise returns via `await value`.  
+
+```javascript  
+const getUser = () => new Promise(resolve => {
+    resolve("user");
+}, reject => {});   
+
+async function printUser() {
+   const user  = await getUser();
+   console.log(user);
+   return user;
+}  
 ```
 
 
