@@ -21,9 +21,21 @@ for (var i...
  
 
 ## Error types 
-* ReferenceError	An illegal reference has occurred
+* ReferenceError  
+Example:  
+```javascript  
+myFunc();   
+const myFunc = () => ...;   
+// ReferenceError: myFunc is not defined 
+```
+* TypeError 
+```javascript  
+const a = 4;
+a = 5;  
+// TypeError: Assignment to constant variable
+``` 
+
 * SyntaxError	A syntax error has occurred
-* TypeError	A type error has occurred   
 
 And others like range
 
