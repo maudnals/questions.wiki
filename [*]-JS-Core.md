@@ -855,7 +855,31 @@ getUser()
 ``` 
 
 #### What are two interesting APIs of promises?  
-* Promise.all(array of promises or called thenables i.e. stuff than return promises) // once all are fulfilled
+* Promise.all(array of promises or called thenables i.e. stuff than return promises) // once all are fulfilled. 
+```javascript    
+const request = chapterNumber =>
+  new Promise(
+    resolve => {
+      setTimeout(
+        () => resolve(chapters[chapterNumber]),
+        400 + (500 - 400) * Math.random()
+      );
+    },
+    reject => {}
+  );
+
+ 
+const promisesArray = chapters.map(chapterNumber => request(chapterNumber));
+Promise.all(promisesArray).then(allResponses =>
+  console.log('all responses: ', allResponses)
+);  
+
+// also not (unrelated to all but note): this will make the calls!! 
+
+chapters.map(chapterNumber =>
+  request(chapterNumber).then(response => console.log(response))
+);
+``` 
 * Promise.race(array of promises or called thenables i.e. stuff than return promises) // once one is fulfilled
 
 #### What about async/await?  
