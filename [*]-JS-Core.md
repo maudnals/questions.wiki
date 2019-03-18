@@ -604,7 +604,11 @@ c.f2() // C {f2: ƒ, name: "c"}
 
 NB: there is no reason to use `function` for methods definition.
 
-### Strict mode and classes?
+### Strict mode and classes?  
+```javascript
+var Infinity = 5; // OK in non-strict mode
+```
+
 The body of a class is executed in strict mode, i.e.: 
 * code written here is subject to stricter syntax for increased performance 
 * some otherwise silent errors will be thrown 
