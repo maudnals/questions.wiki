@@ -909,13 +909,12 @@ for (var i=0 ; i<4 ; i++) {
 * settled: fulfilled or rejected
 
 #### How do you create a new promise?  
-```javascript 
-const getUser = () => new Promise(resolve => {
-      setTimeout(() => {
-          // doesn't need to return anything since we're not using the return value
-          resolve("user")
-      }, 2000);
-}, reject => {});  
+```javascript  
+
+const getUser = (name) => new Promise(resolve => { setTimeout(() => { resolve({name})}, 1000) }, reject => {});
+getUser("maudsss").then(u => console.log(u));
+// maudsss
+// doesn't need to return anything since we're not using the return value
 ``` 
 
 #### How do you use it?    
