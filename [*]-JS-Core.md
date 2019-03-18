@@ -910,8 +910,13 @@ for (var i=0 ; i<4 ; i++) {
 
 #### How do you create a new promise?  
 ```javascript  
-
-const getUser = (name) => new Promise(resolve => { setTimeout(() => { resolve({name})}, 1000) }, reject => {});
+// Basic promise: 
+const getUser = (name) => new Promise(resolve => { resolve ({name})}, reject => {});
+// Async promise:
+const getUser = (name) => 
+    new Promise(resolve => { 
+          setTimeout(() => { resolve({name})}, 1000)
+      }, reject => {});
 getUser("maudsss").then(u => console.log(u));
 // maudsss
 // doesn't need to return anything since we're not using the return value
@@ -925,7 +930,8 @@ getUser()
 ``` 
 
 #### What are two interesting APIs of promises?  
-* Promise.all(array of promises or called thenables i.e. stuff than return promises) // once all are fulfilled. 
+* Promise.all(array of promises or called thenables i.e. stuff than return promises) // once all are fulfilled.  
+
 ```javascript    
 const request = chapterNumber =>
   new Promise(
@@ -950,6 +956,7 @@ chapters.map(chapterNumber =>
   request(chapterNumber).then(response => console.log(response))
 );
 ``` 
+
 * Promise.race(array of promises or called thenables i.e. stuff than return promises) // once one is fulfilled
 
 #### What about async/await?  
