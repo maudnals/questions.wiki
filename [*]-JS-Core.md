@@ -910,7 +910,7 @@ for (var i=0 ; i<4 ; i++) {
 
 #### How do you create a new promise?  
 ```javascript 
-const getUser() = new Promise(resolve => {
+const getUser = () => new Promise(resolve => {
       setTimeout(() => {
           // doesn't need to return anything since we're not using the return value
           resolve("user")
