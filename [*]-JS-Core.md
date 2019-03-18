@@ -744,10 +744,30 @@ Sumup:
 * Arrow functions in class properties won’t be in the prototype and we can’t call them with super.
 * Arrow functions in class properties are much slower than bound functions, and both are much slower than usual function.  
 
-### Why must use bind() 
+### Why must use bind() or arrow functions in React?  
+In React, event handlers need to be bound to the current class Component so that the handler can call other class methods.   
 
 ### Class desugar 
-Todo https://medium.com/@charpeni/arrow-functions-in-class-properties-might-not-be-as-great-as-we-think-3b3551c440b1
+Todo https://medium.com/@charpeni/arrow-functions-in-class-properties-might-not-be-as-great-as-we-think-3b3551c440b1  
+
+```javascript 
+class Animal {
+    constructor(name) {
+        this.name = name;
+    }
+    jump() {
+        console.log(`${this.name} is jumping`);
+    }
+}  
+// ES5 equivalent:
+function Animal_f(name) {
+    this.name = name;
+}
+Animal_f.prototype.jump = function() {
+    console.log(`${this.name} is jumping`);
+}
+
+```
 
 
 ## Misc syntax
