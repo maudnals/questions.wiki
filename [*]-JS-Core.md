@@ -397,7 +397,7 @@ Need to set it manually.
 Use spread `...` (or `slice()`).
 
 ### How to merge two arrays?
-Use spread `...` (or `concat()`).
+Use spread `...` (or `concat()`). Both are NOT MUTATIVE.
 
 ### How to transform arguments into an array? 
   ```javascript 
