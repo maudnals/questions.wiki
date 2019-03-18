@@ -1,3 +1,14 @@
+## rest vs spread 
+The rest **PARAMETER** syntax allows us to represent an indefinite number of arguments as an array.  
+```javascript  
+function(...args) {
+   args.map(...)
+}
+``` 
+
+!== spread operator
+
+
 ## `this` in arrow function
 `this` in arrow function is the same as the `this` in the **LEXICALLY enclosing function**, i.e. at write time.  
 With normal functions and prior to arrow functions, this depended on how the function was called!!!  
