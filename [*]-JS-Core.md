@@ -1,6 +1,25 @@
-## this in arrow
-Is the same as the this in the LEXICALLY enclosing function, IE AT WRITE TIME.  
-With normal functions and prior to arrow functions, this depended on how the function was called!!!
+## `this` in arrow function
+`this` in arrow function is the same as the `this` in the **LEXICALLY enclosing function**, i.e. at write time.  
+With normal functions and prior to arrow functions, this depended on how the function was called!!!  
+```javascript 
+function makeObj() {
+            const obj = {
+            name: "maud",
+            sayName: () => { console.log(this); console.log(this.name);}
+        };
+        return obj;
+    } 
+const obj1 = makeObj(); 
+obj1.sayName(); // Window, undefined  
+
+
+const myThis = {id: "this"};   
+const makeObj2 = makeObj.bind(myThis);  
+const obj2 = makeObj2(); 
+obj2.sayName(); // {id: "this"}, undefined  
+``` 
+
+
 
 ## ES19 new features  
 * Array.prototype.{flat,flatMap} (flatMap = map() followed by flat())
