@@ -788,8 +788,9 @@ switch(...) {
   } 
 ```
 
-### Should you always have case default? 
-Tbd
+### What is break for?
+The optional break statement associated with each case label ensures that the program breaks out of switch once the matched statement is executed and continues execution at the statement following switch. If break is omitted, the program continues execution at the next statement in the switch statement.
+
 
 ### What to be careful about in a switch statement?
 Variables are not scoped to the case.
