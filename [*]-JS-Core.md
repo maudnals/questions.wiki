@@ -219,9 +219,9 @@ But also only for ITERABLE objects (i.e. specials: **Strings, Maps, Sets**):
 ### Loop over values
 * Array: 
 ```
-for .. of
-for loop
-arr.forEach() !! doesn't return 
+for .. of // OK will return if `return`
+for loop // OK will return if `return`
+arr.forEach() // ! doesn't return 
 ```
 * Objects:  
 ```
