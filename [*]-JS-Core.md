@@ -354,19 +354,6 @@ pop (also returns the last element) , push (returns new length), shift (returns 
 **reverse**  
 
 ### How to use splice and slice? What's the diff?     
-```javascript
-splice(start, deleteCount?) 
-``` 
-WARNING SPLICE IS MUTATIVE. ALSO, IT RETURNS THE ELEMENT THAT HAS BEEN REMOVED!!!!   
-So we need to set an temp variable:    
-```javascript
-    const persons = [...this.state.persons];
-    persons.splice(index, 1);
-    this.setState((state, props) => ({
-      persons: persons
-    }))
-``` 
------ 
 
 **Slice:**  
 * non mutative
@@ -375,7 +362,7 @@ So we need to set an temp variable:
 ```javascript 
 const animals = ['ant', 'bison', 'camel', 'duck'];  
 console.log(animals.slice(1, 3)); --> ["bison", "camel"];   
-// end-start = newArr length
+// Item of the startIndex is kept vs item of the last index is OUT! `end - start = newArr length`. e.g. animals.slice(0, animals.length) is like animals
 ```
 
 **Splice:** 
@@ -385,7 +372,12 @@ console.log(animals.slice(1, 3)); --> ["bison", "camel"];
 ```javascript 
 var myFish = ['angel', 'clown', 'mandarin', 'sturgeon'];
 var removed = myFish.splice(2, 0, 'drum', 'guitar');
-```
+``` 
+```javascript
+splice(start, deleteCount?) 
+``` 
+WARNING SPLICE IS MUTATIVE. ALSO, IT RETURNS THE ELEMENT THAT HAS BEEN REMOVED!!!!   
+
 
 ### How to edit one element in an array? 
 Need to set it manually.   
