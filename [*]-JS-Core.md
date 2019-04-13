@@ -219,9 +219,9 @@ But also only for ITERABLE objects (i.e. specials: **Strings, Maps, Sets**):
 ### Loop over values
 * Array: 
 ```
-for loop
-arr.forEach()  
 for .. of
+for loop
+arr.forEach() !! doesn't return 
 ```
 * Objects:  
 ```
@@ -233,7 +233,7 @@ Object.values(obj).forEach()
 * Array: N/A
 * Objects: 
 ```javascript 
-Object.keys(o).forEach(([k, v])) or .map();  // NO __proto__ ppties 
+Object.entries(o).forEach(([k, v])) or .map();  // NO __proto__ ppties 
 ```
 
 ### String, Set, Map   
