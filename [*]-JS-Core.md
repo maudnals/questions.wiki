@@ -1,3 +1,16 @@
+## booleans
+When output must be FALSE when ONE of them is TRUE, use &&:
+```javascript 
+public: willBotBeSwitchedToPrivate ? false : isBotPublic // bad
+public: isBotPublic && !willBotBeSwitchedToPrivate // good  
+
+
+canCreatePublicBot ? true : displayUnavailableOptions // bad
+canCreatePublicBot || displayUnavailableOptions // good
+```
+
+
+
 ## rest vs spread 
 The rest **PARAMETER** syntax allows us to represent an indefinite number of arguments as an array.  
 ```javascript  
