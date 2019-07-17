@@ -1,3 +1,6 @@
+## node
+node.js is a JavaScript runtime designed to run on the server
+
 ## booleans
 When output must be FALSE when ONE of them is TRUE, use &&:
 ```javascript 
