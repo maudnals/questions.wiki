@@ -41,3 +41,29 @@ escape, then `:wq` or `:x` (or `:x!`)
 `cp`
 
 
+## Terminal/zsh setup 
+
+- install iterm and config it with zshrc
+- add in zshrc aliases for git commit and to get into the code folder
+- config hotkey to open terminal quickly
+- To open a file w visual code: https://kevgriffin.com/how-to-run-visual-studio-code-from-zsh-on-mac-osx/ // done
+- themes: https://github.com/mbadolato/iTerm2-Color-Schemes#3024-night 
+- plugins:
+	syntax highlighting (see https://www.freecodecamp.org/news/jazz-up-your-zsh-terminal-in-seven-steps-a-visual-guide-e81a8fd59a38/)
+	git
+	zsh-autosuggestions (see https://www.freecodecamp.org/news/jazz-up-your-zsh-terminal-in-seven-steps-a-visual-guide-e81a8fd59a38/)
+	git prompt is really cool: https://github.com/robbyrussell/oh-my-zsh/tree/master/plugins/git-prompt (dont forget to do source ~/.zshrc to see it in action!!!!!!)
+- badge: https://medium.com/@adrian_cooney/iterm-tip-add-custom-badges-on-a-per-directory-basis-1d54dfc6b6e4
+
+
+
+! When configuring the badges and themes: Make sure to click "hotkey window" on the left of the item menu!! there are 2 menu entries!!
+
+
+Links:
+// https://hackernoon.com/dont-lose-your-head-with-iterm2-4a6fafbca6b
+// https://medium.com/swlh/power-up-your-terminal-using-oh-my-zsh-iterm2-c5a03f73a9fb 
+// https://github.com/robbyrussell/oh-my-zsh
+
+
+
