@@ -32,7 +32,7 @@ JSON.parse(x); // {name: "Maud", age: 133}
   
 NB: a single string or number is a valid JSON object.  
 
-Sources: https://medium.com/techtrument/javascript-object-vs-json-117965ea3dea, https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON
+Sources: https://medium.com/techtrument/javascript-object-vs-json-117965ea3dea, https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON, https://medium.com/techtrument/javascript-object-vs-json-117965ea3dea
 
 ### Flavors  
 JSON string: ""  
