@@ -1,12 +1,37 @@
-## node
-node.js is a JavaScript runtime designed to run on the server
+## JSON  
+### Def 
+JSON is a text-based data format, used for **serializing** elements (Serialization is the process of turning an object in memory into a stream of bytes so you can do stuff like store it on disk or send it over the network. Deserialization is the reverse process: turning a stream of bytes into an object in memory).   
 
-## JSON 
+JSON looks like JavaScript object literal syntax. But it's distinct from it: some JS is **not** JSON. 
 
-## todo
-"Go google" - find how many times you had to request... etc  
+* When transmit data across a network: use JSON since it's a string 
+* When need to access this data: convert to a native JS object
 
-foreach vs . ... vs each vs .........
+
+### JSON methods  
+JS provides a global JSON object that has methods available for converting between JS and JSON.   
+* `JSON.stringify()`: JS --> JSON string
+```javascript 
+const obj = {name: "Maud", age: 133};
+const x = JSON.stringify(obj); // "{"name":"Maud","age":133}"
+```
+* `JSON.parse()` (= read): JSON string --> JS. Possibly throws `SyntaxError`.   
+```javascript 
+JSON.parse(x); // {name: "Maud", age: 133}
+```
+
+### JSON object vs JS objects   
+* Keys: any valid string, must be **quoted**
+* Values: strings, numbers, boolean, null, objects, arrays. **No functions**: JSON is purely a data format. 
+  
+NB: a single string or number is a valid JSON object.  
+
+Sources: https://medium.com/techtrument/javascript-object-vs-json-117965ea3dea, https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON
+
+### Flavors  
+JSON string: ""  
+
+## foreach vs . ... vs each vs .........
 
 ## booleans
 When output must be FALSE when ONE of them is TRUE, use &&:
@@ -991,4 +1016,5 @@ async function printUser() {
 ```
 
 
-
+## node
+node.js is a JavaScript runtime designed to run on the server.
