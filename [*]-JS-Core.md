@@ -24,7 +24,9 @@ JSON.parse(x); // {name: "Maud", age: 133}
 
 ### JSON object vs JS objects   
 * Keys: any valid string, must be **quoted**
-* Values: strings, numbers, boolean, null, objects, arrays. **No functions**: JSON is purely a data format. 
+* Values: strings, numbers, boolean, null, objects, arrays. 
+  * **No functions**: JSON is purely a data format. 
+  * No `NaN`, No `Infinity`.
   
 NB: a single string or number is a valid JSON object.  
 
