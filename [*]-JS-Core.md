@@ -1,6 +1,10 @@
 ## JSON  
 ### Def 
-JSON is a **text-based data format, used for serializing elements**. (Serialization is the process of turning an object in memory into a stream of bytes so you can do stuff like store it on disk or send it over the network. Deserialization is the reverse process: turning a stream of bytes into an object in memory).   
+JSON = JavaScript Object Notation 
+JSON is a **text format used for serializing elements** aka share data between clients and servers (Serialization is the process of turning an object in memory into a stream of bytes so you can do stuff like store it on disk or send it over the network. Deserialization is the reverse process: turning a stream of bytes into an object in memory).    
+ 
+Origin from JS but widely used across other languages. Compact and readable => great alternative to XML.
+
 
 JSON looks like JavaScript object literal syntax.   
 But it's distinct from it: some JS is **not** JSON. 
