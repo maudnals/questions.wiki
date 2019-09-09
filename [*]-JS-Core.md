@@ -26,7 +26,7 @@ JSON.parse(x); // {name: "Maud", age: 133}
 * Keys: any valid string, must be **quoted**
 * Values: strings, numbers, boolean, null, objects, arrays. 
   * **No functions**: JSON is purely a data format. 
-  * No `NaN`, No `Infinity`.
+  * No `NaN`, no `Infinity`, no `undefined`
   
 NB: a single string or number is a valid JSON object.  
 
