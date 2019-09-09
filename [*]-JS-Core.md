@@ -5,7 +5,7 @@ JSON is a **text-based data format, used for serializing elements**. (Serializat
 JSON looks like JavaScript object literal syntax.   
 But it's distinct from it: some JS is **not** JSON. 
 
-Use flow: 
+JSON exists as a string. Usage flow: 
 * When transmit data across a network: use JSON since it's a string 
 * When need to access this data: convert to a native JS object
 
