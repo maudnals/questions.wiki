@@ -17,7 +17,7 @@ JS provides a global JSON object that has methods available for converting betwe
 * `JSON.stringify()`: JS --> JSON string
 ```javascript 
 const obj = {name: "Maud", age: 133};
-const x = JSON.stringify(obj); // "{"name":"Maud","age":133}"
+const x = JSON.stringify(obj); // `{"name":"Maud","age":133}`
 ```
 * `JSON.parse()` (= read): JSON string --> JS. Possibly throws `SyntaxError`.   
 ```javascript 
