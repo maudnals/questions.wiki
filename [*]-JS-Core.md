@@ -1,6 +1,13 @@
 ## node
 node.js is a JavaScript runtime designed to run on the server
 
+## JSON 
+
+## todo
+"Go google" - find how many times you had to request... etc  
+
+foreach vs . ... vs each vs .........
+
 ## booleans
 When output must be FALSE when ONE of them is TRUE, use &&:
 ```javascript 
