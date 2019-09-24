@@ -39,7 +39,7 @@ Inspired from: https://flaviocopes.com/how-to-clone-javascript-object/
 
 ### How to **deep** copy?
 * Option 1: lodash (`cloneDeep`)
-* Option 2: `JSON.parse(JSON.stringify(obj2))` !!! See official MDN doc: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign#Deep_Clone 
+* Option 2: `JSON.parse(JSON.stringify(obj2))` !!! ONLY for enumerable properties (NO functions, also not `undefined`). See official MDN doc: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign#Deep_Clone 
 * Option 3: 
 ```javascript
 function copy(obj) {
@@ -55,6 +55,7 @@ function copy(obj) {
   return objCopy;
 }
 ```
+Src: https://stackoverflow.com/questions/4459928/how-to-deep-clone-in-javascript 
 
 ## JSON  
 ### Def 
