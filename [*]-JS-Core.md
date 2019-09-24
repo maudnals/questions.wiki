@@ -13,8 +13,18 @@ const obj = {prop1: 1, prop2: externalObj};
 const shallowCopy = {...obj};
 externalObj.color = "blue";
 // shallowCopy.prop2.color also becomes `blue`! because `externalObj` was copied by REFERENCE.
+```
+
+```javascript
+// aside: note that we can edit externalObj even though it's a `const`, since we haven't called `Object.freeze` on it.
 
 // deep copy
+const externalObj = {color: "red"};
+const obj = {prop1: 1, prop2: externalObj};
+const deepCopy = JSON.parse(JSON.stringify(obj));
+externalObj.color = "blue";
+// deepCopy.prop2.color remains `red`! because `externalObj` was copied by VALUE.
+
 ```
 
 * If I'm just copying an object where all properties are nested **inline**
