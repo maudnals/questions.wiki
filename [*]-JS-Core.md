@@ -7,6 +7,14 @@ Instead, it has to do with how external objects are copied:
 * by **REFERENCE** for **SHALLOW** copy; // that's why it's called shallow, since it's not really a copy
 * by **VALUE** for **DEEP** copy.
 
+<p align="center">
+<img width="520" src="https://raw.githubusercontent.com/maudnals/questions/master/wiki/img/deepshallow.png">   
+  	<div align="center"><sub><sup>Src: https://medium.com/@gamshan001/javascript-deep-copy-for-array-and-object-97e3d4bc401a</sup></sub></div> 
+</p>
+
+https://github.com/maudnals/questions.wiki.git
+
+
 ![](https://user-images.githubusercontent.com/9762897/65487216-b094f400-dea6-11e9-8fd0-af6e21ba60de.png)
 Src: 
 
