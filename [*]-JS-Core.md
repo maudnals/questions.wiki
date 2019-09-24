@@ -25,7 +25,7 @@ externalObj.color = "blue";
 // aside: note that we can edit externalObj even though it's a `const`, since we haven't called `Object.freeze` on it.
 const externalObj = {color: "red"};
 const obj = {prop1: 1, prop2: externalObj};
-const deepCopy = JSON.parse(JSON.stringify(obj));
+const deepCopy = JSON.parse(JSON.stringify(obj)); // ⚠️ works ONLY if we don't need to clone functions nor `undefined` values. JSON will ignore all functions and undefined values, so they won't be in the clone!!!
 
 externalObj.color = "blue";
 // deepCopy.prop2.color remains `red`! because `externalObj` was copied by VALUE.
