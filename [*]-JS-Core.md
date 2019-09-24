@@ -7,6 +7,9 @@ Instead, it has to do with how external objects are copied:
 * by **REFERENCE** for **SHALLOW** copy; // that's why it's called shallow, since it's not really a copy
 * by **VALUE** for **DEEP** copy.
 
+![](https://user-images.githubusercontent.com/9762897/65487216-b094f400-dea6-11e9-8fd0-af6e21ba60de.png)
+Src: 
+
 ```javascript
 // SHALLOW COPY
 
@@ -31,7 +34,11 @@ externalObj.color = "blue";
 // deepCopy.prop2.color remains `red`! because `externalObj` was copied by VALUE.
 ```
 
-Inspired from: https://flaviocopes.com/how-to-clone-javascript-object/ 
+Example inspired from: https://flaviocopes.com/how-to-clone-javascript-object/ 
+
+Own properties: 
+Enumerable properties: 
+Prototype aka __proto__: ????
 
 ### How to **shallow** copy? 
 * spread operator `{...}`
