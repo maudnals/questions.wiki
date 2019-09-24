@@ -27,15 +27,14 @@ externalObj.color = "blue";
 
 ```
 
-* If I'm just copying an object where all properties are nested **inline**
 
+### How to **shallow** copy? 
+* spread operator `{...}`
+* Object.assign: `const copyObj = Object.assign({}, originalObj)`;
 
-### What does the spread operator {...} do?
-Only a **shallow** copy. 
-
-### How to deep copy?
-* Option 1: lodash
-* Option 2: `JSON.parse(JSON.stringify(obj2))`
+### How to **deep** copy?
+* Option 1: lodash (`cloneDeep`)
+* Option 2: `JSON.parse(JSON.stringify(obj2))` See official MDN doc: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign#Deep_Clone
 
 ## JSON  
 ### Def 
