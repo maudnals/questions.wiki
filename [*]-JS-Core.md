@@ -2,7 +2,20 @@
 
 ### What is a shallow vs a deep object copy?
 It has nothing to do with the levels of nesting - they will always be copied.
-Instead, it has to do with how external objects are referenced.
+Instead, it has to do with how external objects are copied: by **reference** for shallow copy, and by **value** for deep copy.
+
+```javascript
+// aside: note that we can edit externalObj even though it's a `const`, since we haven't called `Object.freeze` on it.
+
+// shallow copy
+const externalObj = {color: "red"};
+const obj = {prop1: 1, prop2: externalObj};
+const shallowCopy = {...obj};
+externalObj.color = "blue";
+// shallowCopy.prop2.color also becomes `blue`! because `externalObj` was copied by REFERENCE.
+
+// deep copy
+```
 
 * If I'm just copying an object where all properties are nested **inline**
 
