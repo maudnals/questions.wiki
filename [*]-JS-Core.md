@@ -38,12 +38,8 @@ externalObj.color = "blue";
 
 Example inspired from: https://flaviocopes.com/how-to-clone-javascript-object/ 
 
-Own properties: 
-Enumerable properties: 
-Prototype aka __proto__: ????
-
 ### How to **shallow** copy? 
-* spread operator `{...}`. Note 1: the spread operator will spread all **enumerable**, **own** properties of one object to another object. Note 2: spread's best use cases are shallow copy and merging objects. 
+* spread operator `{...}`. Note 1: the spread operator will spread all **enumerable**, **own** properties of one object to another object. Aka the prototype chain won't be consulted. Note 2: spread's best use cases are shallow copy and merging objects. 
 * Object.assign: `const copyObj = Object.assign({}, originalObj)`;
 
 What is an enumerable (`isPropertyEnumerable`), own property (`hasOwnProperty`)? 
@@ -58,7 +54,7 @@ obj.hasOwnProperty('prop1')); // true
 obj.hasOwnProperty('toString')); // false
 ```
 
---> see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Enumerability_and_ownership_of_properties and ++++ https://developer.mozilla.org/en-US/docs/Web/JavaScript/Enumerability_and_ownership_of_properties#Detection_Table
+--> see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Enumerability_and_ownership_of_properties and ++++ https://developer.mozilla.org/en-US/docs/Web/JavaScript/Enumerability_and_ownership_of_properties#Detection_Table and https://codeburst.io/master-javascripts-object-spread-operator-3803430e99aa 
 
 ### How to **deep** copy?
 * Option 1: `JSON.parse(JSON.stringify(obj2))` !!! ONLY for enumerable properties (NO functions, also not `undefined`). See official MDN doc: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign#Deep_Clone
