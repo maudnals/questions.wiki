@@ -47,24 +47,28 @@ Prototype aka __proto__: ????
 * Object.assign: `const copyObj = Object.assign({}, originalObj)`;
 
 ### How to **deep** copy?
-* Option 1: lodash (`cloneDeep`)
-* Option 2: `JSON.parse(JSON.stringify(obj2))` !!! ONLY for enumerable properties (NO functions, also not `undefined`). See official MDN doc: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign#Deep_Clone 
-* Option 3: 
+* Option 1: `JSON.parse(JSON.stringify(obj2))` !!! ONLY for enumerable properties (NO functions, also not `undefined`). See official MDN doc: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign#Deep_Clone
+* Option 2: lodash (`cloneDeep`) 
+* Option 3: native JS: 
 ```javascript
-function copy(obj) {
+function deepClone(obj) {
   if (!obj) {
     return obj;
   }
-  let v;
-  let objCopy = Array.isArray(obj) ? [] : {};
+  let clone = Array.isArray(obj) ? [] : {};
   for (const k in obj) {
     v = obj[k];
-    objCopy[k] = (v === null) ? null : (typeof v === "object") ? copy(v) : v // because typeof null is object
+    clone[k] = (v === null) ? null : (typeof v === "object") ? deepClone(v) : v // because typeof null is object
   }
-  return objCopy;
+  return clone;
 }
 ```
+
 Src: https://stackoverflow.com/questions/4459928/how-to-deep-clone-in-javascript 
+
+
+### Why is shallow copy the default? 
+Because it's more efficient memory-wise. JS is garbage-collected so memory savings are always welcome.
 
 ## JSON  
 ### Def 
