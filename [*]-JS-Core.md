@@ -2,31 +2,36 @@
 
 ### What is a shallow vs a deep object copy?
 It has nothing to do with the levels of nesting - they will always be copied.
-Instead, it has to do with how external objects are copied: by **reference** for shallow copy, and by **value** for deep copy.
+Instead, it has to do with how external objects are copied:
+ 
+* by **REFERENCE** for **SHALLOW** copy; // that's why it's called shallow, since it's not really a copy
+* by **VALUE** for **DEEP** copy.
 
 ```javascript
-// aside: note that we can edit externalObj even though it's a `const`, since we haven't called `Object.freeze` on it.
+// SHALLOW COPY
 
-// shallow copy
+// aside: note that we can edit externalObj even though it's a `const`, since we haven't called `Object.freeze` on it.
 const externalObj = {color: "red"};
 const obj = {prop1: 1, prop2: externalObj};
 const shallowCopy = {...obj};
+
 externalObj.color = "blue";
 // shallowCopy.prop2.color also becomes `blue`! because `externalObj` was copied by REFERENCE.
 ```
 
 ```javascript
-// aside: note that we can edit externalObj even though it's a `const`, since we haven't called `Object.freeze` on it.
+// DEEP COPY
 
-// deep copy
+// aside: note that we can edit externalObj even though it's a `const`, since we haven't called `Object.freeze` on it.
 const externalObj = {color: "red"};
 const obj = {prop1: 1, prop2: externalObj};
 const deepCopy = JSON.parse(JSON.stringify(obj));
+
 externalObj.color = "blue";
 // deepCopy.prop2.color remains `red`! because `externalObj` was copied by VALUE.
-
 ```
 
+Inspired from: https://flaviocopes.com/how-to-clone-javascript-object/ 
 
 ### How to **shallow** copy? 
 * spread operator `{...}`
