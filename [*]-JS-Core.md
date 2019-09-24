@@ -1,14 +1,16 @@
 ## Clone deep vs clone shallow
 
-### What is a shallow copy?
+### What is a shallow vs a deep object copy?
 It has nothing to do with the levels of nesting - they will always be copied.
 Instead, it has to do with how external objects are referenced.
 
-### What does the spread operator do?
-In JS, the spread operator only does a **shallow** copy. 
 * If I'm just copying an object where all properties are nested **inline**
 
-### How to deep clone?
+
+### What does the spread operator {...} do?
+Only a **shallow** copy. 
+
+### How to deep copy?
 * Option 1: lodash
 * Option 2: `JSON.parse(JSON.stringify(obj2))`
 
