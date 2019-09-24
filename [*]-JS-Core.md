@@ -43,8 +43,22 @@ Enumerable properties:
 Prototype aka __proto__: ????
 
 ### How to **shallow** copy? 
-* spread operator `{...}`
+* spread operator `{...}`. Note 1: the spread operator will spread all **enumerable**, **own** properties of one object to another object. Note 2: spread's best use cases are shallow copy and merging objects. 
 * Object.assign: `const copyObj = Object.assign({}, originalObj)`;
+
+What is an enumerable (`isPropertyEnumerable`), own property (`hasOwnProperty`)? 
+* enumerable: in general all properties by default, except **symbols** or properties explicitly declared as **not** enumerable. 
+* own properties: all own properties except these that are inherited (coming from __proto__ or anywhere up the prototype chain).
+
+```
+const obj = {a: 1}; 
+// {prop1: "hi", __proto__: {..., toString: ...}}
+
+obj.hasOwnProperty('prop1')); // true
+obj.hasOwnProperty('toString')); // false
+```
+
+--> see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Enumerability_and_ownership_of_properties and ++++ https://developer.mozilla.org/en-US/docs/Web/JavaScript/Enumerability_and_ownership_of_properties#Detection_Table
 
 ### How to **deep** copy?
 * Option 1: `JSON.parse(JSON.stringify(obj2))` !!! ONLY for enumerable properties (NO functions, also not `undefined`). See official MDN doc: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign#Deep_Clone
@@ -327,7 +341,8 @@ Person < Actor < Improvisator < Referee
 * forEach is only for arrays 
 * for.. of is only for special objects  
 * Would be for: see later
-### Good old
+
+++++++ see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Enumerability_and_ownership_of_properties#Detection_Table for differences between enumerators 
 for loop
 ### Loop over keys  
 * Array: N/A
