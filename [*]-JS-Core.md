@@ -1,4 +1,4 @@
-## Clone deep vs clone shallow
+## Shallow vs deep copy
 
 ### What is a shallow vs a deep object copy?
 It has nothing to do with the levels of nesting - they will always be copied.
@@ -39,7 +39,22 @@ Inspired from: https://flaviocopes.com/how-to-clone-javascript-object/
 
 ### How to **deep** copy?
 * Option 1: lodash (`cloneDeep`)
-* Option 2: `JSON.parse(JSON.stringify(obj2))` See official MDN doc: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign#Deep_Clone
+* Option 2: `JSON.parse(JSON.stringify(obj2))` !!! See official MDN doc: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign#Deep_Clone 
+# Option 3: 
+```javascript
+function copy(obj) {
+  if (!obj) {
+    return obj;
+  }
+  let v;
+  let objCopy = Array.isArray(obj) ? [] : {};
+  for (const k in obj) {
+    v = obj[k];
+    objCopy[k] = (v === null) ? null : (typeof v === "object") ? copy(v) : v // because typeof null is object
+  }
+  return objCopy;
+}
+```
 
 ## JSON  
 ### Def 
