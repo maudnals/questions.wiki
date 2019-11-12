@@ -1,5 +1,21 @@
 ## Shallow vs deep copy
 
+
+### Conditionally add a member to an object?
+```javascript
+const a = {
+   ...(someCondition? {b: 5}: {} )
+}
+```
+
+NB: spread is a shorthand for `Object.assign`
+
+### Filter out undefined values out of object?
+```javascript
+.map.filter(x => x ? x : false) TODO
+```
+
+
 ### What is a shallow vs a deep object copy?
 It has nothing to do with the levels of nesting - they will always be copied.
 Instead, it has to do with how external objects are copied:
