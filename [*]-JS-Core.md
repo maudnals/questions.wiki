@@ -1,6 +1,3 @@
-## Shallow vs deep copy
-
-
 ### Conditionally add a member to an object?
 ```javascript
 const a = {
@@ -15,6 +12,7 @@ NB: spread is a shorthand for `Object.assign`
 .map.filter(x => x ? x : false) TODO
 ```
 
+## Shallow vs deep copy
 
 ### What is a shallow vs a deep object copy?
 It has nothing to do with the levels of nesting - they will always be copied.
