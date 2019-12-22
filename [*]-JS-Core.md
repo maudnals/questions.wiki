@@ -9,7 +9,7 @@ NB: spread is a shorthand for `Object.assign`
 
 ### Filter out undefined values out of object?
 ```javascript
-.map.filter(x => x ? x : false) TODO
+Object.keys(obj).reduce((acc, c) => ({...acc, ...(obj[c] === undefined ? {} : {[c]: obj[c]} ) }), {})
 ```
 
 ## Shallow vs deep copy
