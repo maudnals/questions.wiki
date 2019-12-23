@@ -1,3 +1,13 @@
+### Object freeze
+```javascript
+const obj1 = {name: "banana"}
+obj1.name = "orange" // ok
+obj1 = {name: "orange"} // TypeError: Assignment to constant variable
+
+const obj2 = Object.freeze({name: "banana"})
+obj2.name = "orange" // ok no throw, but actually unchanged
+```
+
 ### Conditionally add a member to an object?
 ```javascript
 const a = {
