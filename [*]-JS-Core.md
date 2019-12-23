@@ -15,7 +15,8 @@ const a = {
 }
 ```
 
-NB: spread is a shorthand for `Object.assign`
+### spread is a shorthand for...
+Answer: `Object.assign`
 
 ### Filter out undefined values out of object?
 ```javascript
