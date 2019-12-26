@@ -8,7 +8,7 @@ const obj2 = Object.freeze({name: "banana"})
 obj2.name = "orange" // ok no throw, but actually unchanged
 ```
 
-# Cookbook: objects
+# Objects: cookbook
 
 ### Conditionally add a member to an object
 ```javascript
@@ -24,10 +24,11 @@ Object.keys(obj).reduce((acc, c) => ({...acc, ...(obj[c] === undefined ? {} : {[
 
 # Spread and Rest
 
-### `spread` is a shorthand for
-Answer: `Object.assign`
+### `spread` 
+Shorthand for `Object.assign`.
+Only consider own (= not inherited) enumerable properties.  
 
-### what is `rest`
+### `rest`
 The rest **PARAMETER** syntax allows us to represent an indefinite number of arguments as an array.  
 ```javascript  
 function(...args) {
@@ -231,7 +232,7 @@ for (var i...
 
  
 
-## Error types 
+# Error types 
 * ReferenceError  
 Example:  
 ```javascript  
@@ -250,7 +251,7 @@ a = 5;
 
 And others like range
 
-## OOP 
+# Objects: OOP 
 
 ### Object.create vs Object.assign  
 `Object.create(proto)` // usually one argument. Creates a new object, using an existing object as the prototype of the newly created object.   
@@ -376,7 +377,7 @@ class Mage extends Character (super(name)):
 Person < Actor < Improvisator < Referee
 ```
 
-## Iterators   
+# Iterators   
 * Order matters => use good old for loop; otherwise: anything else.   
 * forEach is only for arrays 
 * for.. of is only for special objects  
@@ -426,13 +427,15 @@ forEach gives VALUES. for..of is for ENTRIES.
 * Map: `forEach` (value) or `for... of` ([key, value]) !! NO Object.entries
 
 
-## Variables
+# Variables
 
 ### `let` vs `var`?
 * `var` is function scope 
 * `let` and `const` are block scope (curly brackets)
 
-## Types
+### Shadowing ?
+
+# Types
 
 ### What are the two big types in JS? 
 * Primitive types: passed by value // null, undefined, Boolean, Number, String, Symbol
@@ -443,7 +446,7 @@ forEach gives VALUES. for..of is for ENTRIES.
 To avoid:  
  `typeof bar === "object" && bar`
 
-## Math
+# Math
 
 ### What does Math.random() return?
 A number between 0 and 1 
@@ -453,13 +456,10 @@ A number between 0 and 1
 min + Math.random() * (max - min); 
 ```
 
+### How to compute the min/max of an array of numbers?
+`Math.min(...array1));` 
 
-
-## Variables
-
-Shadowing ?
-
-## Loops
+# Loops
 
 * for loop: if I KNOW the NUMBER OF ITERATIONS and/or INCREMENTING variable (e.g. for array indexes)
 * while loop: if I don't know the number of iterations
@@ -483,7 +483,7 @@ while(!done);
 
 # Strings   
 
-Methods:  
+### Methods
 * substring(indexStart[, indexEnd]) i.e. like array slice (substr is legacy) 
 * includes
 * indexOf
@@ -491,9 +491,17 @@ Methods:
 * lastIndexOf
 * search(regex) 
 
+### How to get all letters from a string separately?  
+`.split('')` = array
+Then  
+`.join('')`
+
 # Regex basics
 
 # Objects 
+
+### Object spread? 
+{...post, author: "anna"}
 
 ### Objects equality
 Json stringify
@@ -518,6 +526,11 @@ obj.f2() // obj
 ``` 
 
 For an ES6 class it's ok, though!!
+
+### How to destructure an object and rename simultaneously?
+```javascript 
+const { item: prevItem } = prevProps;
+```
 
 # Arrays
 ### List some array functions and these that mutate
@@ -574,11 +587,6 @@ Need to set it manually.
     });
 ``` 
 
-
-
-### How to safely copy an array (or an object)?  
-Use spread `...` (or `slice()`).
-
 ### How to merge two arrays?
 Use spread `...` (or `concat()`). Both are NOT MUTATIVE.
 
@@ -590,6 +598,10 @@ myFunc(...args) { // rest (!== spread)
 ```
 (Old: var [a] = Array.from(arguments))
 
+# Objects and arrays: shared methods
+
+### How to safely copy an array (or an object)?  
+Use spread `...` (or `slice()`).
 
 ### How to transform an array into an object?   
 2 ways:  
@@ -603,23 +615,10 @@ x = [1,2,3]
 Object.assign({}, ['a', 'b', 'c']) 
 ```  
 Spread is static vs assign is dynamic. 
-Using object spread, null values are silently spread to nothing. 
+Using object spread, `null` values are silently spread to nothing. 
 
-### Do spread and Object.assign() only consider own enumerable properties?  
-Yes, operations ignore all inherited properties and all non-enumerable own properties. 
-
-### How to destructure an object and rename simultaneously?
-```javascript 
-const { item: prevItem } = prevProps;
-```
-
-### How to compute the min/max of an array of numbers?
-`Math.min(...array1));` 
-
-### How to get all letters from a string separately?  
-`.split('')` 
-Then  
-`.join()`
+### Take a subarray? 
+Immutable: slice() 
 
 ### How to remove an item from an array?  
 * Mutative:   
@@ -628,12 +627,6 @@ Use `arr.splice(itemIndex, 1)`.
  * Immutable approach:   
 Copy the array first with `arrCopy = [...arr]`. (or `arrCopy = arr.slice()`)  
 
-### Take a subarray? 
-Immutable: slice() 
-
-### Object spread? 
-{...post, author: "anna"}
-
 ### Useful array/object methods (esp.for react)?   
 * `Object.entries(obj)`  
 * `Object.keys(obj)`  
@@ -641,7 +634,7 @@ Immutable: slice()
 * `.reduce((accumulator, currentItem) => {}, startValue)` ! the reducer should return something! 
 
 ### How to access the index in a map function?
-map(x, index) : index comes out of the box
+`map(x, index)`: index comes out of the box
 
 # ES6 classes  
 
@@ -946,7 +939,7 @@ Animal_f.prototype.jump = function() {
 ```
 
 
-## Misc syntax
+# Misc syntax
 
 ### How to fix a 2.000001?   
 Use `toFixed(2)`.  
@@ -984,7 +977,7 @@ function getFirstBlockOfColor(blocks, color) {
   } 
 ``` 
 
-## Async JS 
+# Async JS 
 
 
 up until recently (ES6), JavaScript itself has actually never had any direct notion of asynchrony built into it.
