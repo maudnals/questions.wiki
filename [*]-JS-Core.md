@@ -8,6 +8,8 @@ const obj2 = Object.freeze({name: "banana"})
 obj2.name = "orange" // ok no throw, but actually unchanged
 ```
 
+# Cookbook: objects
+
 ### Conditionally add a member to an object?
 ```javascript
 const a = {
@@ -15,7 +17,9 @@ const a = {
 }
 ```
 
-### spread is a shorthand for...
+# Spread and Rest
+
+### `spread` is a shorthand for
 Answer: `Object.assign`
 
 ### Filter out undefined values out of object?
