@@ -173,7 +173,7 @@ function(...args) {
 
 ## `this` in arrow function
 `this` in arrow function is the same as the `this` in the **LEXICALLY enclosing function**, i.e. at write time.  
-With normal functions and prior to arrow functions, this depended on how the function was called!!!  
+With normal functions and prior to arrow functions, this depended on how the function was called!  
 ```javascript 
 function makeObj() {
             const obj = {
@@ -194,12 +194,23 @@ obj2.sayName(); // {id: "this"}, undefined
 
 
 
-## ES19 new features  
+## ES19/20 new features  
 * Array.prototype.{flat,flatMap} (flatMap = map() followed by flat())
 * Object.fromEntries // not available yet!!
 * String.prototype.{trimStart,trimEnd}
 * Symbol.prototype.description
 * Array.prototype.sort() is now required to be stable (ECMAScript spec)  
+* Optional chaining
+```javascript
+const adventurer = {
+  name: 'Alice',
+  cat: {
+    name: 'Dinah'
+  }
+};
+const dogName = adventurer.dog?.name;
+console.log(dogName);
+```
 
 ## Scope   
 
