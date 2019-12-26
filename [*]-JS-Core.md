@@ -1,17 +1,3 @@
-# Objects: cookbook
-
-### Conditionally add a member to an object
-```javascript
-const a = {
-   ...(someCondition? {b: 5}: {} )
-}
-```
-
-### Filter out undefined values out of an object
-```javascript
-Object.keys(obj).reduce((acc, c) => ({...acc, ...(obj[c] === undefined ? {} : {[c]: obj[c]} ) }), {})
-```
-
 # Spread and Rest
 
 ### `spread` 
@@ -25,8 +11,21 @@ function(...args) {
    args.map(...)
 }
 ``` 
-
 ### `rest` PARAMETER vs `spread` OPERATOR
+
+# Objects: cookbook
+
+### Conditionally add a member to an object
+```javascript
+const a = {
+   ...(someCondition? {b: 5}: {} )
+}
+```
+
+### Filter out undefined values out of an object
+```javascript
+Object.keys(obj).reduce((acc, c) => ({...acc, ...(obj[c] === undefined ? {} : {[c]: obj[c]} ) }), {})
+```
 
 # Objects: mutability and copy
 ### Object freeze
@@ -117,7 +116,6 @@ function deepClone(obj) {
 
 Src: https://stackoverflow.com/questions/4459928/how-to-deep-clone-in-javascript 
 
-
 #### Why is shallow copy the default? 
 Because it's more efficient memory-wise. JS is garbage-collected so memory savings are always welcome.
 
@@ -134,8 +132,8 @@ JSON exists as a string. Usage flow:
 * When transmit data across a network: use JSON since it's a string 
 * When need to access this data: convert to a native JS object
 
+### JSON methods
 
-### JSON methods  
 JS provides a global JSON object that has methods available for converting between JS and JSON.   
 * `JSON.stringify()`: JS --> JSON string
 ```javascript 
@@ -147,7 +145,8 @@ const x = JSON.stringify(obj); // `{"name":"Maud","age":133}`
 JSON.parse(x); // {name: "Maud", age: 133}
 ```
 
-### JSON object vs JS objects   
+### JSON object vs JS objects
+  
 * Keys: any valid string, must be **quoted** // unlike JS
 * Values: strings, numbers, boolean, null, objects, arrays aka can be easily nested. 
   * **No functions**: JSON is purely a data format. // unlike JS
@@ -177,26 +176,7 @@ canCreatePublicBot ? true : displayUnavailableOptions // bad
 canCreatePublicBot || displayUnavailableOptions // good
 ```
 
-# ES19/20 new features
-  
-* Array.prototype.{flat,flatMap} (flatMap = map() followed by flat())
-* Object.fromEntries // not available yet!!
-* String.prototype.{trimStart,trimEnd}
-* Symbol.prototype.description
-* Array.prototype.sort() is now required to be stable (ECMAScript spec)  
-* Optional chaining
-```javascript
-const adventurer = {
-  name: 'Alice',
-  cat: {
-    name: 'Dinah'
-  }
-};
-const dogName = adventurer.dog?.name;
-console.log(dogName);
-```
-
-# Variables and scope   
+# Variables and scope 
 
 ### `let` vs `var`?
 * `var` is function scope 
@@ -210,9 +190,10 @@ for (var i...
 * Variables declared with `let` are LOCAL to the statement is there are actually several "i".   
 
 ### Shadowing ?
- 
+todo 
 
 # Error types 
+
 * ReferenceError  
 Example:  
 ```javascript  
@@ -238,7 +219,6 @@ And others like range
 
 `Object.assign({}, ...)` 
 `Object.assign(Object.create(proto), ...)`
-
 
 ### Objects tour
 1. Where everything begins: object literals
@@ -331,7 +311,8 @@ And others like range
 ```
  
 
-### What's the problem with classical inheritance? 
+### What's the problem with classical inheritance?
+ 
 1) It requires us to predict the future.
 ```javascript
 class Character:
@@ -357,15 +338,18 @@ class Mage extends Character (super(name)):
 Person < Actor < Improvisator < Referee
 ```
 
-# Iterators/Loops   
-* Order matters => use good old for loop; otherwise: anything else.   
-* forEach is only for arrays 
-* for.. of is only for special objects  
+# Iterators/Loops
+   
+* If order matters => use good old for loop; otherwise: anything else.   
+* `forEach` is only for arrays 
+* `for.. of` is only for special objects  
 * Would be for: see later
 
 ++++++ see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Enumerability_and_ownership_of_properties#Detection_Table for differences between enumerators 
 for loop
+
 ### Loop over keys  
+
 * Array: N/A
 * Objects: 
 ```javascript 
@@ -376,7 +360,7 @@ Reminder:
 const p3 = Object.assign**(**Object.create(proto), {name: "maud"}**)**;  
 
 But also only for ITERABLE objects (i.e. specials: **Strings, Maps, Sets**):  
-* for .. of  
+* `for .. of`  
 
 
 ### Loop over values
@@ -392,14 +376,16 @@ for loop
 Object.values(obj).forEach()  
 ```
 
-### Loop over both   
+### Loop over both
+   
 * Array: N/A
 * Objects: 
 ```javascript 
 Object.entries(o).forEach(([k, v])) or .map();  // NO __proto__ ppties 
 ```
 
-### String, Set, Map   
+### String, Set, Map
+  
 forEach gives VALUES. for..of is for ENTRIES.
 * for loop 
 * String: `for.. of` or for loop  !! NO forEach
@@ -407,27 +393,27 @@ forEach gives VALUES. for..of is for ENTRIES.
 * Map: `forEach` (value) or `for... of` ([key, value]) !! NO Object.entries
 
 ## foreach vs. ... vs each vs .........
+todo
 
-# `this` in arrow function
-`this` in arrow function is the same as the `this` in the **LEXICALLY enclosing function**, i.e. at write time.  
-With normal functions and prior to arrow functions, this depended on how the function was called!  
-```javascript 
-function makeObj() {
-            const obj = {
-            name: "maud",
-            sayName: () => { console.log(this); console.log(this.name);}
-        };
-        return obj;
-    } 
-const obj1 = makeObj(); 
-obj1.sayName(); // Window, undefined  
+### When to use for vs. while?
 
+* for loop: if I KNOW the NUMBER OF ITERATIONS and/or INCREMENTING variable (e.g. for array indexes)
+* while loop: if I don't know the number of iterations
 
-const myThis = {id: "this"};   
-const makeObj2 = makeObj.bind(myThis);  
-const obj2 = makeObj2(); 
-obj2.sayName(); // {id: "this"}, undefined  
-``` 
+### How to do something at least once?
+```javascript
+do
+{
+    //Some code here
+}
+while(!done);
+```
+(vs ```javascript
+while(!done)
+{
+    //Some code goes here
+}
+```)
 
 # Types
 
@@ -453,27 +439,6 @@ min + Math.random() * (max - min);
 ### How to compute the min/max of an array of numbers?
 `Math.min(...array1));` 
 
-# Loops
-
-* for loop: if I KNOW the NUMBER OF ITERATIONS and/or INCREMENTING variable (e.g. for array indexes)
-* while loop: if I don't know the number of iterations
-
-### How to do something at least once with a while?
-```javascript
-while(!done)
-{
-    //Some code goes here
-}
-```
-
-vs. do once at least:
-```javascript
-do
-{
-    //Some code here
-}
-while(!done);
-```
 
 # Strings   
 
@@ -773,7 +738,7 @@ The body of a class is executed in strict mode, i.e.:
 * some otherwise silent errors will be thrown 
 * certain keywords are reserved for future versions of ECMAScript.
 
-## Functions
+# Functions
 
 ### function declaration vs function expression  
 ```javascript 
@@ -789,7 +754,26 @@ const add = function (num1, num2) {
 ``` 
 Difference: the second one won't get hoisted.
 
-### Arrow function vs normal function 
+### Arrow function: `this` in arrow function
+`this` in arrow function is the same as the `this` in the **LEXICALLY enclosing function**, i.e. at write time.  
+With normal functions and prior to arrow functions, this depended on how the function was called!  
+```javascript 
+function makeObj() {
+            const obj = {
+            name: "maud",
+            sayName: () => { console.log(this); console.log(this.name);}
+        };
+        return obj;
+    } 
+const obj1 = makeObj(); 
+obj1.sayName(); // Window, undefined  
+
+
+const myThis = {id: "this"};   
+const makeObj2 = makeObj.bind(myThis);  
+const obj2 = makeObj2(); 
+obj2.sayName(); // {id: "this"}, undefined  
+``` 
 
 ### Arrow function gotchas 
 * In objects: see object paragraph
@@ -813,6 +797,9 @@ const canvasToCanvasData = canvas =>
 `// canvasToCanvasData is not a function`
 Because ES6 function expressions are not hoisted.  
 Fix: Either transform `canvasToCanvasData` into a classical function, or move it to the top of the file. 
+
+### What happens when writing an arrow function on one line (or at least the opening parenthesis on the same line)?
+The return statement can be omitted. But an object is returned it must be wrapped in `()`
 
 ### Closure use cases?   
 * Function factory 
@@ -953,9 +940,6 @@ The optional break statement associated with each case label ensures that the pr
 
 ### What to be careful about in a switch statement?
 Variables are not scoped to the case.
- 
-### What happens when writing an arrow function on one line (or at least the opening parenthesis on the same line)?
-The return statement can be omitted.
 
 ### How to properly return?
 
@@ -1134,6 +1118,24 @@ async function printUser() {
 }  
 ```
 
-
-## node
+# node
 node.js is a JavaScript runtime designed to run on the server.
+
+# ES19/20 new features
+  
+* Array.prototype.{flat,flatMap} (flatMap = map() followed by flat())
+* Object.fromEntries // not available yet!!
+* String.prototype.{trimStart,trimEnd}
+* Symbol.prototype.description
+* Array.prototype.sort() is now required to be stable (ECMAScript spec)  
+* Optional chaining
+```javascript
+const adventurer = {
+  name: 'Alice',
+  cat: {
+    name: 'Dinah'
+  }
+};
+const dogName = adventurer.dog?.name;
+console.log(dogName);
+```
