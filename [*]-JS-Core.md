@@ -13,6 +13,40 @@ function(...args) {
 ``` 
 ### `rest` PARAMETER vs `spread` OPERATOR
 
+# Objects: basics 
+
+### Object spread? 
+{...post, author: "anna"}
+
+### Objects equality
+Json stringify
+
+### Object method definitions
+!! Don't use arrow function for object methods. 
+If we do: the object method will have the same this as its enclosing function. But the enclosing function is no function at all i.e. the global function (called just like that, standalone - so its `this`
+is the global object!!) i.e.: "Window" in a browser (and an empty object {} in node).  
+Instead, we want the object's this to refer to x when methods are called as such: `x.meth()`.  
+
+```javascript
+const obj = {
+    f1: () => { console.log(this) },
+    f2: function() {
+        console.log(this)
+    }
+}
+
+obj.f1() // window 
+obj.f2() // obj
+
+``` 
+
+For an ES6 class it's ok, though!!
+
+### How to destructure an object and rename simultaneously?
+```javascript 
+const { item: prevItem } = prevProps;
+```
+
 # Objects: cookbook
 
 ### Conditionally add a member to an object
@@ -28,7 +62,9 @@ Object.keys(obj).reduce((acc, c) => ({...acc, ...(obj[c] === undefined ? {} : {[
 ```
 
 # Objects: mutability and copy
+
 ### Object freeze
+
 ```javascript
 const obj1 = {name: "banana"}
 obj1.name = "orange" // ok
@@ -157,60 +193,9 @@ NB: a single string or number is a valid JSON object.
 
 Sources: https://medium.com/techtrument/javascript-object-vs-json-117965ea3dea, https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON, https://medium.com/techtrument/javascript-object-vs-json-117965ea3dea
 
-### Flavors  
+### Flavors
+  
 JSON string: ""  
-
-# Booleans
-
-### What does `true && "hi"` return? 
-"hi"
-
-### Rewrite
-When output must be FALSE when ONE of them is TRUE, use &&:
-```javascript 
-public: willBotBeSwitchedToPrivate ? false : isBotPublic // bad
-public: isBotPublic && !willBotBeSwitchedToPrivate // good  
-
-
-canCreatePublicBot ? true : displayUnavailableOptions // bad
-canCreatePublicBot || displayUnavailableOptions // good
-```
-
-# Variables and scope 
-
-### `let` vs `var`?
-* `var` is function scope 
-* `let` and `const` are block scope (curly brackets)
-
-### `let` vs `var` in a `for` loop?   
-```javascript 
-for (var i...
-```
-* Variables declared with `var` are NOT local to the loop, i.e. they are in the same scope the for loop is in.  
-* Variables declared with `let` are LOCAL to the statement is there are actually several "i".   
-
-### Shadowing ?
-todo 
-
-# Error types 
-
-* ReferenceError  
-Example:  
-```javascript  
-myFunc();   
-const myFunc = () => ...;   
-// ReferenceError: myFunc is not defined 
-```
-* TypeError 
-```javascript  
-const a = 4;
-a = 5;  
-// TypeError: Assignment to constant variable
-``` 
-
-* SyntaxError	A syntax error has occurred
-
-And others like range
 
 # Objects: OOP 
 
@@ -338,6 +323,57 @@ class Mage extends Character (super(name)):
 Person < Actor < Improvisator < Referee
 ```
 
+# Booleans
+
+### What does `true && "hi"` return? 
+"hi"
+
+### Rewrite
+When output must be FALSE when ONE of them is TRUE, use &&:
+```javascript 
+public: willBotBeSwitchedToPrivate ? false : isBotPublic // bad
+public: isBotPublic && !willBotBeSwitchedToPrivate // good  
+
+canCreatePublicBot ? true : displayUnavailableOptions // bad
+canCreatePublicBot || displayUnavailableOptions // good
+```
+
+# Variables and scope 
+
+### `let` vs `var`?
+* `var` is function scope 
+* `let` and `const` are block scope (curly brackets)
+
+### `let` vs `var` in a `for` loop?   
+```javascript 
+for (var i...
+```
+* Variables declared with `var` are NOT local to the loop, i.e. they are in the same scope the for loop is in.  
+* Variables declared with `let` are LOCAL to the statement is there are actually several "i".   
+
+### Shadowing ?
+todo 
+
+# Error types 
+
+* ReferenceError  
+Example:  
+```javascript  
+myFunc();   
+const myFunc = () => ...;   
+// ReferenceError: myFunc is not defined 
+```
+* TypeError 
+```javascript  
+const a = 4;
+a = 5;  
+// TypeError: Assignment to constant variable
+``` 
+
+* SyntaxError	A syntax error has occurred
+
+And others like range
+
 # Iterators/Loops
    
 * If order matters => use good old for loop; otherwise: anything else.   
@@ -408,12 +444,11 @@ do
 }
 while(!done);
 ```
-(vs ```javascript
+(vs
 while(!done)
 {
     //Some code goes here
-}
-```)
+})
 
 # Types
 
@@ -439,7 +474,6 @@ min + Math.random() * (max - min);
 ### How to compute the min/max of an array of numbers?
 `Math.min(...array1));` 
 
-
 # Strings   
 
 ### Methods
@@ -456,40 +490,7 @@ Then
 `.join('')`
 
 # Regex basics
-
-# Objects 
-
-### Object spread? 
-{...post, author: "anna"}
-
-### Objects equality
-Json stringify
-
-### Object method definitions
-!! Don't use arrow function for object methods. 
-If we do: the object method will have the same this as its enclosing function. But the enclosing function is no function at all i.e. the global function (called just like that, standalone - so its `this`
-is the global object!!) i.e.: "Window" in a browser (and an empty object {} in node).  
-Instead, we want the object's this to refer to x when methods are called as such: `x.meth()`.  
-
-```javascript
-const obj = {
-    f1: () => { console.log(this) },
-    f2: function() {
-        console.log(this)
-    }
-}
-
-obj.f1() // window 
-obj.f2() // obj
-
-``` 
-
-For an ES6 class it's ok, though!!
-
-### How to destructure an object and rename simultaneously?
-```javascript 
-const { item: prevItem } = prevProps;
-```
+todo
 
 # Arrays
 ### List some array functions and these that mutate
