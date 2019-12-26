@@ -1,13 +1,3 @@
-### Object freeze
-```javascript
-const obj1 = {name: "banana"}
-obj1.name = "orange" // ok
-obj1 = {name: "orange"} // TypeError: Assignment to constant variable
-
-const obj2 = Object.freeze({name: "banana"})
-obj2.name = "orange" // ok no throw, but actually unchanged
-```
-
 # Objects: cookbook
 
 ### Conditionally add a member to an object
@@ -38,9 +28,20 @@ function(...args) {
 
 ### `rest` PARAMETER vs `spread` OPERATOR
 
-## Shallow vs deep copy
+# Objects: mutability and copy
+### Object freeze
+```javascript
+const obj1 = {name: "banana"}
+obj1.name = "orange" // ok
+obj1 = {name: "orange"} // TypeError: Assignment to constant variable
 
-### What is a shallow vs a deep object copy?
+const obj2 = Object.freeze({name: "banana"})
+obj2.name = "orange" // ok no throw, but actually unchanged
+```
+
+### Shallow vs deep copy
+
+#### What is a shallow vs a deep object copy
 It has nothing to do with the levels of nesting - they will always be copied.
 Instead, it has to do with how external objects are copied:
  
@@ -78,7 +79,7 @@ externalObj.color = "blue";
 
 Example inspired from: https://flaviocopes.com/how-to-clone-javascript-object/ 
 
-### How to **shallow** copy? 
+#### How to **shallow** copy? 
 * spread operator `{...}`. Note 1: the spread operator will spread all **enumerable**, **own** properties of one object to another object. Aka the prototype chain won't be consulted. Note 2: spread's best use cases are shallow copy and merging objects. 
 * Object.assign: `const copyObj = Object.assign({}, originalObj)`;
 
@@ -96,7 +97,7 @@ obj.hasOwnProperty('toString')); // false
 
 --> see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Enumerability_and_ownership_of_properties and ++++ https://developer.mozilla.org/en-US/docs/Web/JavaScript/Enumerability_and_ownership_of_properties#Detection_Table and https://codeburst.io/master-javascripts-object-spread-operator-3803430e99aa 
 
-### How to **deep** copy?
+#### How to **deep** copy?
 * Option 1: `JSON.parse(JSON.stringify(obj2))` !!! ONLY for enumerable properties (NO functions, also not `undefined`). See official MDN doc: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign#Deep_Clone
 * Option 2: lodash (`cloneDeep`) 
 * Option 3: native JS: 
@@ -117,10 +118,10 @@ function deepClone(obj) {
 Src: https://stackoverflow.com/questions/4459928/how-to-deep-clone-in-javascript 
 
 
-### Why is shallow copy the default? 
+#### Why is shallow copy the default? 
 Because it's more efficient memory-wise. JS is garbage-collected so memory savings are always welcome.
 
-## JSON  
+# JSON  
 ### Def 
 JSON = JavaScript Object Notation  
 JSON is a **text format used for serializing elements**, aka share data between clients and servers. (Serialization is the process of turning an object in memory into a stream of bytes so you can do stuff like store it on disk or send it over the network. Deserialization is the reverse process: turning a stream of bytes into an object in memory).    
@@ -160,8 +161,6 @@ Sources: https://medium.com/techtrument/javascript-object-vs-json-117965ea3dea, 
 ### Flavors  
 JSON string: ""  
 
-## foreach vs . ... vs each vs .........
-
 # Booleans
 
 ### What does `true && "hi"` return? 
@@ -178,32 +177,8 @@ canCreatePublicBot ? true : displayUnavailableOptions // bad
 canCreatePublicBot || displayUnavailableOptions // good
 ```
 
-
-
-## `this` in arrow function
-`this` in arrow function is the same as the `this` in the **LEXICALLY enclosing function**, i.e. at write time.  
-With normal functions and prior to arrow functions, this depended on how the function was called!  
-```javascript 
-function makeObj() {
-            const obj = {
-            name: "maud",
-            sayName: () => { console.log(this); console.log(this.name);}
-        };
-        return obj;
-    } 
-const obj1 = makeObj(); 
-obj1.sayName(); // Window, undefined  
-
-
-const myThis = {id: "this"};   
-const makeObj2 = makeObj.bind(myThis);  
-const obj2 = makeObj2(); 
-obj2.sayName(); // {id: "this"}, undefined  
-``` 
-
-
-
-## ES19/20 new features  
+# ES19/20 new features
+  
 * Array.prototype.{flat,flatMap} (flatMap = map() followed by flat())
 * Object.fromEntries // not available yet!!
 * String.prototype.{trimStart,trimEnd}
@@ -221,15 +196,20 @@ const dogName = adventurer.dog?.name;
 console.log(dogName);
 ```
 
-## Scope   
+# Variables and scope   
 
-### Var vs let in a for loop?   
+### `let` vs `var`?
+* `var` is function scope 
+* `let` and `const` are block scope (curly brackets)
+
+### `let` vs `var` in a `for` loop?   
 ```javascript 
 for (var i...
 ```
 * Variables declared with `var` are NOT local to the loop, i.e. they are in the same scope the for loop is in.  
 * Variables declared with `let` are LOCAL to the statement is there are actually several "i".   
 
+### Shadowing ?
  
 
 # Error types 
@@ -377,7 +357,7 @@ class Mage extends Character (super(name)):
 Person < Actor < Improvisator < Referee
 ```
 
-# Iterators   
+# Iterators/Loops   
 * Order matters => use good old for loop; otherwise: anything else.   
 * forEach is only for arrays 
 * for.. of is only for special objects  
@@ -426,14 +406,28 @@ forEach gives VALUES. for..of is for ENTRIES.
 * Set: `forEach` or `for.. of` or for loop
 * Map: `forEach` (value) or `for... of` ([key, value]) !! NO Object.entries
 
+## foreach vs. ... vs each vs .........
 
-# Variables
+# `this` in arrow function
+`this` in arrow function is the same as the `this` in the **LEXICALLY enclosing function**, i.e. at write time.  
+With normal functions and prior to arrow functions, this depended on how the function was called!  
+```javascript 
+function makeObj() {
+            const obj = {
+            name: "maud",
+            sayName: () => { console.log(this); console.log(this.name);}
+        };
+        return obj;
+    } 
+const obj1 = makeObj(); 
+obj1.sayName(); // Window, undefined  
 
-### `let` vs `var`?
-* `var` is function scope 
-* `let` and `const` are block scope (curly brackets)
 
-### Shadowing ?
+const myThis = {id: "this"};   
+const makeObj2 = makeObj.bind(myThis);  
+const obj2 = makeObj2(); 
+obj2.sayName(); // {id: "this"}, undefined  
+``` 
 
 # Types
 
