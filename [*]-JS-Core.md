@@ -10,11 +10,16 @@ obj2.name = "orange" // ok no throw, but actually unchanged
 
 # Cookbook: objects
 
-### Conditionally add a member to an object?
+### Conditionally add a member to an object
 ```javascript
 const a = {
    ...(someCondition? {b: 5}: {} )
 }
+```
+
+### Filter out undefined values out of an object
+```javascript
+Object.keys(obj).reduce((acc, c) => ({...acc, ...(obj[c] === undefined ? {} : {[c]: obj[c]} ) }), {})
 ```
 
 # Spread and Rest
@@ -22,10 +27,15 @@ const a = {
 ### `spread` is a shorthand for
 Answer: `Object.assign`
 
-### Filter out undefined values out of object?
-```javascript
-Object.keys(obj).reduce((acc, c) => ({...acc, ...(obj[c] === undefined ? {} : {[c]: obj[c]} ) }), {})
-```
+### what is `rest`
+The rest **PARAMETER** syntax allows us to represent an indefinite number of arguments as an array.  
+```javascript  
+function(...args) {
+   args.map(...)
+}
+``` 
+
+### `rest` PARAMETER vs `spread` OPERATOR
 
 ## Shallow vs deep copy
 
@@ -151,7 +161,12 @@ JSON string: ""
 
 ## foreach vs . ... vs each vs .........
 
-## booleans
+# Booleans
+
+### What does `true && "hi"` return? 
+"hi"
+
+### Rewrite
 When output must be FALSE when ONE of them is TRUE, use &&:
 ```javascript 
 public: willBotBeSwitchedToPrivate ? false : isBotPublic // bad
@@ -162,17 +177,6 @@ canCreatePublicBot ? true : displayUnavailableOptions // bad
 canCreatePublicBot || displayUnavailableOptions // good
 ```
 
-
-
-## rest vs spread 
-The rest **PARAMETER** syntax allows us to represent an indefinite number of arguments as an array.  
-```javascript  
-function(...args) {
-   args.map(...)
-}
-``` 
-
-!== spread operator
 
 
 ## `this` in arrow function
@@ -449,10 +453,7 @@ A number between 0 and 1
 min + Math.random() * (max - min); 
 ```
 
-## Booleans
 
-### What does `true && "hi"` return? 
-"hi"
 
 ## Variables
 
@@ -480,7 +481,7 @@ do
 while(!done);
 ```
 
-## Strings   
+# Strings   
 
 Methods:  
 * substring(indexStart[, indexEnd]) i.e. like array slice (substr is legacy) 
@@ -490,11 +491,11 @@ Methods:
 * lastIndexOf
 * search(regex) 
 
-## Regex basics
+# Regex basics
 
-## Array and objects 
+# Objects 
 
-### objects equality
+### Objects equality
 Json stringify
 
 ### Object method definitions
@@ -518,6 +519,7 @@ obj.f2() // obj
 
 For an ES6 class it's ok, though!!
 
+# Arrays
 ### List some array functions and these that mutate
 map, filter, reduce  
 find, findIndex  
@@ -641,7 +643,7 @@ Immutable: slice()
 ### How to access the index in a map function?
 map(x, index) : index comes out of the box
 
-## ES6 classes  
+# ES6 classes  
 
 ### How to avoid multiple `this.x` in a class constructor? 
 ```javascript
