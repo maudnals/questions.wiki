@@ -8,18 +8,13 @@ Only consider own (= not inherited) enumerable properties.
 The rest **PARAMETER** syntax allows us to represent an indefinite number of arguments as an array.  
 ```javascript  
 function(...args) {
-   args.map(...)
+   args.map()...
 }
 ``` 
 ### `rest` PARAMETER vs `spread` OPERATOR
 
 # Objects: basics 
 
-### Object spread? 
-{...post, author: "anna"}
-
-### Objects equality
-Json stringify
 
 ### Object method definitions
 !! Don't use arrow function for object methods. 
@@ -42,12 +37,11 @@ obj.f2() // obj
 
 For an ES6 class it's ok, though!!
 
-### How to destructure an object and rename simultaneously?
-```javascript 
-const { item: prevItem } = prevProps;
-```
-
 # Objects: cookbook
+
+
+### Check for objects equality
+`JSON.stringify` (won't work if functions or undefineds)
 
 ### Conditionally add a member to an object
 ```javascript
@@ -60,6 +54,12 @@ const a = {
 ```javascript
 Object.keys(obj).reduce((acc, c) => ({...acc, ...(obj[c] === undefined ? {} : {[c]: obj[c]} ) }), {})
 ```
+
+### Destructure an object and rename simultaneously?
+```javascript 
+const { item: prevItem } = prevProps;
+```
+
 
 # Objects: mutability and copy
 
