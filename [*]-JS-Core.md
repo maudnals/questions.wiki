@@ -28,7 +28,7 @@ const obj2 = { name: "maud", printName: function(){ console.log(this.name)}}
 obj2.printName() // maud because this=obj2
 ``` 
 
-For an ES6 class it's ok, though!!
+NB: for an ES6 class it's ok, though, but it's not great; see why below in the "ES6 classes" paragraph.
 
 ### Check for objects equality
 `JSON.stringify` (won't work if functions or undefineds)
@@ -615,12 +615,60 @@ class Animal {
 ```    
 
 So... what is it good for?    
-It's just a name space.   
+It's just a namespace.   
 ```javascript 
 Math.round() // static method.
 Object.keys() // also a static method
 // Using const math = new Math(); return math.round(value); would be annoying;
 ``` 
+
+### Class methods
+Src: https://medium.com/@charpeni/arrow-functions-in-class-properties-might-not-be-as-great-as-we-think-3b3551c440b1 and https://javascriptweblog.wordpress.com/2015/11/02/of-classes-and-arrow-functions-a-cautionary-tale/
+
+Arrow functions in class properties seem useful because they autobind. 
+No need to bind manually (by adding `this.handleClick = this.handleClick.bind(this)` in the constructor or by using an arrow function).
+
+```javascript
+class ComponentA extends Component {
+  handleClick = () => {
+    // ...
+  }
+  render() {
+    // ...
+  }
+}
+```
+
+BUT:
+Arrow functions aren’t methods, they’re anonymous function expressions.
+So the only way to add them to a class is by assignment to a property. 
+And ES classes handle methods and properties in entirely different ways:
+* Methods get added to the class’s prototype which is where we want them — it means they’re only defined once, instead of once per instance. 
+* By contrast, class property syntax is just sugar for assigning the same properties to every instance.
+This is what it looks like:
+```javascript
+class A {
+  constructor() {
+    this.counter = 0;
+    this.handleClick = () => {
+      this.counter++;
+    };
+  }
+  
+  render() {
+  }
+}
+```
+See below the difference in prototype between p1 and p2:
+<img width="363" alt="Screenshot 2020-01-06 at 07 59 55" src="https://user-images.githubusercontent.com/9762897/71804931-c779e380-305c-11ea-9b2d-ba9d3cac285d.png">
+
+
+==> Pitfalls of arrow function:
+* Arrow functions in class properties won’t be in the prototype --> it's less memory efficient
+* We can’t call them with super (for the reason above)
+* Arrow functions in class properties are much slower than bound functions, and both are much slower than usual functions.
+
+Also note that binding is not that painful, since we only need to bind a method if we’re going to pass it around. 
 
 ### Prototype vs __proto__?  
 https://hackernoon.com/understand-nodejs-javascript-object-inheritance-proto-prototype-class-9bd951700b29   
@@ -635,9 +683,12 @@ class Animal {
     }
 } 
 const animal = new Animal();
-animal.__proto__ ; // { constructor: class Animal, groe: function grow, __proto__: object }
-Animal.prototype ; // { constructor: class Animal, groe: function grow, __proto__: object }
+animal.__proto__ ; // { constructor: class Animal, grow: function grow, __proto__: object }
+Animal.prototype ; // { constructor: class Animal, grow: function grow, __proto__: object }
 ```
+
+<img width="288" alt="Screenshot 2020-01-06 at 08 00 25" src="https://user-images.githubusercontent.com/9762897/71804413-466e1c80-305b-11ea-897a-a0974912c726.png">
+
 
 ### Class "inheritance"  
 * methods are inherited 
