@@ -13,32 +13,22 @@ function(...args) {
 ``` 
 ### `rest` PARAMETER vs `spread` OPERATOR
 
-# Objects: basics 
+# Objects: cookbook
 
-
-### Object method definitions
+### Define object methods
 !! Don't use arrow function for object methods. 
 If we do: the object method will have the same this as its enclosing function. But the enclosing function is no function at all i.e. the global function (called just like that, standalone - so its `this`
 is the global object!!) i.e.: "Window" in a browser (and an empty object {} in node).  
 Instead, we want the object's this to refer to x when methods are called as such: `x.meth()`.  
 
 ```javascript
-const obj = {
-    f1: () => { console.log(this) },
-    f2: function() {
-        console.log(this)
-    }
-}
-
-obj.f1() // window 
-obj.f2() // obj
-
+const obj1 = { name: "maud", printName: () => { console.log(this.name)}}
+obj1.printName() // undefined because this=window
+const obj2 = { name: "maud", printName: function(){ console.log(this.name)}}
+obj2.printName() // maud because this=obj2
 ``` 
 
 For an ES6 class it's ok, though!!
-
-# Objects: cookbook
-
 
 ### Check for objects equality
 `JSON.stringify` (won't work if functions or undefineds)
