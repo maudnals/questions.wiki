@@ -1059,7 +1059,7 @@ The field is emptied before sending the request!
 
 # Async JS 
 
-up until recently (ES6), JavaScript itself has actually never had any direct notion of asynchrony built into it.
+Up until recently (ES6), JavaScript itself has actually never had any direct notion of asynchrony built into it.
 A JS engine doesn't run in isolation , but in a hosting environent 
 The JS engine is an **on-demand execution environment**: it runs JS snippets when asked to by the event loop, provided by the hosting environment (web browser, node, ...)
 So it's this surrounding environment that has always scheduled "events" (JS code executions).
@@ -1068,6 +1068,12 @@ Your program is generally broken up into lots of small chunks, which happen one 
 
 Note: We mentioned "up until recently" in relation to ES6 changing the nature of where the event loop queue is managed: ES6 now specifies how the event loop works, which means technically it's within the purview of the JS engine, rather than just the hosting environment. One main reason for this change is the introduction of ES6 Promises,because they require the ability to have direct, fine-grained control over scheduling operations on the event loop queue (see the discussion of setTimeout(..0) in the "Cooperation" section).
 
+Also: What is async? What is single-threaded? How can JS be both? Why is async good?
+(Because it's non-blocking.)
+
+JavaScript is single-threaded, so: any long-running work has to happen asynchronously for your app to remain responsive - otherwise it would block and your browser would freeze.
+
+Async things: Waiting for user input, requesting data from a database or file system, sending data across the network and waiting for a response, or performing a repeated task at a fixed interval of time (like animation)
 
 ### Async 
 = the relationship between now and later 
