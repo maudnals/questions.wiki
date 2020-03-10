@@ -921,7 +921,8 @@ Better:
     return ppty;
   }
 
-### `.call` vs `.apply` vs `bind` vs ES6 arrow function?  
+### `.call` vs `.apply` vs `bind` vs ES6 arrow function?
+
 * `call` and `apply` CALL a function // with call() you pass arguments individually and apply() as an argument array  
 * `bind` CREATES a new function    
 
@@ -939,8 +940,6 @@ function multiply(a, b) {
 const multiplyByTwo = multiply.bind(this, 2);
 const multiplyBy2_arrow = (x) => multiply(2, x);
 ```
-  
-
  
 ### React debate: arrow functions vs bind()
 
@@ -956,8 +955,15 @@ Sumup:
 * Arrow functions in class properties won’t be in the prototype and we can’t call them with super.
 * Arrow functions in class properties are much slower than bound functions, and both are much slower than usual function.  
 
-### Why must use bind() or arrow functions in React?  
-In React, event handlers need to be bound to the current class Component so that the handler can call other class methods.   
+### Why must use bind() or arrow functions in React?
+
+In React, event handlers need to be bound to the current class Component so that the handler can call other class methods.
+
+### curry
+
+Transform a function that takes multiple arguments into a sequence of functions, each with a single argument. 
+Currying is related to, but not the same as, partial application.
+
 
 ### Class desugar 
 Todo https://medium.com/@charpeni/arrow-functions-in-class-properties-might-not-be-as-great-as-we-think-3b3551c440b1  
@@ -1017,8 +1023,41 @@ function getFirstBlockOfColor(blocks, color) {
   } 
 ``` 
 
-# Async JS 
+# Side effect
 
+# Typical side effect problem
+
+```
+_postComment() {
+ this._updateUI();
+ this._updateData();
+}
+
+_updateUI() {
+ // Update button state
+ this.buttonState = "idle-success";
+ // Add comment to list
+ const newComment = {
+ "author": `${this.profile.firstName} ${this.profile.lastName}`,
+...
+        };
+ // Clone array to notify change (new reference)
+ this.comments = this.comments.slice();
+ // Empty field
+ this.$.commentInput.value = ""; 
+}
+
+ _updateData() {
+ const newComment = { "author": "", "message": this.$.commentInput.value };
+...
+ this.$.postCommentRequest.generateRequest();
+}
+```
+
+The field is emptied before sending the request!
+
+
+# Async JS 
 
 up until recently (ES6), JavaScript itself has actually never had any direct notion of asynchrony built into it.
 A JS engine doesn't run in isolation , but in a hosting environent 
