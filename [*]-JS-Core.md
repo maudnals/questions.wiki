@@ -923,8 +923,14 @@ Better:
 
 ### `.call` vs `.apply` vs `bind` vs ES6 arrow function?
 
-* `call` and `apply` CALL a function // with call() you pass arguments individually and apply() as an argument array  
-* `bind` CREATES a new function    
+* `call` and `apply` CALL a function. With call() you pass arguments individually and apply() as an argument array
+apply(): calls a function with a given this value, and arguments provided as an array (or an array-like object).
+Call is the same, but arguments are provided as comma separated.
+Use call/apply when: need to provide additional arguments, or change the this value, without calling the function.
+  
+* `bind` CREATES a new function - that, when called, has its `this` keyword set to the provided value, with a given sequence of arguments preceding any that were provided when the new function is called.
+Use bind when: need to provide additional arguments, or change the this value, without calling the function.
+For example, when needing to provide a special callback for map.
 
 Use cases:  
 * To modify the value of `this`: use call or apply or bind 
@@ -940,7 +946,7 @@ function multiply(a, b) {
 const multiplyByTwo = multiply.bind(this, 2);
 const multiplyBy2_arrow = (x) => multiply(2, x);
 ```
- 
+
 ### React debate: arrow functions vs bind()
 
 * Usual functions are defined in the prototype and will be shared across all instances. If we have a list of N components, these components will share the same method. So, if our components get clicked we still call our method N times, but it will call the same prototype. As we’re calling the same method multiple times across the prototype, the JavaScript engine can optimize it.
