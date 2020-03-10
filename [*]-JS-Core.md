@@ -1,3 +1,8 @@
+# Data flow approaches
+
+* Long-lived view: data flow is harder to reason about
+* Reactive style: regenerate entire view from data (that's what one-way data flow means) = "reactive data flow": simpler for devs but harder for framework devs
+
 # Spread and Rest
 
 ### `spread` 
@@ -841,9 +846,24 @@ Because ES6 function expressions are not hoisted.
 Fix: Either transform `canvasToCanvasData` into a classical function, or move it to the top of the file. 
 
 ### What happens when writing an arrow function on one line (or at least the opening parenthesis on the same line)?
-The return statement can be omitted. But an object is returned it must be wrapped in `()`
+The return statement can be omitted. But an object is returned it must be wrapped in `()`.
 
-### Closure use cases?   
+### IIFE: why?
+
+Why not just use a JS object to have a module? 
+- We don't want to expose everything. And in order to have some public and some private stuff, we need a closure. So we need a function, that will return only the exposed stuff. 
+- AND we want it to be called immediately so that the module is instantiated (that's what the function returns).
+
+So that's why we need IIFEs.
+
+### Closure
+
+A closure is a stateful function.
+
+### Closure use cases?
+ 
+* Async IO: when I get this piece of data loaded, being able to process it in the same environment as when you made the original non-blocking call is essential.
+
 * Function factory 
 ```javascript
 function prefix(prefix) {
